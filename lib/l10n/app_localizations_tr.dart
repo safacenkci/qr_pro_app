@@ -107,6 +107,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get linkOpenFailed => 'Link açılamadı';
 
   @override
+  String get linkInsecureWarning =>
+      'Bu bağlantı şifrelenmemiş (http). Kişisel bilgi girmeyin.';
+
+  @override
+  String linkRealHost(String host) {
+    return 'Açılacak site: $host';
+  }
+
+  @override
   String get open => 'Aç';
 
   @override

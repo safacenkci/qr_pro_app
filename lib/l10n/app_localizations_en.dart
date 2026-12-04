@@ -107,6 +107,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkOpenFailed => 'Couldn\'t open the link';
 
   @override
+  String get linkInsecureWarning =>
+      'This link isn\'t encrypted (http). Don\'t enter personal information.';
+
+  @override
+  String linkRealHost(String host) {
+    return 'Opens site: $host';
+  }
+
+  @override
   String get open => 'Open';
 
   @override

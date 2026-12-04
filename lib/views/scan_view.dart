@@ -1,3 +1,5 @@
+// material_ui'ye geçiş ayrı iş (bkz. test/widget_test.dart).
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'dart:async';
@@ -12,6 +14,7 @@ import '../services/url_service.dart';
 import '../services/gallery_service.dart';
 import '../services/wifi_connect_service.dart';
 import '../services/system_settings_service.dart';
+import '../utils/safe_url.dart';
 import '../utils/validators.dart';
 import '../utils/wifi_qr.dart';
 import '../viewmodels/scan_viewmodel.dart';
@@ -65,7 +68,7 @@ class _ScanViewState extends ConsumerState<ScanView> {
       if (_lastPresentedValue == trimmed) return;
       _queuedPresentedValue = trimmed;
       // Close current bottom sheet (if it's still on top).
-      Navigator.of(this.context).maybePop();
+      Navigator.of(context).maybePop();
       return;
     }
 
@@ -80,16 +83,17 @@ class _ScanViewState extends ConsumerState<ScanView> {
     try {
       await _showResultSheet(trimmed);
     } finally {
-      if (!mounted) return;
-      setState(() => _resultSheetOpen = false);
+      if (mounted) {
+        setState(() => _resultSheetOpen = false);
 
-      // If a new QR arrived while the sheet was open, show it now.
-      final queued = _queuedPresentedValue;
-      _queuedPresentedValue = null;
-      if (queued != null &&
-          queued.isNotEmpty &&
-          queued != _lastPresentedValue) {
-        unawaited(_handlePendingResult(queued));
+        // If a new QR arrived while the sheet was open, show it now.
+        final queued = _queuedPresentedValue;
+        _queuedPresentedValue = null;
+        if (queued != null &&
+            queued.isNotEmpty &&
+            queued != _lastPresentedValue) {
+          unawaited(_handlePendingResult(queued));
+        }
       }
     }
   }
@@ -281,6 +285,7 @@ class _ScanViewState extends ConsumerState<ScanView> {
       builder: (context) {
         final isUrl = Validators.looksLikeUrl(value);
         final wifi = WifiQr.parse(value);
+        final urlWarnings = isUrl ? SafeUrl.warningsFor(value) : null;
         final l10n = AppLocalizations.of(context);
 
         // For Wi‑Fi QR codes, we intentionally keep the UI minimal:
@@ -301,7 +306,29 @@ class _ScanViewState extends ConsumerState<ScanView> {
               if (wifi != null) ...[
                 Text(wifi.ssid, style: Theme.of(context).textTheme.titleMedium),
               ] else ...[
-                SelectableText(value),
+                // Uzun içerik (QR en çok ~7 bin karakter) sayfayı taşırmasın.
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxHeight: MediaQuery.of(context).size.height * 0.4,
+                  ),
+                  child: SingleChildScrollView(child: SelectableText(value)),
+                ),
+                if (urlWarnings != null && urlWarnings.hasUserInfo) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    l10n.linkRealHost(urlWarnings.host),
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
+                if (urlWarnings != null && urlWarnings.insecure) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    l10n.linkInsecureWarning,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: Theme.of(context).colorScheme.error,
+                        ),
+                  ),
+                ],
               ],
               const SizedBox(height: 16),
               Wrap(

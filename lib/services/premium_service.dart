@@ -109,7 +109,9 @@ class PremiumService extends Notifier<PremiumState> {
       _sub = _iap.purchaseStream.listen(
         _onPurchases,
         onError: (Object e) {
-          debugPrint('PremiumService purchase stream error: $e');
+          if (kDebugMode) {
+            debugPrint('PremiumService purchase stream error: $e');
+          }
           state = state.copyWith(
             busy: false,
             message: PremiumMessage.purchaseError,
@@ -124,7 +126,7 @@ class PremiumService extends Notifier<PremiumState> {
 
       await _syncOwnedPurchases();
     } catch (e) {
-      debugPrint('PremiumService init failed: $e');
+      if (kDebugMode) debugPrint('PremiumService init failed: $e');
     }
   }
 
@@ -247,10 +249,13 @@ class PremiumService extends Notifier<PremiumState> {
 
   /// Sunucu `valid:false` derse false; diğer her durumda true.
   Future<bool> _verify(PurchaseDetails p) async {
+    final uri = Uri.parse('${AppConfig.apiBaseUrl}/v1/purchases/verify');
+    // Satın alma jetonu yalnızca şifreli bağlantıyla gönderilir.
+    if (uri.scheme != 'https') return true;
     try {
       final resp = await http
           .post(
-            Uri.parse('${AppConfig.apiBaseUrl}/v1/purchases/verify'),
+            uri,
             headers: {'Content-Type': 'application/json'},
             body: jsonEncode({
               'packageName': AppConfig.packageName,

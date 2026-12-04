@@ -61,7 +61,12 @@ class WifiQr {
     for (var i = 0; i < input.length; i++) {
       final ch = input[i];
       if (escaping) {
-        buf.write(ch);
+        // Kaçışı koru: değer [_unescape] ile bir kez çözülür. Burada da
+        // çözülürse "\\" iki kez işlenir ve parolalardaki ters eğik çizgi
+        // kaybolur.
+        buf
+          ..write(r'\')
+          ..write(ch);
         escaping = false;
         continue;
       }

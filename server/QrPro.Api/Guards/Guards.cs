@@ -4,34 +4,70 @@ namespace QrPro.Api.Guards;
 
 /// <summary>
 /// İstemci IP'si. Konteyner yalnızca 127.0.0.1'e bağlıdır, gelen her bağlantı nginx'tendir; nginx
-/// X-Forwarded-For ve X-Real-IP'yi gerçek istemci adresiyle (<c>$remote_addr</c>) doldurur. Sıra eski
-/// sürümdekiyle (uvicorn <c>--forwarded-allow-ips *</c>) aynı: X-Forwarded-For'un ilk girdisi; yoksa X-Real-IP;
-/// o da yoksa bağlantının adresi.
+/// X-Forwarded-For ve X-Real-IP'yi gerçek istemci adresiyle (<c>$remote_addr</c>) doldurur.
+/// Sıra: X-Forwarded-For'un SON girdisi; yoksa X-Real-IP; o da yoksa bağlantının adresi. Son girdi, nginx
+/// <c>$proxy_add_x_forwarded_for</c> kullansa bile nginx'in eklediği adrestir; ilk girdi ise istemcinin
+/// kendi gönderdiği başlıktan gelebilir (her istekte başka IP uydurup hız sınırını aşmak). IP olarak
+/// çözülemeyen değer (çöp, aşırı uzun metin) yok sayılır.
 /// </summary>
 public static class ClientIp
 {
     public static string Resolve(HttpContext context)
     {
         var forwarded = context.Request.Headers["X-Forwarded-For"].ToString();
-        if (forwarded.Length > 0)
+        if (forwarded.Length > 0 && Parse(forwarded[(forwarded.LastIndexOf(',') + 1)..]) is { } last)
         {
-            var first = forwarded.Split(',')[0].Trim();
-            if (first.Length > 0)
-            {
-                return first;
-            }
+            return last;
         }
-        var real = context.Request.Headers["X-Real-IP"].ToString().Trim();
-        if (real.Length > 0)
+        if (Parse(context.Request.Headers["X-Real-IP"].ToString()) is { } real)
         {
             return real;
         }
         var remote = context.Connection.RemoteIpAddress;
-        if (remote is null)
+        return remote is null ? "unknown" : Normalize(remote);
+    }
+
+    /// <summary>
+    /// Hız sınırı anahtarı: IPv4 adresin kendisi, IPv6 adresin /64 öneki (tek bir abonelik/cihaz genellikle
+    /// bütün bir /64 alır; içinde adres değiştirerek sınırı aşmak mümkün olmasın).
+    /// </summary>
+    public static string RateLimitKey(string ip)
+    {
+        if (!IPAddress.TryParse(ip, out var address)
+            || address.AddressFamily != System.Net.Sockets.AddressFamily.InterNetworkV6)
         {
-            return "unknown";
+            return ip;
         }
-        return (remote.IsIPv4MappedToIPv6 ? remote.MapToIPv4() : remote).ToString();
+        var bytes = address.GetAddressBytes();
+        Array.Clear(bytes, 8, 8);
+        return new IPAddress(bytes) + "/64";
+    }
+
+    /// <summary>"1.2.3.4", "1.2.3.4:5678", "2001:db8::1", "[2001:db8::1]:443" biçimlerini kabul eder.</summary>
+    private static string? Parse(string value)
+    {
+        var text = value.Trim();
+        if (text.Length is 0 or > 64)
+        {
+            return null;
+        }
+        if (IPAddress.TryParse(text, out var address))
+        {
+            return Normalize(address);
+        }
+        return IPEndPoint.TryParse(text, out var endPoint) ? Normalize(endPoint.Address) : null;
+    }
+
+    private static string Normalize(IPAddress address)
+    {
+        if (address.IsIPv4MappedToIPv6)
+        {
+            return address.MapToIPv4().ToString();
+        }
+        // IPv6 bölge eki ("%eth0") anahtara girmesin.
+        return address.AddressFamily == System.Net.Sockets.AddressFamily.InterNetworkV6 && address.ScopeId != 0
+            ? new IPAddress(address.GetAddressBytes()).ToString()
+            : address.ToString();
     }
 }
 
@@ -67,7 +103,7 @@ public sealed class BodySizeLimitMiddleware(RequestDelegate next, AppSettings se
 }
 
 /// <summary>
-/// <c>/v1/</c> ile başlayan yollarda IP başına kayan 60 saniyelik pencerede en çok <c>RATE_LIMIT_PER_MINUTE</c>
+/// <c>/v1/</c> ile başlayan yollarda IP (IPv6: /64) başına kayan 60 saniyelik pencerede en çok <c>RATE_LIMIT_PER_MINUTE</c>
 /// istek (bellek içi). Aşılırsa 429 ve Retry-After.
 /// </summary>
 public sealed class RateLimitMiddleware(RequestDelegate next, AppSettings settings, TimeProvider time)
@@ -83,7 +119,7 @@ public sealed class RateLimitMiddleware(RequestDelegate next, AppSettings settin
     {
         if (context.Request.Path.Value?.StartsWith(PathPrefix, StringComparison.Ordinal) == true)
         {
-            var (allowed, retryAfter) = Allow(ClientIp.Resolve(context));
+            var (allowed, retryAfter) = Allow(ClientIp.RateLimitKey(ClientIp.Resolve(context)));
             if (!allowed)
             {
                 context.Response.Headers.RetryAfter = retryAfter.ToString();
@@ -132,6 +168,31 @@ public sealed class RateLimitMiddleware(RequestDelegate next, AppSettings settin
             }
         }
         _lastSweep = now;
+    }
+}
+
+/// <summary>
+/// Her yanıta (hata, 413, 429 dahil) tarayıcı sertleştirme başlıkları; <c>/v1/</c> yanıtları önbelleğe alınmaz.
+/// HSTS nginx'te verilir (TLS orada biter). Başlıklar yanıt başlarken eklenir: hata işleyicisi yanıtı
+/// temizlese de kaybolmaz.
+/// </summary>
+public sealed class SecurityHeadersMiddleware(RequestDelegate next)
+{
+    public Task InvokeAsync(HttpContext context)
+    {
+        context.Response.OnStarting(() =>
+        {
+            var headers = context.Response.Headers;
+            headers.XContentTypeOptions = "nosniff";
+            headers.XFrameOptions = "DENY";
+            headers["Referrer-Policy"] = "no-referrer";
+            if (context.Request.Path.StartsWithSegments("/v1"))
+            {
+                headers.CacheControl = "no-store";
+            }
+            return Task.CompletedTask;
+        });
+        return next(context);
     }
 }
 

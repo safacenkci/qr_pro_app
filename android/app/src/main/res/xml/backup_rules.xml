@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 ve öncesi yedekleme kuralları (Android 12+ için bkz.
+     data_extraction_rules.xml). Yalnızca ayarlar/geçmiş (SharedPreferences) yedeklenir;
+     Android 9+ cihazlarda yalnızca istemci taraflı şifreli yedeğe ya da cihazdan cihaza
+     aktarıma girer. Önbellek ve dışa aktarılan geçici dosyalar yedeğe girmez. -->
+<full-backup-content>
+    <include domain="sharedpref" path="." requireFlags="clientSideEncryption" />
+    <include domain="sharedpref" path="." requireFlags="deviceToDeviceTransfer" />
+</full-backup-content>

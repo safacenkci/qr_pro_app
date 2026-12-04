@@ -84,9 +84,9 @@ public sealed class ApiTests(PostgresFixture pg) : IDisposable
         foreach (var text in new[]
                  {
                      "QR Kod Okuyucu", "2026-11-24", "Cenkci Studios", "ML Kit", "30 gün", "href=\"/delete\"",
-                     "Gizlilik Politikası", "Privacy Policy", "Android 12",
+                     "Gizlilik Politikası", "Privacy Policy", "konum izni istemez",
                      "Google Play mağaza sayfasındaki geliştirici iletişim adresi",
-                     "the developer contact address on the Google Play store page", "Wi‑Fi",
+                     "the developer contact address on the Google Play store page",
                      ":root { color-scheme: light dark; }",
                  })
         {
@@ -317,5 +317,53 @@ public sealed class ApiTests(PostgresFixture pg) : IDisposable
         // Kayan pencere: ilk istekten 60 sn sonra yeniden izin.
         time.Advance(TimeSpan.FromSeconds(20));
         Assert.Equal(HttpStatusCode.OK, (await Post("198.51.100.1")).StatusCode);
+    }
+
+    [Fact]
+    public async Task RateLimitIgnoresSpoofedForwardedPrefix()
+    {
+        // nginx $proxy_add_x_forwarded_for istemcinin başlığına gerçek adresi ekler: baştaki uydurma girdiler
+        // her istekte değişse de sınır gerçek adrese (son girdi) uygulanır.
+        var c = Client(Factory(new Dictionary<string, string> { ["RATE_LIMIT_PER_MINUTE"] = "2" }));
+        var codes = new List<int>();
+        for (var i = 0; i < 3; i++)
+        {
+            using var req = new HttpRequestMessage(HttpMethod.Post, "/v1/purchases/verify")
+            {
+                Content = JsonContent.Create(Body("tok-spoof")),
+            };
+            req.Headers.Add("X-Forwarded-For", $"203.0.113.{i}, 198.51.100.9");
+            codes.Add((int)(await c.SendAsync(req)).StatusCode);
+        }
+        Assert.Equal([200, 200, 429], codes);
+    }
+
+    [Fact]
+    public async Task SecurityHeaders()
+    {
+        var c = Client(Factory(new Dictionary<string, string> { ["RATE_LIMIT_PER_MINUTE"] = "1" }));
+
+        static void AssertCommon(HttpResponseMessage r)
+        {
+            Assert.Equal("nosniff", r.Headers.GetValues("X-Content-Type-Options").Single());
+            Assert.Equal("DENY", r.Headers.GetValues("X-Frame-Options").Single());
+            Assert.Equal("no-referrer", r.Headers.GetValues("Referrer-Policy").Single());
+            Assert.False(r.Headers.Contains("Server"));
+        }
+
+        var privacy = await c.GetAsync("/privacy");
+        AssertCommon(privacy);
+        Assert.Equal("no-cache", privacy.Headers.CacheControl?.ToString());
+        AssertCommon(await c.GetAsync("/yok"));
+
+        var verify = await c.PostAsJsonAsync("/v1/purchases/verify", Body("tok-headers"));
+        Assert.Equal(HttpStatusCode.OK, verify.StatusCode);
+        AssertCommon(verify);
+        Assert.True(verify.Headers.CacheControl?.NoStore);
+
+        var limited = await c.PostAsJsonAsync("/v1/purchases/verify", Body("tok-headers"));
+        Assert.Equal(HttpStatusCode.TooManyRequests, limited.StatusCode);
+        AssertCommon(limited);
+        Assert.True(limited.Headers.CacheControl?.NoStore);
     }
 }

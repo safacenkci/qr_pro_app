@@ -54,3 +54,6 @@ app.*.map.json
 *.jks
 *.keystore
 key.properties
+
+# Claude Code ajan çalışma kopyaları
+.claude/worktrees/

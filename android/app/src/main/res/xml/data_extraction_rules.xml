@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ yedekleme kuralları. Geçmiş, taranan Wi-Fi QR'larının parolalarını
+     içerebilir: buluta yedek yalnızca uçtan uca şifreleme (ekran kilidi) varsa alınır.
+     Cihazdan cihaza aktarım (yeni telefona geçiş) olduğu gibi çalışır. -->
+<data-extraction-rules>
+    <cloud-backup disableIfNoEncryptionCapabilities="true" />
+    <device-transfer />
+</data-extraction-rules>

@@ -56,6 +56,12 @@ public sealed class PlayVerifier(IPlayPublisherSource source, ILogger<PlayVerifi
             log.LogWarning("Google Play API'ye ulaşılamadı: {Error}", ex.Message);
             return VerifyResult.Unverified("google_unreachable");
         }
+        catch (Exception ex)
+        {
+            // Beklenmeyen istisna 500 olmasın. İleti istek URL'sini (içinde token) taşıyabilir: yalnızca tür yazılır.
+            log.LogError("Google Play API çağrısında beklenmeyen hata: {Type}", ex.GetType().FullName);
+            return VerifyResult.Unverified("google_error");
+        }
 
         if (resp.StatusCode != 200)
         {

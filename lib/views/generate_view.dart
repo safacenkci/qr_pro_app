@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+// material_ui'ye geçiş ayrı iş (bkz. test/widget_test.dart).
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:qr_flutter/qr_flutter.dart';

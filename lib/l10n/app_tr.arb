@@ -126,6 +126,19 @@
   "@linkOpenFailed": {
     "description": "Bağlantı tarayıcıda açılamadığında."
   },
+  "linkInsecureWarning": "Bu bağlantı şifrelenmemiş (http). Kişisel bilgi girmeyin.",
+  "@linkInsecureWarning": {
+    "description": "Taranan http bağlantısının altında gösterilen hafif uyarı."
+  },
+  "linkRealHost": "Açılacak site: {host}",
+  "@linkRealHost": {
+    "description": "Adreste kullanıcı bilgisi (@) olduğunda bağlantının gerçekten açacağı site.",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
   "open": "Aç",
   "@open": {
     "description": "Bağlantıyı tarayıcıda açma düğmesi."

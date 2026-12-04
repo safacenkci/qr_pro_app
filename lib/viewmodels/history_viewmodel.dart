@@ -8,6 +8,11 @@ import '../services/export_service.dart';
 import '../services/history_storage_service.dart';
 
 class HistoryViewModel extends AsyncNotifier<List<HistoryItem>> {
+  /// Geçmişte tutulan en çok kayıt. Toplu taramada aynı kod her ~1,2 sn'de
+  /// yeniden eklenebildiğinden sınırsız büyüme SharedPreferences'ı şişirir
+  /// (her kayıtta tüm liste yeniden yazılır). Sınır aşılınca en eskiler düşer.
+  static const maxItems = 1000;
+
   @override
   Future<List<HistoryItem>> build() async {
     final storage = ref.read(historyStorageProvider);
@@ -39,7 +44,7 @@ class HistoryViewModel extends AsyncNotifier<List<HistoryItem>> {
   Future<void> _addItem(HistoryItem item) async {
     final storage = ref.read(historyStorageProvider);
     final current = state.asData?.value ?? await storage.load();
-    final updated = [item, ...current];
+    final updated = [item, ...current.take(maxItems - 1)];
     state = AsyncData(updated);
     await storage.save(updated);
   }

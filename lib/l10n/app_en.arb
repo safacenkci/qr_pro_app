@@ -33,6 +33,8 @@
   "wifiShareFailed": "Couldn't share the Wi‑Fi QR",
   "wifiQrShareText": "Wi‑Fi QR",
   "linkOpenFailed": "Couldn't open the link",
+  "linkInsecureWarning": "This link isn't encrypted (http). Don't enter personal information.",
+  "linkRealHost": "Opens site: {host}",
   "open": "Open",
   "batchListTitle": "Batch List",
   "clear": "Clear",

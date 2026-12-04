@@ -273,6 +273,18 @@ abstract class AppLocalizations {
   /// **'Link açılamadı'**
   String get linkOpenFailed;
 
+  /// Taranan http bağlantısının altında gösterilen hafif uyarı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu bağlantı şifrelenmemiş (http). Kişisel bilgi girmeyin.'**
+  String get linkInsecureWarning;
+
+  /// Adreste kullanıcı bilgisi (@) olduğunda bağlantının gerçekten açacağı site.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açılacak site: {host}'**
+  String linkRealHost(String host);
+
   /// Bağlantıyı tarayıcıda açma düğmesi.
   ///
   /// In tr, this message translates to:

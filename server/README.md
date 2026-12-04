@@ -39,10 +39,17 @@ Yanıt: `{"valid": true|false|null, "status": "verified"|"invalid"|"unverified",
   adresi saklanmaz; hız sınırı yalnızca bellekte tutulur.
   Google'ın yanıtına dayanan bir kayıt, Google'a sorulmadan verilen bir sonuçla (ör. yanlış paket adıyla gönderilen
   aynı token) ezilmez. Kayıt yazılamazsa yanıt yine döner (hata günlüğe yazılır).
-- Koruma: gövde en çok 8 KB (`413`), `/v1/` altında IP başına kayan 60 saniyelik pencerede 30 istek (`429` ve
-  `Retry-After`, bellek içi). İstemci IP'si `X-Forwarded-For`'un ilk girdisi, yoksa `X-Real-IP`, o da yoksa bağlantı
-  adresi (nginx ikisini de `$remote_addr` ile doldurur; konteyner yalnızca 127.0.0.1'e açık olduğundan başlığı başkası
-  uyduramaz).
+- Koruma: gövde en çok 8 KB (`413`), `/v1/` altında IP (IPv6'da /64) başına kayan 60 saniyelik pencerede 30 istek
+  (`429` ve `Retry-After`, bellek içi). İstemci IP'si `X-Forwarded-For`'un son girdisi (nginx'in eklediği; istemcinin
+  gönderdiği baştaki girdiler sayılmaz), yoksa `X-Real-IP`, o da yoksa bağlantı adresi. nginx `X-Forwarded-For`'u
+  `$remote_addr` ya da `$proxy_add_x_forwarded_for` ile, `X-Real-IP`'yi `$remote_addr` ile doldurmalı; konteyner
+  yalnızca 127.0.0.1'e açık olduğundan başlığı başkası uyduramaz. Aynı alanı iki kez içeren, geçersiz UTF-8 ya da
+  eşi olmayan vekil kaçışı taşıyan gövde `422` döner.
+- Yanıt başlıkları: her yanıtta `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`,
+  `Referrer-Policy: no-referrer`; `/v1/` yanıtlarında `Cache-Control: no-store`; sayfalarda sıkı CSP. HSTS nginx'te
+  verilir. Beklenmeyen hata yalnızca `{"detail":"Internal Server Error"}` döner (ayrıntı günlükte).
+- Konteyner: "chiseled" .NET imajı (kabuk yok), uid 10001, salt okunur kök dosya sistemi (`/tmp` tmpfs), bütün Linux
+  yetkileri düşürülmüş, `no-new-privileges`.
 
 Tablo şeması EF Core migration'larıyla (`QrPro.Api/Data/Migrations`) yönetilir; uygulama açılışta bekleyen
 migration'ları kendisi uygular (Postgres hazır değilse 60 sn boyunca yeniden dener).

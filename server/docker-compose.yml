@@ -41,6 +41,15 @@ services:
       - "127.0.0.1:4400:8080"
     volumes:
       - ./secrets:/secrets:ro
+    # Sertleştirme: kök dosya sistemi salt okunur (yalnızca /tmp yazılabilir; .NET tanılama soketi orada),
+    # Linux yetkileri yok, setuid ile ayrıcalık kazanılamaz. Uygulama 8080'i (>1024) ayrıcalıksız dinler.
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     healthcheck:
       test: ["CMD", "dotnet", "QrPro.Api.dll", "--healthcheck"]
       interval: 60s

@@ -9,6 +9,8 @@ namespace QrPro.Api;
 /// </summary>
 public sealed record VerifyRequest(string PackageName, string ProductId, string PurchaseToken, string? OrderId)
 {
+    private static readonly JsonDocumentOptions ParseOptions = new() { AllowDuplicateProperties = false };
+
     public static (VerifyRequest? Request, JsonObject? Errors) Parse(ReadOnlySpan<byte> body)
     {
         var errors = new JsonArray();
@@ -18,10 +20,18 @@ public sealed record VerifyRequest(string PackageName, string ProductId, string 
             return (null, Detail(errors));
         }
 
+        // Geçersiz UTF-8 baştan reddedilir: JsonNode metni tembel çözer, hata yoksa alan okunurken (500) çıkardı.
+        if (!System.Text.Unicode.Utf8.IsValid(body))
+        {
+            errors.Add(Error("json_invalid", ["body"], "JSON decode error"));
+            return (null, Detail(errors));
+        }
+
         JsonNode? root;
         try
         {
-            root = JsonNode.Parse(body);
+            // Aynı alan iki kez gelirse reddedilir: önündeki bir katman ilkini, biz sonuncusunu okumayalım.
+            root = JsonNode.Parse(body, documentOptions: ParseOptions);
         }
         catch (JsonException)
         {
@@ -65,7 +75,17 @@ public sealed record VerifyRequest(string PackageName, string ProductId, string 
             errors.Add(Error("string_type", ["body", name], "Input should be a valid string"));
             return null;
         }
-        var text = value.GetValue<string>();
+        string text;
+        try
+        {
+            text = value.GetValue<string>();
+        }
+        catch (InvalidOperationException) // Eşi olmayan vekil kaçışı ("\ud800"): metin tembel çözülürken atar.
+        {
+            errors.Add(Error("string_unicode", ["body", name],
+                "Input should be a valid string, unable to parse raw data as a unicode string"));
+            return null;
+        }
         // Uzunluk Python'daki gibi Unicode kod noktası sayısıdır.
         var length = text.EnumerateRunes().Count();
         if (length < min)

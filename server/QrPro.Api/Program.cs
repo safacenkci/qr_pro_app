@@ -50,6 +50,13 @@ else
     log.LogWarning("Servis hesabı anahtarı yok ({Path}): yanıtlar 'unverified' olacak.", verifier.ServiceAccountPath);
 }
 
+app.UseMiddleware<SecurityHeadersMiddleware>();
+// Beklenmeyen hata: istemciye yalnızca genel bir ileti gider (yığın izi ve istisna metni yalnızca günlüğe).
+app.UseExceptionHandler(error => error.Run(ctx =>
+{
+    ctx.Response.ContentType = "application/json";
+    return ctx.Response.WriteAsync("""{"detail":"Internal Server Error"}""");
+}));
 // Önce hız sınırı, sonra gövde sınırı (eski sürümdeki sıra).
 app.UseMiddleware<RateLimitMiddleware>();
 app.UseMiddleware<BodySizeLimitMiddleware>();

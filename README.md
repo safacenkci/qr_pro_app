@@ -79,7 +79,7 @@ hizmet sağlayıcıya aktarım "paylaşım" sayılmaz.
 
 | Konu | Açıklama |
 |---|---|
-| Konum | İzin yalnızca Android 12 ve altında, Wi‑Fi QR'ı ile ağa bağlanırken sistem gerektirdiği için istenir. Veri cihazdan çıkmaz. |
+| Konum | Konum izni yok (eklentilerden gelenler de manifestten çıkarılır). Play Console → Konum izinleri beyanı gerekmez. |
 | Fotoğraflar / kamera | Görüntüler cihazda işlenir. Okuma izni istenmez; galeriden seçim sistem fotoğraf seçicisiyle yapılır. |
 | Tarama geçmişi | Yalnızca cihazda saklanır. |
 | Reklam kimliği (AD_ID) | İzin uygulamada yok; Play Console'da "Reklam kimliği kullanılıyor mu?" sorusuna **Hayır**. |

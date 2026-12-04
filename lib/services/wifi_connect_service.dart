@@ -104,20 +104,19 @@ class WifiConnectService {
     return false;
   }
 
+  /// Wi‑Fi QR ile bağlanmak konum izni gerektirmez: Android 10+ öneri/specifier
+  /// API'sini, daha eski sürümler addNetwork/enableNetwork kullanır. Konum izni
+  /// Google Play'in Minimum Scope Location politikası gereği uygulamada yoktur.
+  ///
+  /// NEARBY_WIFI_DEVICES (Android 13+, `neverForLocation`) en iyi çabayla istenir;
+  /// reddedilse de bağlanma denenir.
   Future<bool> _ensureAndroidWifiPermissions() async {
-    // Android 13+ prefers NEARBY_WIFI_DEVICES; earlier versions often require location.
     try {
-      final near = await Permission.nearbyWifiDevices.request();
-      if (near.isGranted) return true;
+      await Permission.nearbyWifiDevices.request();
     } catch (_) {
-      // Permission may not exist on older SDKs; ignore and fall back.
+      // Eski SDK'larda bu izin yok; yok say.
     }
-
-    final fine = await Permission.locationWhenInUse.request();
-    if (fine.isGranted) return true;
-
-    final coarse = await Permission.location.request();
-    return coarse.isGranted;
+    return true;
   }
 }
 

@@ -1,3 +1,5 @@
+// material_ui'ye geçiş ayrı iş (bkz. test/widget_test.dart).
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';

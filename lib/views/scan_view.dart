@@ -1,3 +1,5 @@
+// material_ui'ye geçiş ayrı iş (bkz. test/widget_test.dart).
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'dart:async';
@@ -66,7 +68,7 @@ class _ScanViewState extends ConsumerState<ScanView> {
       if (_lastPresentedValue == trimmed) return;
       _queuedPresentedValue = trimmed;
       // Close current bottom sheet (if it's still on top).
-      Navigator.of(this.context).maybePop();
+      Navigator.of(context).maybePop();
       return;
     }
 
@@ -81,16 +83,17 @@ class _ScanViewState extends ConsumerState<ScanView> {
     try {
       await _showResultSheet(trimmed);
     } finally {
-      if (!mounted) return;
-      setState(() => _resultSheetOpen = false);
+      if (mounted) {
+        setState(() => _resultSheetOpen = false);
 
-      // If a new QR arrived while the sheet was open, show it now.
-      final queued = _queuedPresentedValue;
-      _queuedPresentedValue = null;
-      if (queued != null &&
-          queued.isNotEmpty &&
-          queued != _lastPresentedValue) {
-        unawaited(_handlePendingResult(queued));
+        // If a new QR arrived while the sheet was open, show it now.
+        final queued = _queuedPresentedValue;
+        _queuedPresentedValue = null;
+        if (queued != null &&
+            queued.isNotEmpty &&
+            queued != _lastPresentedValue) {
+          unawaited(_handlePendingResult(queued));
+        }
       }
     }
   }

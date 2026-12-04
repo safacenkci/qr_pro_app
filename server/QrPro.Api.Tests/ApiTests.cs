@@ -84,7 +84,7 @@ public sealed class ApiTests(PostgresFixture pg) : IDisposable
         foreach (var text in new[]
                  {
                      "QR Kod Okuyucu", "2026-11-24", "Cenkci Studios", "ML Kit", "30 gün", "href=\"/delete\"",
-                     "Gizlilik Politikası", "Privacy Policy", "Android 12",
+                     "Gizlilik Politikası", "Privacy Policy", "konum izni istemez",
                      "Google Play mağaza sayfasındaki geliştirici iletişim adresi",
                      "the developer contact address on the Google Play store page", "Wi‑Fi",
                      ":root { color-scheme: light dark; }",

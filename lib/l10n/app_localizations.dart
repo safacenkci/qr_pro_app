@@ -914,6 +914,300 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Geçmişi CSV olarak dışa aktar'**
   String get premiumBenefitCsv;
+
+  /// Ayarlar: tema satırı ve tema seçim sayfasının başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tema'**
+  String get themeTitle;
+
+  /// Tema seçeneği: cihazın açık/koyu ayarını izler.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sistem'**
+  String get themeSystem;
+
+  /// Tema seçeneği: açık tema.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açık'**
+  String get themeLight;
+
+  /// Tema seçeneği: koyu tema.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koyu'**
+  String get themeDark;
+
+  /// Tema seçim sayfasında başlığın altındaki kısa açıklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçimin hemen uygulanır. Sistem, cihazının açık/koyu ayarını izler.'**
+  String get themeSheetHint;
+
+  /// Ayarlar bölüm başlığı: tema ve dil.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görünüm'**
+  String get settingsSectionAppearance;
+
+  /// Ayarlar bölüm başlığı: yardım, değerlendirme, geri bildirim.
+  ///
+  /// In tr, this message translates to:
+  /// **'Destek'**
+  String get settingsSectionSupport;
+
+  /// Ayarlar bölüm başlığı: gizlilik politikası ve sürüm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hakkında'**
+  String get settingsSectionAbout;
+
+  /// Ayarlar satırı ve Yardım sayfasının başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yardım'**
+  String get helpTitle;
+
+  /// Ayarlar: Yardım satırının alt yazısı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sık sorulan sorular ve tanıtım'**
+  String get helpSubtitle;
+
+  /// Ayarlar satırı: Google Play sayfasını açar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulamayı değerlendir'**
+  String get rateApp;
+
+  /// Ayarlar: değerlendir satırının alt yazısı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Google Play’de puan ver'**
+  String get rateAppSubtitle;
+
+  /// Ayarlar satırı: geri bildirim e-postası açar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri bildirim gönder'**
+  String get sendFeedback;
+
+  /// Ayarlar: geri bildirim satırının alt yazısı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öneri ya da sorun için e-posta yaz'**
+  String get sendFeedbackSubtitle;
+
+  /// Geri bildirim e-postasının konusu; version: uygulama sürümü (ör. 1.2.0).
+  ///
+  /// In tr, this message translates to:
+  /// **'QR Kod Okuyucu – geri bildirim (v{version})'**
+  String feedbackSubject(String version);
+
+  /// Geri bildirim e-postası gövdesindeki sürüm satırı; version: ör. 1.2.0 (6).
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulama sürümü: {version}'**
+  String feedbackBodyAppVersion(String version);
+
+  /// Geri bildirim e-postası gövdesindeki Android sürümü satırı; version: ör. 14 (API 34).
+  ///
+  /// In tr, this message translates to:
+  /// **'Android sürümü: {version}'**
+  String feedbackBodyAndroidVersion(String version);
+
+  /// E-posta uygulaması yoksa gösterilen bildirim; email: destek adresi (yanında Kopyala düğmesi).
+  ///
+  /// In tr, this message translates to:
+  /// **'E-posta uygulaması bulunamadı. Bize şu adresten yazabilirsin: {email}'**
+  String feedbackNoMailApp(String email);
+
+  /// Değerlendir: mağaza sayfası açılamadı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Google Play açılamadı.'**
+  String get storeOpenFailed;
+
+  /// Tanıtım: sağ üstteki atla düğmesi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atla'**
+  String get onboardingSkip;
+
+  /// Tanıtım: sonraki sayfa düğmesi.
+  ///
+  /// In tr, this message translates to:
+  /// **'İleri'**
+  String get onboardingNext;
+
+  /// Tanıtım: son sayfadaki bitir düğmesi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başla'**
+  String get onboardingStart;
+
+  /// Tanıtım: sayfa noktalarının ekran okuyucu etiketi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sayfa {current} / {total}'**
+  String onboardingPageIndicator(int current, int total);
+
+  /// Tanıtım 1. sayfa başlığı: tarama.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saniyeler içinde tara'**
+  String get onboardingScanTitle;
+
+  /// Tanıtım 1. sayfa metni: kamera, galeriden tarama, toplu tarama.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kamerayı QR koda tut, gerisini uygulama halletsin. Ekran görüntüsündeki kodları galeriden tara; Premium’la toplu taramada art arda okut.'**
+  String get onboardingScanBody;
+
+  /// Tanıtım 2. sayfa başlığı: oluşturma.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi QR kodunu oluştur'**
+  String get onboardingCreateTitle;
+
+  /// Tanıtım 2. sayfa metni: QR türleri, kaydet ve paylaş.
+  ///
+  /// In tr, this message translates to:
+  /// **'URL, metin, Wi‑Fi, e-posta, telefon, SMS ya da kişi kartı için QR kod oluştur. Galeriye kaydet ya da tek dokunuşla paylaş.'**
+  String get onboardingCreateBody;
+
+  /// Tanıtım 3. sayfa başlığı: geçmiş.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçmişin elinin altında'**
+  String get onboardingHistoryTitle;
+
+  /// Tanıtım 3. sayfa metni: arama, süzme, dışa aktarma.
+  ///
+  /// In tr, this message translates to:
+  /// **'Taradığın kodlar geçmişe kendiliğinden kaydedilir, oluşturduklarını da ekleyebilirsin. Ara, türe göre süz; Premium’la CSV olarak dışa aktar.'**
+  String get onboardingHistoryBody;
+
+  /// Tanıtım 4. sayfa başlığı: gizlilik.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gizli ve sade'**
+  String get onboardingPrivateTitle;
+
+  /// Tanıtım 4. sayfa metni: veriler cihazda, hesap yok.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesap yok, giriş yok. Geçmişin cihazında saklanır; uygulama taradığın ve oluşturduğun kodları hiçbir sunucuya göndermez.'**
+  String get onboardingPrivateBody;
+
+  /// Yardım sayfası: SSS bölüm başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sık sorulan sorular'**
+  String get helpFaqTitle;
+
+  /// Yardım sayfası: tanıtımı açan düğme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tanıtımı yeniden göster'**
+  String get helpShowWalkthrough;
+
+  /// SSS sorusu: tarama.
+  ///
+  /// In tr, this message translates to:
+  /// **'QR kodu nasıl taratırım?'**
+  String get helpScanQuestion;
+
+  /// SSS cevabı: tarama.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tara sekmesini aç ve kamerayı QR koda tut; kodu çerçeveye hizala. İlk seferde kamera izni istenir. Kod okununca içeriği bir sayfada açılır ve geçmişe kaydedilir. Karanlıkta sağ üstteki fener düğmesini kullan.'**
+  String get helpScanAnswer;
+
+  /// SSS sorusu: galeriden tarama.
+  ///
+  /// In tr, this message translates to:
+  /// **'Galerideki bir görselden nasıl taratırım?'**
+  String get helpGalleryQuestion;
+
+  /// SSS cevabı: galeriden tarama.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tara sekmesinde “Galeriden Tara”ya dokun ve QR kod içeren bir görsel (ör. ekran görüntüsü) seç. Görselde kod bulunamazsa uyarı görürsün.'**
+  String get helpGalleryAnswer;
+
+  /// SSS sorusu: toplu tarama.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplu tarama nedir?'**
+  String get helpBatchQuestion;
+
+  /// SSS cevabı: toplu tarama.
+  ///
+  /// In tr, this message translates to:
+  /// **'Premium özelliği. Tara sekmesinde “Toplu Tarama”ya dokun: okuttuğun kodlar sonuç sayfası açılmadan alttaki listeye eklenir ve geçmişe kaydedilir. Bitirince “Toplu Durdur”a dokun.'**
+  String get helpBatchAnswer;
+
+  /// SSS sorusu: Wi-Fi QR ile bağlanma.
+  ///
+  /// In tr, this message translates to:
+  /// **'QR koddan Wi‑Fi’ye nasıl bağlanırım?'**
+  String get helpWifiQuestion;
+
+  /// SSS cevabı: Wi-Fi QR ile bağlanma.
+  ///
+  /// In tr, this message translates to:
+  /// **'Wi‑Fi QR kodunu tara; sonuç sayfasında ağ adı ve güvenlik türü görünür (parola gösterilmez). “Wi‑Fi’ye Bağlan”a dokun ve Android’in gösterdiği bağlantı isteğini onayla. Wi‑Fi kapalıysa sistem paneli açılır: Wi‑Fi’yi açıp uygulamaya dön. Bazı cihazlar bu yolla bağlanmayı desteklemez; o zaman ağa Wi‑Fi ayarlarından bağlan.'**
+  String get helpWifiAnswer;
+
+  /// SSS sorusu: QR oluşturma.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nasıl QR kod oluştururum?'**
+  String get helpCreateQuestion;
+
+  /// SSS cevabı: QR oluşturma.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oluştur sekmesinde türü seç (URL, metin, Wi‑Fi, e-posta, telefon, SMS, kişi kartı) ve alanları doldur; önizleme yazdıkça güncellenir. Premium’la QR’ın rengini değiştirip ortasına logo ekleyebilirsin.'**
+  String get helpCreateAnswer;
+
+  /// SSS sorusu: kaydetme ve paylaşma.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oluşturduğum QR’ı nasıl kaydeder ya da paylaşırım?'**
+  String get helpSaveShareQuestion;
+
+  /// SSS cevabı: kaydetme ve paylaşma.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önizlemenin altındaki “Galeriye kaydet” görseli fotoğraflarına kaydeder, “Paylaş” başka bir uygulamaya gönderir. “Geçmişe Ekle” ile kodu geçmişine de ekleyebilirsin.'**
+  String get helpSaveShareAnswer;
+
+  /// SSS sorusu: geçmişte arama ve dışa aktarma.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçmişte nasıl arar ya da dışa aktarırım?'**
+  String get helpHistoryQuestion;
+
+  /// SSS cevabı: geçmişte arama ve dışa aktarma.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçmiş sekmesinde üstteki kutuya yazarak ara; Tümü, Taranan ve Oluşturulan ile süz. Bir kaydın menüsünden kopyala, paylaş ya da sil; kaydı sola kaydırarak da silebilirsin. Premium’la sağ üstteki indirme düğmesi geçmişi CSV dosyası olarak paylaşır.'**
+  String get helpHistoryAnswer;
+
+  /// SSS sorusu: satın alımı geri yükleme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Premium satın alımımı nasıl geri yüklerim?'**
+  String get helpRestoreQuestion;
+
+  /// SSS cevabı: satın alımı geri yükleme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarlar’daki plan kartında “Satın Alımı Geri Yükle”ye dokun. Telefonda, Premium’u aldığın Google hesabıyla Play Store’a giriş yapmış olman gerekir. Satın alım tek seferliktir; yeniden ödeme yapmazsın.'**
+  String get helpRestoreAnswer;
 }
 
 class _AppLocalizationsDelegate

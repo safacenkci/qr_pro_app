@@ -12,25 +12,56 @@ class AppTheme {
   static const fieldRadius = 14.0;
   static const sheetRadius = 28.0;
 
-  static ThemeData light() {
+  static ThemeData light() => build(Brightness.light);
+
+  static ThemeData dark() => build(Brightness.dark);
+
+  /// Açık ya da koyu renk şeması. Tema seçim sayfasındaki küçük telefon
+  /// çizimleri de bunu kullanır; böylece önizleme gerçek renklerle çizilir.
+  static ColorScheme colorScheme(Brightness brightness) {
     // fidelity: birincil renk tohuma (marka rengi) yakın kalır; varsayılan
     // tonalSpot onu soluk mora çeviriyordu. fidelity'nin kap (container)
     // renkleri ise çok doygun; yumuşak yüzeyler için çivit / camgöbeği
-    // açık tonlarıyla değiştirilir (birincil: taranan, üçüncül: oluşturulan).
-    final scheme = ColorScheme.fromSeed(
+    // tonlarıyla değiştirilir (birincil: taranan, üçüncül: oluşturulan).
+    final base = ColorScheme.fromSeed(
       seedColor: seedColor,
+      brightness: brightness,
       dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
-    ).copyWith(
-      primary: seedColor,
-      onPrimary: Colors.white,
-      primaryContainer: const Color(0xFFE0E7FF),
-      onPrimaryContainer: const Color(0xFF312E81),
-      secondaryContainer: const Color(0xFFEEF0FF),
-      onSecondaryContainer: const Color(0xFF3730A3),
-      tertiary: const Color(0xFF0F766E),
-      tertiaryContainer: const Color(0xFFCCFBF1),
-      onTertiaryContainer: const Color(0xFF134E4A),
     );
+    if (brightness == Brightness.light) {
+      return base.copyWith(
+        primary: seedColor,
+        onPrimary: Colors.white,
+        primaryContainer: const Color(0xFFE0E7FF),
+        onPrimaryContainer: const Color(0xFF312E81),
+        secondaryContainer: const Color(0xFFEEF0FF),
+        onSecondaryContainer: const Color(0xFF3730A3),
+        tertiary: const Color(0xFF0F766E),
+        tertiaryContainer: const Color(0xFFCCFBF1),
+        onTertiaryContainer: const Color(0xFF134E4A),
+      );
+    }
+    // Koyu: koyu zeminde #4F46E5 düşük karşıtlık verir; aynı çividin açık
+    // tonu birincil olur (üstünde koyu yazı). Kaplar koyu çivit / camgöbeği,
+    // üstlerindeki yazı ve simgeler açık tonlarda.
+    return base.copyWith(
+      primary: const Color(0xFF818CF8),
+      onPrimary: const Color(0xFF1E1B4B),
+      primaryContainer: const Color(0xFF312E81),
+      onPrimaryContainer: const Color(0xFFE0E7FF),
+      secondaryContainer: const Color(0xFF2A2C52),
+      onSecondaryContainer: const Color(0xFFC7D2FE),
+      tertiary: const Color(0xFF5EEAD4),
+      onTertiary: const Color(0xFF042F2E),
+      tertiaryContainer: const Color(0xFF134E4A),
+      onTertiaryContainer: const Color(0xFFCCFBF1),
+    );
+  }
+
+  /// Açık ve koyu tema aynı bileşen ayarlarını paylaşır; yalnızca renk şeması
+  /// değişir.
+  static ThemeData build(Brightness brightness) {
+    final scheme = colorScheme(brightness);
     final base = ThemeData(useMaterial3: true, colorScheme: scheme);
     // ThemeData.textTheme yalnızca renk taşır; boyutlar sonradan eklenir.
     // Temada kullanılan stillerin boyutu olsun diye geometriyle birleştir.

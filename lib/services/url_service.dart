@@ -28,6 +28,11 @@ class UrlService {
   /// (SEND_SMS izni gerekmez).
   Future<bool> composeSms(QrSms sms) => _openSystemApp(sms.composeUri);
 
+  /// Hazır bir mailto adresini e-posta uygulamasında açar (ör. geri
+  /// bildirim, bkz. `FeedbackService.mailUri`). Uygulama yoksa false.
+  Future<bool> openMailto(Uri uri) =>
+      uri.scheme == 'mailto' ? _openSystemApp(uri) : Future.value(false);
+
   static const _systemAppSchemes = {'tel', 'mailto', 'sms'};
 
   /// Adresler [QrContent]'in doğrulanmış alanlarından kurulur; yine de

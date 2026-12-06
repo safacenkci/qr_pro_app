@@ -612,5 +612,278 @@
   "premiumBenefitCsv": "Geçmişi CSV olarak dışa aktar",
   "@premiumBenefitCsv": {
     "description": "Premium fayda listesi: CSV dışa aktarma."
+  },
+
+  "themeTitle": "Tema",
+  "@themeTitle": {
+    "description": "Ayarlar: tema satırı ve tema seçim sayfasının başlığı."
+  },
+
+  "themeSystem": "Sistem",
+  "@themeSystem": {
+    "description": "Tema seçeneği: cihazın açık/koyu ayarını izler."
+  },
+
+  "themeLight": "Açık",
+  "@themeLight": {
+    "description": "Tema seçeneği: açık tema."
+  },
+
+  "themeDark": "Koyu",
+  "@themeDark": {
+    "description": "Tema seçeneği: koyu tema."
+  },
+
+  "themeSheetHint": "Seçimin hemen uygulanır. Sistem, cihazının açık/koyu ayarını izler.",
+  "@themeSheetHint": {
+    "description": "Tema seçim sayfasında başlığın altındaki kısa açıklama."
+  },
+
+  "settingsSectionAppearance": "Görünüm",
+  "@settingsSectionAppearance": {
+    "description": "Ayarlar bölüm başlığı: tema ve dil."
+  },
+
+  "settingsSectionSupport": "Destek",
+  "@settingsSectionSupport": {
+    "description": "Ayarlar bölüm başlığı: yardım, değerlendirme, geri bildirim."
+  },
+
+  "settingsSectionAbout": "Hakkında",
+  "@settingsSectionAbout": {
+    "description": "Ayarlar bölüm başlığı: gizlilik politikası ve sürüm."
+  },
+
+  "helpTitle": "Yardım",
+  "@helpTitle": {
+    "description": "Ayarlar satırı ve Yardım sayfasının başlığı."
+  },
+
+  "helpSubtitle": "Sık sorulan sorular ve tanıtım",
+  "@helpSubtitle": {
+    "description": "Ayarlar: Yardım satırının alt yazısı."
+  },
+
+  "rateApp": "Uygulamayı değerlendir",
+  "@rateApp": {
+    "description": "Ayarlar satırı: Google Play sayfasını açar."
+  },
+
+  "rateAppSubtitle": "Google Play’de puan ver",
+  "@rateAppSubtitle": {
+    "description": "Ayarlar: değerlendir satırının alt yazısı."
+  },
+
+  "sendFeedback": "Geri bildirim gönder",
+  "@sendFeedback": {
+    "description": "Ayarlar satırı: geri bildirim e-postası açar."
+  },
+
+  "sendFeedbackSubtitle": "Öneri ya da sorun için e-posta yaz",
+  "@sendFeedbackSubtitle": {
+    "description": "Ayarlar: geri bildirim satırının alt yazısı."
+  },
+
+  "feedbackSubject": "QR Kod Okuyucu – geri bildirim (v{version})",
+  "@feedbackSubject": {
+    "description": "Geri bildirim e-postasının konusu; version: uygulama sürümü (ör. 1.2.0).",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+
+  "feedbackBodyAppVersion": "Uygulama sürümü: {version}",
+  "@feedbackBodyAppVersion": {
+    "description": "Geri bildirim e-postası gövdesindeki sürüm satırı; version: ör. 1.2.0 (6).",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+
+  "feedbackBodyAndroidVersion": "Android sürümü: {version}",
+  "@feedbackBodyAndroidVersion": {
+    "description": "Geri bildirim e-postası gövdesindeki Android sürümü satırı; version: ör. 14 (API 34).",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+
+  "feedbackNoMailApp": "E-posta uygulaması bulunamadı. Bize şu adresten yazabilirsin: {email}",
+  "@feedbackNoMailApp": {
+    "description": "E-posta uygulaması yoksa gösterilen bildirim; email: destek adresi (yanında Kopyala düğmesi).",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+
+  "storeOpenFailed": "Google Play açılamadı.",
+  "@storeOpenFailed": {
+    "description": "Değerlendir: mağaza sayfası açılamadı."
+  },
+
+  "onboardingSkip": "Atla",
+  "@onboardingSkip": {
+    "description": "Tanıtım: sağ üstteki atla düğmesi."
+  },
+
+  "onboardingNext": "İleri",
+  "@onboardingNext": {
+    "description": "Tanıtım: sonraki sayfa düğmesi."
+  },
+
+  "onboardingStart": "Başla",
+  "@onboardingStart": {
+    "description": "Tanıtım: son sayfadaki bitir düğmesi."
+  },
+
+  "onboardingPageIndicator": "Sayfa {current} / {total}",
+  "@onboardingPageIndicator": {
+    "description": "Tanıtım: sayfa noktalarının ekran okuyucu etiketi.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+
+  "onboardingScanTitle": "Saniyeler içinde tara",
+  "@onboardingScanTitle": {
+    "description": "Tanıtım 1. sayfa başlığı: tarama."
+  },
+
+  "onboardingScanBody": "Kamerayı QR koda tut, gerisini uygulama halletsin. Ekran görüntüsündeki kodları galeriden tara; Premium’la toplu taramada art arda okut.",
+  "@onboardingScanBody": {
+    "description": "Tanıtım 1. sayfa metni: kamera, galeriden tarama, toplu tarama."
+  },
+
+  "onboardingCreateTitle": "Kendi QR kodunu oluştur",
+  "@onboardingCreateTitle": {
+    "description": "Tanıtım 2. sayfa başlığı: oluşturma."
+  },
+
+  "onboardingCreateBody": "URL, metin, Wi‑Fi, e-posta, telefon, SMS ya da kişi kartı için QR kod oluştur. Galeriye kaydet ya da tek dokunuşla paylaş.",
+  "@onboardingCreateBody": {
+    "description": "Tanıtım 2. sayfa metni: QR türleri, kaydet ve paylaş."
+  },
+
+  "onboardingHistoryTitle": "Geçmişin elinin altında",
+  "@onboardingHistoryTitle": {
+    "description": "Tanıtım 3. sayfa başlığı: geçmiş."
+  },
+
+  "onboardingHistoryBody": "Taradığın kodlar geçmişe kendiliğinden kaydedilir, oluşturduklarını da ekleyebilirsin. Ara, türe göre süz; Premium’la CSV olarak dışa aktar.",
+  "@onboardingHistoryBody": {
+    "description": "Tanıtım 3. sayfa metni: arama, süzme, dışa aktarma."
+  },
+
+  "onboardingPrivateTitle": "Gizli ve sade",
+  "@onboardingPrivateTitle": {
+    "description": "Tanıtım 4. sayfa başlığı: gizlilik."
+  },
+
+  "onboardingPrivateBody": "Hesap yok, giriş yok. Geçmişin cihazında saklanır; uygulama taradığın ve oluşturduğun kodları hiçbir sunucuya göndermez.",
+  "@onboardingPrivateBody": {
+    "description": "Tanıtım 4. sayfa metni: veriler cihazda, hesap yok."
+  },
+
+  "helpFaqTitle": "Sık sorulan sorular",
+  "@helpFaqTitle": {
+    "description": "Yardım sayfası: SSS bölüm başlığı."
+  },
+
+  "helpShowWalkthrough": "Tanıtımı yeniden göster",
+  "@helpShowWalkthrough": {
+    "description": "Yardım sayfası: tanıtımı açan düğme."
+  },
+
+  "helpScanQuestion": "QR kodu nasıl taratırım?",
+  "@helpScanQuestion": {
+    "description": "SSS sorusu: tarama."
+  },
+
+  "helpScanAnswer": "Tara sekmesini aç ve kamerayı QR koda tut; kodu çerçeveye hizala. İlk seferde kamera izni istenir. Kod okununca içeriği bir sayfada açılır ve geçmişe kaydedilir. Karanlıkta sağ üstteki fener düğmesini kullan.",
+  "@helpScanAnswer": {
+    "description": "SSS cevabı: tarama."
+  },
+
+  "helpGalleryQuestion": "Galerideki bir görselden nasıl taratırım?",
+  "@helpGalleryQuestion": {
+    "description": "SSS sorusu: galeriden tarama."
+  },
+
+  "helpGalleryAnswer": "Tara sekmesinde “Galeriden Tara”ya dokun ve QR kod içeren bir görsel (ör. ekran görüntüsü) seç. Görselde kod bulunamazsa uyarı görürsün.",
+  "@helpGalleryAnswer": {
+    "description": "SSS cevabı: galeriden tarama."
+  },
+
+  "helpBatchQuestion": "Toplu tarama nedir?",
+  "@helpBatchQuestion": {
+    "description": "SSS sorusu: toplu tarama."
+  },
+
+  "helpBatchAnswer": "Premium özelliği. Tara sekmesinde “Toplu Tarama”ya dokun: okuttuğun kodlar sonuç sayfası açılmadan alttaki listeye eklenir ve geçmişe kaydedilir. Bitirince “Toplu Durdur”a dokun.",
+  "@helpBatchAnswer": {
+    "description": "SSS cevabı: toplu tarama."
+  },
+
+  "helpWifiQuestion": "QR koddan Wi‑Fi’ye nasıl bağlanırım?",
+  "@helpWifiQuestion": {
+    "description": "SSS sorusu: Wi-Fi QR ile bağlanma."
+  },
+
+  "helpWifiAnswer": "Wi‑Fi QR kodunu tara; sonuç sayfasında ağ adı ve güvenlik türü görünür (parola gösterilmez). “Wi‑Fi’ye Bağlan”a dokun ve Android’in gösterdiği bağlantı isteğini onayla. Wi‑Fi kapalıysa sistem paneli açılır: Wi‑Fi’yi açıp uygulamaya dön. Bazı cihazlar bu yolla bağlanmayı desteklemez; o zaman ağa Wi‑Fi ayarlarından bağlan.",
+  "@helpWifiAnswer": {
+    "description": "SSS cevabı: Wi-Fi QR ile bağlanma."
+  },
+
+  "helpCreateQuestion": "Nasıl QR kod oluştururum?",
+  "@helpCreateQuestion": {
+    "description": "SSS sorusu: QR oluşturma."
+  },
+
+  "helpCreateAnswer": "Oluştur sekmesinde türü seç (URL, metin, Wi‑Fi, e-posta, telefon, SMS, kişi kartı) ve alanları doldur; önizleme yazdıkça güncellenir. Premium’la QR’ın rengini değiştirip ortasına logo ekleyebilirsin.",
+  "@helpCreateAnswer": {
+    "description": "SSS cevabı: QR oluşturma."
+  },
+
+  "helpSaveShareQuestion": "Oluşturduğum QR’ı nasıl kaydeder ya da paylaşırım?",
+  "@helpSaveShareQuestion": {
+    "description": "SSS sorusu: kaydetme ve paylaşma."
+  },
+
+  "helpSaveShareAnswer": "Önizlemenin altındaki “Galeriye kaydet” görseli fotoğraflarına kaydeder, “Paylaş” başka bir uygulamaya gönderir. “Geçmişe Ekle” ile kodu geçmişine de ekleyebilirsin.",
+  "@helpSaveShareAnswer": {
+    "description": "SSS cevabı: kaydetme ve paylaşma."
+  },
+
+  "helpHistoryQuestion": "Geçmişte nasıl arar ya da dışa aktarırım?",
+  "@helpHistoryQuestion": {
+    "description": "SSS sorusu: geçmişte arama ve dışa aktarma."
+  },
+
+  "helpHistoryAnswer": "Geçmiş sekmesinde üstteki kutuya yazarak ara; Tümü, Taranan ve Oluşturulan ile süz. Bir kaydın menüsünden kopyala, paylaş ya da sil; kaydı sola kaydırarak da silebilirsin. Premium’la sağ üstteki indirme düğmesi geçmişi CSV dosyası olarak paylaşır.",
+  "@helpHistoryAnswer": {
+    "description": "SSS cevabı: geçmişte arama ve dışa aktarma."
+  },
+
+  "helpRestoreQuestion": "Premium satın alımımı nasıl geri yüklerim?",
+  "@helpRestoreQuestion": {
+    "description": "SSS sorusu: satın alımı geri yükleme."
+  },
+
+  "helpRestoreAnswer": "Ayarlar’daki plan kartında “Satın Alımı Geri Yükle”ye dokun. Telefonda, Premium’u aldığın Google hesabıyla Play Store’a giriş yapmış olman gerekir. Satın alım tek seferliktir; yeniden ödeme yapmazsın.",
+  "@helpRestoreAnswer": {
+    "description": "SSS cevabı: satın alımı geri yükleme."
   }
 }

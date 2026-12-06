@@ -13,6 +13,7 @@ import '../services/gallery_service.dart';
 import '../services/wifi_connect_service.dart';
 import '../services/system_settings_service.dart';
 import '../utils/wifi_qr.dart';
+import '../viewmodels/review_prompt_viewmodel.dart';
 import '../viewmodels/scan_viewmodel.dart';
 import '../widgets/premium_upsell_sheet.dart';
 import '../widgets/scan_result_sheet.dart';
@@ -79,6 +80,9 @@ class _ScanViewState extends ConsumerState<ScanView> {
 
     try {
       await _showResultSheet(trimmed);
+      // Sonuç gösterildi: başarılı işlem. Değerlendirme (eşik dolduysa)
+      // sayfa kapandıktan sonra istenir.
+      unawaited(ref.read(reviewPromptProvider).recordSuccess());
     } finally {
       if (mounted) {
         setState(() => _resultSheetOpen = false);
@@ -260,9 +264,16 @@ class _ScanViewState extends ConsumerState<ScanView> {
                                 );
                                 return;
                               }
-                              ref
+                              final sessionHadScan = ref
                                   .read(scanViewModelProvider.notifier)
                                   .toggleBatchMode();
+                              // Toplu tarama oturumu bir başarı sayılır;
+                              // değerlendirme kip kapandıktan sonra istenir.
+                              if (sessionHadScan) {
+                                unawaited(
+                                  ref.read(reviewPromptProvider).recordSuccess(),
+                                );
+                              }
                             },
                             icon: Icon(
                               !isPremium

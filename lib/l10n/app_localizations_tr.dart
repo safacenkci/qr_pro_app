@@ -447,4 +447,176 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get premiumBenefitCsv => 'Geçmişi CSV olarak dışa aktar';
+
+  @override
+  String get themeTitle => 'Tema';
+
+  @override
+  String get themeSystem => 'Sistem';
+
+  @override
+  String get themeLight => 'Açık';
+
+  @override
+  String get themeDark => 'Koyu';
+
+  @override
+  String get themeSheetHint =>
+      'Seçimin hemen uygulanır. Sistem, cihazının açık/koyu ayarını izler.';
+
+  @override
+  String get settingsSectionAppearance => 'Görünüm';
+
+  @override
+  String get settingsSectionSupport => 'Destek';
+
+  @override
+  String get settingsSectionAbout => 'Hakkında';
+
+  @override
+  String get helpTitle => 'Yardım';
+
+  @override
+  String get helpSubtitle => 'Sık sorulan sorular ve tanıtım';
+
+  @override
+  String get rateApp => 'Uygulamayı değerlendir';
+
+  @override
+  String get rateAppSubtitle => 'Google Play’de puan ver';
+
+  @override
+  String get sendFeedback => 'Geri bildirim gönder';
+
+  @override
+  String get sendFeedbackSubtitle => 'Öneri ya da sorun için e-posta yaz';
+
+  @override
+  String feedbackSubject(String version) {
+    return 'QR Kod Okuyucu – geri bildirim (v$version)';
+  }
+
+  @override
+  String feedbackBodyAppVersion(String version) {
+    return 'Uygulama sürümü: $version';
+  }
+
+  @override
+  String feedbackBodyAndroidVersion(String version) {
+    return 'Android sürümü: $version';
+  }
+
+  @override
+  String feedbackNoMailApp(String email) {
+    return 'E-posta uygulaması bulunamadı. Bize şu adresten yazabilirsin: $email';
+  }
+
+  @override
+  String get storeOpenFailed => 'Google Play açılamadı.';
+
+  @override
+  String get onboardingSkip => 'Atla';
+
+  @override
+  String get onboardingNext => 'İleri';
+
+  @override
+  String get onboardingStart => 'Başla';
+
+  @override
+  String onboardingPageIndicator(int current, int total) {
+    return 'Sayfa $current / $total';
+  }
+
+  @override
+  String get onboardingScanTitle => 'Saniyeler içinde tara';
+
+  @override
+  String get onboardingScanBody =>
+      'Kamerayı QR koda tut, gerisini uygulama halletsin. Ekran görüntüsündeki kodları galeriden tara; Premium’la toplu taramada art arda okut.';
+
+  @override
+  String get onboardingCreateTitle => 'Kendi QR kodunu oluştur';
+
+  @override
+  String get onboardingCreateBody =>
+      'URL, metin, Wi‑Fi, e-posta, telefon, SMS ya da kişi kartı için QR kod oluştur. Galeriye kaydet ya da tek dokunuşla paylaş.';
+
+  @override
+  String get onboardingHistoryTitle => 'Geçmişin elinin altında';
+
+  @override
+  String get onboardingHistoryBody =>
+      'Taradığın kodlar geçmişe kendiliğinden kaydedilir, oluşturduklarını da ekleyebilirsin. Ara, türe göre süz; Premium’la CSV olarak dışa aktar.';
+
+  @override
+  String get onboardingPrivateTitle => 'Gizli ve sade';
+
+  @override
+  String get onboardingPrivateBody =>
+      'Hesap yok, giriş yok. Geçmişin cihazında saklanır; uygulama taradığın ve oluşturduğun kodları hiçbir sunucuya göndermez.';
+
+  @override
+  String get helpFaqTitle => 'Sık sorulan sorular';
+
+  @override
+  String get helpShowWalkthrough => 'Tanıtımı yeniden göster';
+
+  @override
+  String get helpScanQuestion => 'QR kodu nasıl taratırım?';
+
+  @override
+  String get helpScanAnswer =>
+      'Tara sekmesini aç ve kamerayı QR koda tut; kodu çerçeveye hizala. İlk seferde kamera izni istenir. Kod okununca içeriği bir sayfada açılır ve geçmişe kaydedilir. Karanlıkta sağ üstteki fener düğmesini kullan.';
+
+  @override
+  String get helpGalleryQuestion => 'Galerideki bir görselden nasıl taratırım?';
+
+  @override
+  String get helpGalleryAnswer =>
+      'Tara sekmesinde “Galeriden Tara”ya dokun ve QR kod içeren bir görsel (ör. ekran görüntüsü) seç. Görselde kod bulunamazsa uyarı görürsün.';
+
+  @override
+  String get helpBatchQuestion => 'Toplu tarama nedir?';
+
+  @override
+  String get helpBatchAnswer =>
+      'Premium özelliği. Tara sekmesinde “Toplu Tarama”ya dokun: okuttuğun kodlar sonuç sayfası açılmadan alttaki listeye eklenir ve geçmişe kaydedilir. Bitirince “Toplu Durdur”a dokun.';
+
+  @override
+  String get helpWifiQuestion => 'QR koddan Wi‑Fi’ye nasıl bağlanırım?';
+
+  @override
+  String get helpWifiAnswer =>
+      'Wi‑Fi QR kodunu tara; sonuç sayfasında ağ adı ve güvenlik türü görünür (parola gösterilmez). “Wi‑Fi’ye Bağlan”a dokun ve Android’in gösterdiği bağlantı isteğini onayla. Wi‑Fi kapalıysa sistem paneli açılır: Wi‑Fi’yi açıp uygulamaya dön. Bazı cihazlar bu yolla bağlanmayı desteklemez; o zaman ağa Wi‑Fi ayarlarından bağlan.';
+
+  @override
+  String get helpCreateQuestion => 'Nasıl QR kod oluştururum?';
+
+  @override
+  String get helpCreateAnswer =>
+      'Oluştur sekmesinde türü seç (URL, metin, Wi‑Fi, e-posta, telefon, SMS, kişi kartı) ve alanları doldur; önizleme yazdıkça güncellenir. Premium’la QR’ın rengini değiştirip ortasına logo ekleyebilirsin.';
+
+  @override
+  String get helpSaveShareQuestion =>
+      'Oluşturduğum QR’ı nasıl kaydeder ya da paylaşırım?';
+
+  @override
+  String get helpSaveShareAnswer =>
+      'Önizlemenin altındaki “Galeriye kaydet” görseli fotoğraflarına kaydeder, “Paylaş” başka bir uygulamaya gönderir. “Geçmişe Ekle” ile kodu geçmişine de ekleyebilirsin.';
+
+  @override
+  String get helpHistoryQuestion => 'Geçmişte nasıl arar ya da dışa aktarırım?';
+
+  @override
+  String get helpHistoryAnswer =>
+      'Geçmiş sekmesinde üstteki kutuya yazarak ara; Tümü, Taranan ve Oluşturulan ile süz. Bir kaydın menüsünden kopyala, paylaş ya da sil; kaydı sola kaydırarak da silebilirsin. Premium’la sağ üstteki indirme düğmesi geçmişi CSV dosyası olarak paylaşır.';
+
+  @override
+  String get helpRestoreQuestion =>
+      'Premium satın alımımı nasıl geri yüklerim?';
+
+  @override
+  String get helpRestoreAnswer =>
+      'Ayarlar’daki plan kartında “Satın Alımı Geri Yükle”ye dokun. Telefonda, Premium’u aldığın Google hesabıyla Play Store’a giriş yapmış olman gerekir. Satın alım tek seferliktir; yeniden ödeme yapmazsın.';
 }

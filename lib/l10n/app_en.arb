@@ -126,5 +126,9 @@
   "phoneHint": "+1 555 123 4567",
   "emailHint": "name@example.com",
   "invalidPhone": "Enter a valid phone number",
-  "invalidEmail": "Enter a valid email address"
+  "invalidEmail": "Enter a valid email address",
+  "actionCall": "Call",
+  "actionEmail": "Write email",
+  "actionSms": "Send SMS",
+  "actionNoApp": "No app found to open this."
 }

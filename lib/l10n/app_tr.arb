@@ -528,5 +528,25 @@
   "invalidEmail": "Geçerli bir e-posta adresi girin",
   "@invalidEmail": {
     "description": "E-posta alanı geçersizken gösterilen hata."
+  },
+
+  "actionCall": "Ara",
+  "@actionCall": {
+    "description": "Tarama sonucu: telefon numarasını çeviricide açan düğme (arama kullanıcıya kalır)."
+  },
+
+  "actionEmail": "E-posta yaz",
+  "@actionEmail": {
+    "description": "Tarama sonucu: e-posta uygulamasında yeni ileti açan düğme."
+  },
+
+  "actionSms": "SMS gönder",
+  "@actionSms": {
+    "description": "Tarama sonucu: mesajlaşma uygulamasında yeni SMS açan düğme."
+  },
+
+  "actionNoApp": "Bunu açabilecek bir uygulama bulunamadı.",
+  "@actionNoApp": {
+    "description": "Telefon, e-posta ya da SMS uygulaması açılamadığında gösterilen bildirim."
   }
 }

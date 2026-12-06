@@ -14,11 +14,13 @@ import '../services/url_service.dart';
 import '../services/gallery_service.dart';
 import '../services/wifi_connect_service.dart';
 import '../services/system_settings_service.dart';
+import '../utils/qr_content.dart';
 import '../utils/safe_url.dart';
 import '../utils/validators.dart';
 import '../utils/wifi_qr.dart';
 import '../viewmodels/scan_viewmodel.dart';
 import '../widgets/premium_upsell_dialog.dart';
+import '../widgets/qr_content_details.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 final _scannerControllerProvider =
@@ -283,8 +285,11 @@ class _ScanViewState extends ConsumerState<ScanView> {
       showDragHandle: true,
       isScrollControlled: true,
       builder: (context) {
-        final isUrl = Validators.looksLikeUrl(value);
         final wifi = WifiQr.parse(value);
+        // Telefon / e-posta / SMS / kişi kartı (bkz. QrContent); bunlar URL
+        // sayılmaz, SafeUrl'den zaten geçmez.
+        final content = wifi == null ? QrContent.parse(value) : null;
+        final isUrl = content == null && Validators.looksLikeUrl(value);
         final urlWarnings = isUrl ? SafeUrl.warningsFor(value) : null;
         final l10n = AppLocalizations.of(context);
 
@@ -305,6 +310,24 @@ class _ScanViewState extends ConsumerState<ScanView> {
               const SizedBox(height: 8),
               if (wifi != null) ...[
                 Text(wifi.ssid, style: Theme.of(context).textTheme.titleMedium),
+              ] else if (content != null) ...[
+                Text(
+                  QrContentDetails.typeLabel(l10n, content),
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                const SizedBox(height: 4),
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxHeight: MediaQuery.of(context).size.height * 0.45,
+                  ),
+                  child: SingleChildScrollView(
+                    child: QrContentDetails(
+                      content: content,
+                      onDial: _dial,
+                      onEmail: _composeEmail,
+                    ),
+                  ),
+                ),
               ] else ...[
                 // Uzun içerik (QR en çok ~7 bin karakter) sayfayı taşırmasın.
                 ConstrainedBox(
@@ -378,7 +401,41 @@ class _ScanViewState extends ConsumerState<ScanView> {
                       icon: const Icon(Icons.share_outlined),
                       label: Text(l10n.share),
                     ),
-                  if (wifi == null)
+                  // İletişim içeriği: uygun sistem uygulamasını açan düğme.
+                  // Alanlar tek tek kopyalanır (QrContentDetails).
+                  if (content is QrPhone)
+                    FilledButton.icon(
+                      onPressed: () => _dial(content),
+                      icon: const Icon(Icons.call_outlined),
+                      label: Text(l10n.actionCall),
+                    ),
+                  if (content is QrSms)
+                    FilledButton.icon(
+                      onPressed: () => _composeSms(content),
+                      icon: const Icon(Icons.sms_outlined),
+                      label: Text(l10n.actionSms),
+                    ),
+                  if (content is QrEmail)
+                    FilledButton.icon(
+                      onPressed: () => _composeEmail(content),
+                      icon: const Icon(Icons.email_outlined),
+                      label: Text(l10n.actionEmail),
+                    ),
+                  if (content is QrContact && content.phones.isNotEmpty)
+                    FilledButton.icon(
+                      onPressed: () => _dial(QrPhone(content.phones.first)),
+                      icon: const Icon(Icons.call_outlined),
+                      label: Text(l10n.actionCall),
+                    ),
+                  if (content is QrContact && content.emails.isNotEmpty)
+                    FilledButton.tonalIcon(
+                      onPressed: () => _composeEmail(
+                        QrEmail(address: content.emails.first),
+                      ),
+                      icon: const Icon(Icons.email_outlined),
+                      label: Text(l10n.actionEmail),
+                    ),
+                  if (wifi == null && content == null)
                     FilledButton.icon(
                       onPressed: () async {
                         await Clipboard.setData(ClipboardData(text: value));
@@ -422,6 +479,25 @@ class _ScanViewState extends ConsumerState<ScanView> {
           ),
         );
       },
+    );
+  }
+
+  // Telefon / e-posta / SMS: yalnızca kullanıcı düğmeye basınca sistem
+  // uygulaması açılır; arama ya da gönderme orada kullanıcıya kalır.
+  Future<void> _dial(QrPhone phone) =>
+      _openSystemApp(() => ref.read(urlServiceProvider).dial(phone));
+
+  Future<void> _composeEmail(QrEmail email) =>
+      _openSystemApp(() => ref.read(urlServiceProvider).composeEmail(email));
+
+  Future<void> _composeSms(QrSms sms) =>
+      _openSystemApp(() => ref.read(urlServiceProvider).composeSms(sms));
+
+  Future<void> _openSystemApp(Future<bool> Function() open) async {
+    final ok = await open();
+    if (ok || !mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(AppLocalizations.of(context).actionNoApp)),
     );
   }
 

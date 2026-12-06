@@ -812,6 +812,30 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Geçerli bir e-posta adresi girin'**
   String get invalidEmail;
+
+  /// Tarama sonucu: telefon numarasını çeviricide açan düğme (arama kullanıcıya kalır).
+  ///
+  /// In tr, this message translates to:
+  /// **'Ara'**
+  String get actionCall;
+
+  /// Tarama sonucu: e-posta uygulamasında yeni ileti açan düğme.
+  ///
+  /// In tr, this message translates to:
+  /// **'E-posta yaz'**
+  String get actionEmail;
+
+  /// Tarama sonucu: mesajlaşma uygulamasında yeni SMS açan düğme.
+  ///
+  /// In tr, this message translates to:
+  /// **'SMS gönder'**
+  String get actionSms;
+
+  /// Telefon, e-posta ya da SMS uygulaması açılamadığında gösterilen bildirim.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bunu açabilecek bir uygulama bulunamadı.'**
+  String get actionNoApp;
 }
 
 class _AppLocalizationsDelegate

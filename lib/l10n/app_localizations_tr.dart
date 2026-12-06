@@ -396,4 +396,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get invalidEmail => 'Geçerli bir e-posta adresi girin';
+
+  @override
+  String get actionCall => 'Ara';
+
+  @override
+  String get actionEmail => 'E-posta yaz';
+
+  @override
+  String get actionSms => 'SMS gönder';
+
+  @override
+  String get actionNoApp => 'Bunu açabilecek bir uygulama bulunamadı.';
 }

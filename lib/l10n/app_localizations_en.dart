@@ -396,4 +396,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invalidEmail => 'Enter a valid email address';
+
+  @override
+  String get actionCall => 'Call';
+
+  @override
+  String get actionEmail => 'Write email';
+
+  @override
+  String get actionSms => 'Send SMS';
+
+  @override
+  String get actionNoApp => 'No app found to open this.';
 }

@@ -14,10 +14,22 @@ class AppTheme {
 
   static ThemeData light() {
     // fidelity: birincil renk tohuma (marka rengi) yakın kalır; varsayılan
-    // tonalSpot onu soluk mora çeviriyordu.
+    // tonalSpot onu soluk mora çeviriyordu. fidelity'nin kap (container)
+    // renkleri ise çok doygun; yumuşak yüzeyler için çivit / camgöbeği
+    // açık tonlarıyla değiştirilir (birincil: taranan, üçüncül: oluşturulan).
     final scheme = ColorScheme.fromSeed(
       seedColor: seedColor,
       dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
+    ).copyWith(
+      primary: seedColor,
+      onPrimary: Colors.white,
+      primaryContainer: const Color(0xFFE0E7FF),
+      onPrimaryContainer: const Color(0xFF312E81),
+      secondaryContainer: const Color(0xFFEEF0FF),
+      onSecondaryContainer: const Color(0xFF3730A3),
+      tertiary: const Color(0xFF0F766E),
+      tertiaryContainer: const Color(0xFFCCFBF1),
+      onTertiaryContainer: const Color(0xFF134E4A),
     );
     final base = ThemeData(useMaterial3: true, colorScheme: scheme);
     // ThemeData.textTheme yalnızca renk taşır; boyutlar sonradan eklenir.

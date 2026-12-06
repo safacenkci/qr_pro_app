@@ -12,6 +12,7 @@ import '../l10n/app_localizations.dart';
 import '../services/gallery_service.dart';
 import '../services/premium_service.dart';
 import '../services/share_service.dart';
+import '../utils/validators.dart';
 import '../viewmodels/generate_viewmodel.dart';
 import '../widgets/premium_upsell_dialog.dart';
 
@@ -24,38 +25,12 @@ class GenerateView extends ConsumerStatefulWidget {
 
 class _GenerateViewState extends ConsumerState<GenerateView> {
   final _screenshot = ScreenshotController();
-  late final TextEditingController _textController;
-  late final TextEditingController _urlController;
-  late final TextEditingController _ssidController;
-  late final TextEditingController _passwordController;
-
-  @override
-  void initState() {
-    super.initState();
-    _textController = TextEditingController();
-    _urlController = TextEditingController();
-    _ssidController = TextEditingController();
-    _passwordController = TextEditingController();
-  }
+  final _controllers = _FormControllers();
 
   @override
   void dispose() {
-    _textController.dispose();
-    _urlController.dispose();
-    _ssidController.dispose();
-    _passwordController.dispose();
+    _controllers.dispose();
     super.dispose();
-  }
-
-  void _syncControllers(GenerateState state) {
-    // Keep controllers in sync with state if state is changed programmatically.
-    // (We avoid over-optimizing cursor behavior for now; this is good enough.)
-    if (_textController.text != state.text) _textController.text = state.text;
-    if (_urlController.text != state.url) _urlController.text = state.url;
-    if (_ssidController.text != state.wifiSsid) _ssidController.text = state.wifiSsid;
-    if (_passwordController.text != state.wifiPassword) {
-      _passwordController.text = state.wifiPassword;
-    }
   }
 
   @override
@@ -66,7 +41,7 @@ class _GenerateViewState extends ConsumerState<GenerateView> {
     final data = state.data;
     final l10n = AppLocalizations.of(context);
 
-    _syncControllers(state);
+    _controllers.sync(state);
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.generateTitle)),
@@ -84,36 +59,9 @@ class _GenerateViewState extends ConsumerState<GenerateView> {
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const SizedBox(height: 10),
-                  SegmentedButton<GenerateType>(
-                    segments: [
-                      ButtonSegment(
-                        value: GenerateType.text,
-                        label: Text(l10n.generateTypeText),
-                        icon: const Icon(Icons.text_fields),
-                      ),
-                      ButtonSegment(
-                        value: GenerateType.url,
-                        label: Text(l10n.generateTypeUrl),
-                        icon: const Icon(Icons.link),
-                      ),
-                      ButtonSegment(
-                        value: GenerateType.wifi,
-                        label: Text(l10n.generateTypeWifi),
-                        icon: const Icon(Icons.wifi),
-                      ),
-                    ],
-                    selected: {state.type},
-                    onSelectionChanged: (s) => vm.setType(s.first),
-                  ),
+                  _TypeSelector(selected: state.type, onSelected: vm.setType),
                   const SizedBox(height: 14),
-                  _Form(
-                    state: state,
-                    vm: vm,
-                    textController: _textController,
-                    urlController: _urlController,
-                    ssidController: _ssidController,
-                    passwordController: _passwordController,
-                  ),
+                  _Form(state: state, vm: vm, controllers: _controllers),
                 ],
               ),
             ),
@@ -338,26 +286,139 @@ class _GenerateViewState extends ConsumerState<GenerateView> {
   }
 }
 
-class _Form extends StatelessWidget {
-  const _Form({
-    required this.state,
-    required this.vm,
-    required this.textController,
-    required this.urlController,
-    required this.ssidController,
-    required this.passwordController,
-  });
+/// Form alanlarının denetleyicileri. Durum programla değişirse (ör. Wi‑Fi'de
+/// "parolasız" seçilince parolanın silinmesi) [sync] alanları günceller.
+class _FormControllers {
+  final text = TextEditingController();
+  final url = TextEditingController();
+  final ssid = TextEditingController();
+  final password = TextEditingController();
+  final emailAddress = TextEditingController();
+  final emailSubject = TextEditingController();
+  final emailBody = TextEditingController();
+  final phone = TextEditingController();
+  final smsNumber = TextEditingController();
+  final smsMessage = TextEditingController();
+  final contactName = TextEditingController();
+  final contactPhone = TextEditingController();
+  final contactEmail = TextEditingController();
+  final contactOrganization = TextEditingController();
 
-  final GenerateState state;
-  final GenerateViewModel vm;
-  final TextEditingController textController;
-  final TextEditingController urlController;
-  final TextEditingController ssidController;
-  final TextEditingController passwordController;
+  List<TextEditingController> get _all => [
+        text,
+        url,
+        ssid,
+        password,
+        emailAddress,
+        emailSubject,
+        emailBody,
+        phone,
+        smsNumber,
+        smsMessage,
+        contactName,
+        contactPhone,
+        contactEmail,
+        contactOrganization,
+      ];
+
+  void sync(GenerateState s) {
+    // (We avoid over-optimizing cursor behavior for now; this is good enough.)
+    void set(TextEditingController c, String v) {
+      if (c.text != v) c.text = v;
+    }
+
+    set(text, s.text);
+    set(url, s.url);
+    set(ssid, s.wifiSsid);
+    set(password, s.wifiPassword);
+    set(emailAddress, s.emailAddress);
+    set(emailSubject, s.emailSubject);
+    set(emailBody, s.emailBody);
+    set(phone, s.phone);
+    set(smsNumber, s.smsNumber);
+    set(smsMessage, s.smsMessage);
+    set(contactName, s.contactName);
+    set(contactPhone, s.contactPhone);
+    set(contactEmail, s.contactEmail);
+    set(contactOrganization, s.contactOrganization);
+  }
+
+  void dispose() {
+    for (final c in _all) {
+      c.dispose();
+    }
+  }
+}
+
+/// İçerik türü seçimi: yedi tür dar ekranda taşmasın diye yatay kaydırılan
+/// ChoiceChip satırı.
+class _TypeSelector extends StatelessWidget {
+  const _TypeSelector({required this.selected, required this.onSelected});
+
+  final GenerateType selected;
+  final ValueChanged<GenerateType> onSelected;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final types = <(GenerateType, String, IconData)>[
+      (GenerateType.text, l10n.generateTypeText, Icons.text_fields),
+      (GenerateType.url, l10n.generateTypeUrl, Icons.link),
+      (GenerateType.wifi, l10n.generateTypeWifi, Icons.wifi),
+      (GenerateType.email, l10n.generateTypeEmail, Icons.email_outlined),
+      (GenerateType.phone, l10n.generateTypePhone, Icons.phone_outlined),
+      (GenerateType.sms, l10n.generateTypeSms, Icons.sms_outlined),
+      (GenerateType.contact, l10n.generateTypeContact, Icons.contact_page_outlined),
+    ];
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          for (final (type, label, icon) in types)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 8),
+              child: ChoiceChip(
+                key: ValueKey('generate_type_${type.name}'),
+                avatar: Icon(icon, size: 18),
+                label: Text(label),
+                selected: selected == type,
+                showCheckmark: false,
+                onSelected: (_) => onSelected(type),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Form extends StatelessWidget {
+  const _Form({
+    required this.state,
+    required this.vm,
+    required this.controllers,
+  });
+
+  final GenerateState state;
+  final GenerateViewModel vm;
+  final _FormControllers controllers;
+
+  /// Doldurulmuş ama geçersiz alan için hata metni; boşken hata gösterilmez.
+  static String? _error(String value, bool Function(String) isValid,
+      String message) {
+    if (value.trim().isEmpty || isValid(value)) return null;
+    return message;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final c = controllers;
+    final textController = c.text;
+    final urlController = c.url;
+    final ssidController = c.ssid;
+    final passwordController = c.password;
+    const gap = SizedBox(height: 10);
     switch (state.type) {
       case GenerateType.text:
         return TextField(
@@ -427,8 +488,154 @@ class _Form extends StatelessWidget {
             ),
           ],
         );
+      case GenerateType.email:
+        return Column(
+          children: [
+            TextField(
+              key: const ValueKey('generate_email_address'),
+              controller: c.emailAddress,
+              onChanged: vm.setEmailAddress,
+              decoration: InputDecoration(
+                labelText: l10n.fieldEmail,
+                hintText: l10n.emailHint,
+                errorText: _error(state.emailAddress, Validators.isValidEmail,
+                    l10n.invalidEmail),
+              ),
+              keyboardType: TextInputType.emailAddress,
+              autocorrect: false,
+              maxLength: Validators.maxEmailLength,
+              buildCounter: _noCounter,
+            ),
+            gap,
+            TextField(
+              key: const ValueKey('generate_email_subject'),
+              controller: c.emailSubject,
+              onChanged: vm.setEmailSubject,
+              decoration: InputDecoration(labelText: l10n.fieldSubject),
+              maxLength: Validators.maxSubjectLength,
+              buildCounter: _noCounter,
+            ),
+            gap,
+            TextField(
+              key: const ValueKey('generate_email_body'),
+              controller: c.emailBody,
+              onChanged: vm.setEmailBody,
+              decoration: InputDecoration(labelText: l10n.fieldMessage),
+              maxLines: 4,
+              minLines: 2,
+              maxLength: Validators.maxMessageLength,
+            ),
+          ],
+        );
+      case GenerateType.phone:
+        return TextField(
+          key: const ValueKey('generate_phone'),
+          controller: c.phone,
+          onChanged: vm.setPhone,
+          decoration: InputDecoration(
+            labelText: l10n.fieldPhone,
+            hintText: l10n.phoneHint,
+            errorText:
+                _error(state.phone, Validators.isValidPhone, l10n.invalidPhone),
+          ),
+          keyboardType: TextInputType.phone,
+          maxLength: Validators.maxPhoneLength,
+          buildCounter: _noCounter,
+        );
+      case GenerateType.sms:
+        return Column(
+          children: [
+            TextField(
+              key: const ValueKey('generate_sms_number'),
+              controller: c.smsNumber,
+              onChanged: vm.setSmsNumber,
+              decoration: InputDecoration(
+                labelText: l10n.fieldPhone,
+                hintText: l10n.phoneHint,
+                errorText: _error(state.smsNumber, Validators.isValidPhone,
+                    l10n.invalidPhone),
+              ),
+              keyboardType: TextInputType.phone,
+              maxLength: Validators.maxPhoneLength,
+              buildCounter: _noCounter,
+            ),
+            gap,
+            TextField(
+              key: const ValueKey('generate_sms_message'),
+              controller: c.smsMessage,
+              onChanged: vm.setSmsMessage,
+              decoration: InputDecoration(labelText: l10n.fieldMessage),
+              maxLines: 4,
+              minLines: 2,
+              maxLength: Validators.maxMessageLength,
+            ),
+          ],
+        );
+      case GenerateType.contact:
+        return Column(
+          children: [
+            TextField(
+              key: const ValueKey('generate_contact_name'),
+              controller: c.contactName,
+              onChanged: vm.setContactName,
+              decoration: InputDecoration(labelText: l10n.fieldName),
+              textCapitalization: TextCapitalization.words,
+              maxLength: Validators.maxNameLength,
+              buildCounter: _noCounter,
+            ),
+            gap,
+            TextField(
+              key: const ValueKey('generate_contact_phone'),
+              controller: c.contactPhone,
+              onChanged: vm.setContactPhone,
+              decoration: InputDecoration(
+                labelText: l10n.fieldPhone,
+                hintText: l10n.phoneHint,
+                errorText: _error(state.contactPhone, Validators.isValidPhone,
+                    l10n.invalidPhone),
+              ),
+              keyboardType: TextInputType.phone,
+              maxLength: Validators.maxPhoneLength,
+              buildCounter: _noCounter,
+            ),
+            gap,
+            TextField(
+              key: const ValueKey('generate_contact_email'),
+              controller: c.contactEmail,
+              onChanged: vm.setContactEmail,
+              decoration: InputDecoration(
+                labelText: l10n.fieldEmail,
+                hintText: l10n.emailHint,
+                errorText: _error(state.contactEmail, Validators.isValidEmail,
+                    l10n.invalidEmail),
+              ),
+              keyboardType: TextInputType.emailAddress,
+              autocorrect: false,
+              maxLength: Validators.maxEmailLength,
+              buildCounter: _noCounter,
+            ),
+            gap,
+            TextField(
+              key: const ValueKey('generate_contact_org'),
+              controller: c.contactOrganization,
+              onChanged: vm.setContactOrganization,
+              decoration: InputDecoration(labelText: l10n.fieldOrganization),
+              maxLength: Validators.maxNameLength,
+              buildCounter: _noCounter,
+            ),
+          ],
+        );
     }
   }
+
+  /// Kısa alanlarda karakter sayacı gizlenir (sınır yine uygulanır).
+  static Widget? _noCounter(
+    BuildContext context, {
+    required int currentLength,
+    required bool isFocused,
+    required int? maxLength,
+  }) =>
+      null;
 }
 
 class _QrPreview extends StatelessWidget {

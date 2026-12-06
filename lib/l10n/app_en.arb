@@ -112,5 +112,19 @@
   "premiumMsgPaymentPending": "Waiting for payment confirmation…",
   "premiumMsgPurchaseFailed": "The purchase couldn't be completed.",
   "premiumMsgPurchaseSuccess": "Thanks! Premium is now active.",
-  "premiumMsgVerificationFailed": "Couldn't verify the purchase."
+  "premiumMsgVerificationFailed": "Couldn't verify the purchase.",
+  "generateTypeEmail": "Email",
+  "generateTypePhone": "Phone",
+  "generateTypeSms": "SMS",
+  "generateTypeContact": "Contact",
+  "fieldName": "Full name",
+  "fieldPhone": "Phone",
+  "fieldEmail": "Email",
+  "fieldOrganization": "Organization",
+  "fieldSubject": "Subject",
+  "fieldMessage": "Message",
+  "phoneHint": "+1 555 123 4567",
+  "emailHint": "name@example.com",
+  "invalidPhone": "Enter a valid phone number",
+  "invalidEmail": "Enter a valid email address"
 }

@@ -728,6 +728,90 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Satın alma doğrulanamadı.'**
   String get premiumMsgVerificationFailed;
+
+  /// İçerik türü: e-posta (adres, konu, mesaj).
+  ///
+  /// In tr, this message translates to:
+  /// **'E-posta'**
+  String get generateTypeEmail;
+
+  /// İçerik türü: telefon numarası.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefon'**
+  String get generateTypePhone;
+
+  /// İçerik türü: SMS (numara ve mesaj).
+  ///
+  /// In tr, this message translates to:
+  /// **'SMS'**
+  String get generateTypeSms;
+
+  /// İçerik türü: kişi kartı (ad, telefon, e-posta, kurum).
+  ///
+  /// In tr, this message translates to:
+  /// **'Kişi kartı'**
+  String get generateTypeContact;
+
+  /// Kişi kartındaki ad alanı (oluşturma formu ve tarama sonucu).
+  ///
+  /// In tr, this message translates to:
+  /// **'Ad soyad'**
+  String get fieldName;
+
+  /// Telefon numarası alanı (oluşturma formu ve tarama sonucu).
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefon'**
+  String get fieldPhone;
+
+  /// E-posta adresi alanı (oluşturma formu ve tarama sonucu).
+  ///
+  /// In tr, this message translates to:
+  /// **'E-posta'**
+  String get fieldEmail;
+
+  /// Kişi kartındaki kurum/şirket alanı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kurum'**
+  String get fieldOrganization;
+
+  /// E-posta konusu alanı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konu'**
+  String get fieldSubject;
+
+  /// E-posta gövdesi ya da SMS metni alanı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mesaj'**
+  String get fieldMessage;
+
+  /// Telefon alanındaki örnek numara (ipucu).
+  ///
+  /// In tr, this message translates to:
+  /// **'+90 555 123 45 67'**
+  String get phoneHint;
+
+  /// E-posta alanındaki örnek adres (ipucu).
+  ///
+  /// In tr, this message translates to:
+  /// **'ornek@alanadi.com'**
+  String get emailHint;
+
+  /// Telefon alanı geçersizken gösterilen hata.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçerli bir telefon numarası girin'**
+  String get invalidPhone;
+
+  /// E-posta alanı geçersizken gösterilen hata.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçerli bir e-posta adresi girin'**
+  String get invalidEmail;
 }
 
 class _AppLocalizationsDelegate

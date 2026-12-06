@@ -354,4 +354,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get premiumMsgVerificationFailed => 'Couldn\'t verify the purchase.';
+
+  @override
+  String get generateTypeEmail => 'Email';
+
+  @override
+  String get generateTypePhone => 'Phone';
+
+  @override
+  String get generateTypeSms => 'SMS';
+
+  @override
+  String get generateTypeContact => 'Contact';
+
+  @override
+  String get fieldName => 'Full name';
+
+  @override
+  String get fieldPhone => 'Phone';
+
+  @override
+  String get fieldEmail => 'Email';
+
+  @override
+  String get fieldOrganization => 'Organization';
+
+  @override
+  String get fieldSubject => 'Subject';
+
+  @override
+  String get fieldMessage => 'Message';
+
+  @override
+  String get phoneHint => '+1 555 123 4567';
+
+  @override
+  String get emailHint => 'name@example.com';
+
+  @override
+  String get invalidPhone => 'Enter a valid phone number';
+
+  @override
+  String get invalidEmail => 'Enter a valid email address';
 }

@@ -354,4 +354,46 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get premiumMsgVerificationFailed => 'Satın alma doğrulanamadı.';
+
+  @override
+  String get generateTypeEmail => 'E-posta';
+
+  @override
+  String get generateTypePhone => 'Telefon';
+
+  @override
+  String get generateTypeSms => 'SMS';
+
+  @override
+  String get generateTypeContact => 'Kişi kartı';
+
+  @override
+  String get fieldName => 'Ad soyad';
+
+  @override
+  String get fieldPhone => 'Telefon';
+
+  @override
+  String get fieldEmail => 'E-posta';
+
+  @override
+  String get fieldOrganization => 'Kurum';
+
+  @override
+  String get fieldSubject => 'Konu';
+
+  @override
+  String get fieldMessage => 'Mesaj';
+
+  @override
+  String get phoneHint => '+90 555 123 45 67';
+
+  @override
+  String get emailHint => 'ornek@alanadi.com';
+
+  @override
+  String get invalidPhone => 'Geçerli bir telefon numarası girin';
+
+  @override
+  String get invalidEmail => 'Geçerli bir e-posta adresi girin';
 }

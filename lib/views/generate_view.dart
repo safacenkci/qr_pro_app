@@ -43,138 +43,185 @@ class _GenerateViewState extends ConsumerState<GenerateView> {
 
     _controllers.sync(state);
 
+    final theme = Theme.of(context);
+    final hasData = data.trim().isNotEmpty;
+    final customized =
+        state.logoPath != null || state.qrColor != Colors.black;
+
     return Scaffold(
       appBar: AppBar(title: Text(l10n.generateTitle)),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        // Klavye açıkken liste kayar, odaktaki alan görünür kalır; sürükleyince
+        // klavye kapanır.
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
         children: [
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    l10n.generateType,
-                    style: Theme.of(context).textTheme.titleMedium,
+          // Önizleme en üstte: beyaz, yuvarlak köşeli, hafif gölgeli kart.
+          Container(
+            key: const ValueKey('generate_preview_card'),
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(24),
+              boxShadow: [
+                BoxShadow(
+                  color: theme.colorScheme.shadow.withValues(alpha: 0.08),
+                  blurRadius: 24,
+                  offset: const Offset(0, 8),
+                ),
+              ],
+            ),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                // _QrPreview'ün kendi iç boşluğu 2 × 12.
+                final size = (constraints.maxWidth - 24).clamp(160.0, 260.0);
+                return Center(
+                  child: Screenshot(
+                    controller: _screenshot,
+                    child: _QrPreview(
+                      data: data.isEmpty ? ' ' : data,
+                      color: state.qrColor,
+                      logoPath: state.logoPath,
+                      size: size,
+                    ),
                   ),
-                  const SizedBox(height: 10),
-                  _TypeSelector(selected: state.type, onSelected: vm.setType),
-                  const SizedBox(height: 14),
-                  _Form(state: state, vm: vm, controllers: _controllers),
-                ],
-              ),
+                );
+              },
             ),
           ),
-          const SizedBox(height: 12),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        l10n.generatePreview,
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                      if (state.logoPath != null)
-                        IconButton(
-                          tooltip: l10n.generateResetCustomization,
-                          onPressed: vm.resetCustomization,
-                          icon: const Icon(Icons.close),
-                        ),
-                    ],
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              Expanded(
+                child: FilledButton.tonalIcon(
+                  key: const ValueKey('generate_share'),
+                  style: _compactPill,
+                  onPressed: hasData ? _shareQrAsImage : null,
+                  icon: const Icon(Icons.share_outlined),
+                  label: Text(
+                    l10n.share,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(height: 10),
-                  Center(
-                    child: Screenshot(
-                      controller: _screenshot,
-                      child: _QrPreview(
-                        data: data.isEmpty ? ' ' : data,
-                        color: state.qrColor,
-                        logoPath: state.logoPath,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: FilledButton.icon(
+                  key: const ValueKey('generate_save'),
+                  style: _compactPill,
+                  onPressed: hasData ? _saveQrToGallery : null,
+                  icon: const Icon(Icons.download),
+                  label: Text(
+                    l10n.saveToGallery,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          Center(
+            child: TextButton.icon(
+              key: const ValueKey('generate_add_history'),
+              onPressed: () async {
+                await vm.saveToHistoryIfValid();
+                if (!context.mounted) return;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(l10n.addedToHistory)),
+                );
+              },
+              icon: const Icon(Icons.history),
+              label: Text(l10n.addToHistory),
+            ),
+          ),
+          const SizedBox(height: 8),
+          _SectionTitle(l10n.generateType),
+          const SizedBox(height: 8),
+          _TypeSelector(selected: state.type, onSelected: vm.setType),
+          const SizedBox(height: 16),
+          _Form(state: state, vm: vm, controllers: _controllers),
+          const SizedBox(height: 24),
+          _SectionTitle(
+            l10n.generateCustomization,
+            trailing: customized
+                ? TextButton.icon(
+                    onPressed: vm.resetCustomization,
+                    icon: const Icon(Icons.restart_alt, size: 18),
+                    label: Text(l10n.generateResetCustomization),
+                  )
+                : null,
+          ),
+          const SizedBox(height: 8),
+          Card(
+            child: Column(
+              children: [
+                _CustomizationTile(
+                  key: const ValueKey('generate_color'),
+                  leading: Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: state.qrColor,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: theme.colorScheme.outlineVariant,
+                        width: 2,
                       ),
                     ),
                   ),
-                  const SizedBox(height: 12),
-                  Wrap(
-                    spacing: 10,
-                    runSpacing: 10,
-                    children: [
-                      FilledButton.tonalIcon(
-                        onPressed: () async {
-                          await vm.saveToHistoryIfValid();
-                          if (!context.mounted) return;
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(l10n.addedToHistory)),
-                          );
-                        },
-                        icon: const Icon(Icons.history),
-                        label: Text(l10n.addToHistory),
-                      ),
-                      FilledButton.tonalIcon(
-                        onPressed: data.trim().isEmpty
-                            ? null
-                            : _shareQrAsImage,
-                        icon: const Icon(Icons.share_outlined),
-                        label: Text(l10n.share),
-                      ),
-                      FilledButton.icon(
-                        onPressed: data.trim().isEmpty ? null : _saveQrToGallery,
-                        icon: const Icon(Icons.download),
-                        label: Text(l10n.save),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  Divider(color: Theme.of(context).colorScheme.outlineVariant),
-                  const SizedBox(height: 12),
-                  Text(
-                    l10n.generateCustomization,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  const SizedBox(height: 10),
-                  Wrap(
-                    spacing: 10,
-                    runSpacing: 10,
-                    children: [
-                      FilledButton.tonalIcon(
-                        onPressed: () {
-                          if (!isPremium) {
-                            _showPremiumDialog(
-                              title: l10n.colorPremiumTitle,
-                              description: l10n.colorPremiumDescription,
-                            );
-                            return;
-                          }
-                          _pickColor();
-                        },
-                        icon: const Icon(Icons.palette_outlined),
-                        label: Text(l10n.color),
-                      ),
-                      FilledButton.tonalIcon(
-                        onPressed: () async {
-                          if (!isPremium) {
-                            _showPremiumDialog(
-                              title: l10n.logoPremiumTitle,
-                              description: l10n.logoPremiumDescription,
-                            );
-                            return;
-                          }
-                          final file = await vm.pickLogoFromGallery();
-                          if (!mounted) return;
-                          if (file == null) return;
-                        },
-                        icon: const Icon(Icons.image_outlined),
-                        label: Text(l10n.addLogo),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
+                  title: l10n.color,
+                  locked: !isPremium,
+                  onTap: () {
+                    if (!isPremium) {
+                      _showPremiumDialog(
+                        title: l10n.colorPremiumTitle,
+                        description: l10n.colorPremiumDescription,
+                      );
+                      return;
+                    }
+                    _pickColor();
+                  },
+                ),
+                const Divider(height: 1, indent: 72),
+                _CustomizationTile(
+                  key: const ValueKey('generate_logo'),
+                  leading: state.logoPath == null
+                      ? Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            color: theme.colorScheme.secondaryContainer,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(
+                            Icons.image_outlined,
+                            size: 20,
+                            color: theme.colorScheme.onSecondaryContainer,
+                          ),
+                        )
+                      : ClipOval(
+                          child: Image.file(
+                            File(state.logoPath!),
+                            width: 40,
+                            height: 40,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                  title: l10n.addLogo,
+                  locked: !isPremium,
+                  onTap: () async {
+                    if (!isPremium) {
+                      _showPremiumDialog(
+                        title: l10n.logoPremiumTitle,
+                        description: l10n.logoPremiumDescription,
+                      );
+                      return;
+                    }
+                    await vm.pickLogoFromGallery();
+                  },
+                ),
+              ],
             ),
           ),
         ],
@@ -367,6 +414,7 @@ class _TypeSelector extends StatelessWidget {
       (GenerateType.sms, l10n.generateTypeSms, Icons.sms_outlined),
       (GenerateType.contact, l10n.generateTypeContact, Icons.contact_page_outlined),
     ];
+    final cs = Theme.of(context).colorScheme;
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(
@@ -376,7 +424,11 @@ class _TypeSelector extends StatelessWidget {
               padding: const EdgeInsetsDirectional.only(end: 8),
               child: ChoiceChip(
                 key: ValueKey('generate_type_${type.name}'),
-                avatar: Icon(icon, size: 18),
+                avatar: Icon(
+                  icon,
+                  size: 18,
+                  color: selected == type ? cs.onPrimary : cs.primary,
+                ),
                 label: Text(label),
                 selected: selected == type,
                 showCheckmark: false,
@@ -460,6 +512,8 @@ class _Form extends StatelessWidget {
               const SizedBox(height: 10),
             ],
             DropdownButtonFormField<WifiAuth>(
+              // Dar ekranda uzun seçenek (WPA3‑Kişisel) taşmasın.
+              isExpanded: true,
               initialValue: state.wifiAuth,
               items: [
                 // WPA/WPA2 ve WEP teknik adlar; her dilde aynı kalır.
@@ -635,16 +689,108 @@ class _Form extends StatelessWidget {
       null;
 }
 
+/// Bölüm başlığı (Tür, Özelleştirme); sağda isteğe bağlı düğme.
+/// Yan yana iki düğmede uzun etiket ("Galeriye kaydet") sığsın diye daha
+/// dar yatay iç boşluk.
+final _compactPill = FilledButton.styleFrom(
+  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+);
+
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle(this.text, {this.trailing});
+
+  final String text;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return SizedBox(
+      height: 40,
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              text,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+          ?trailing,
+        ],
+      ),
+    );
+  }
+}
+
+/// Premium özelleştirme satırı; Premium değilse sağda "Premium" rozeti.
+class _CustomizationTile extends StatelessWidget {
+  const _CustomizationTile({
+    super.key,
+    required this.leading,
+    required this.title,
+    required this.locked,
+    required this.onTap,
+  });
+
+  final Widget leading;
+  final String title;
+  final bool locked;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final cs = Theme.of(context).colorScheme;
+    return ListTile(
+      minTileHeight: 64,
+      leading: leading,
+      title: Text(title),
+      onTap: onTap,
+      trailing: locked
+          ? Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(
+                color: cs.primaryContainer,
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.lock_outline,
+                    size: 14,
+                    color: cs.onPrimaryContainer,
+                  ),
+                  const SizedBox(width: 4),
+                  Text(
+                    l10n.premiumTitle,
+                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                          color: cs.onPrimaryContainer,
+                          fontWeight: FontWeight.w600,
+                        ),
+                  ),
+                ],
+              ),
+            )
+          : const Icon(Icons.chevron_right),
+    );
+  }
+}
+
 class _QrPreview extends StatelessWidget {
   const _QrPreview({
     required this.data,
     required this.color,
     required this.logoPath,
+    this.size = 260,
   });
 
   final String data;
   final Color color;
   final String? logoPath;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
@@ -666,7 +812,7 @@ class _QrPreview extends StatelessWidget {
           QrImageView(
             data: data,
             version: QrVersions.auto,
-            size: 260,
+            size: size,
             errorCorrectionLevel: QrErrorCorrectLevel.H,
             backgroundColor: Colors.white,
             eyeStyle: QrEyeStyle(

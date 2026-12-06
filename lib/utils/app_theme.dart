@@ -101,12 +101,26 @@ class AppTheme {
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(shape: pill, textStyle: buttonText),
       ),
+      // Seçili chip dolu birincil renk, beyaz yazı; seçili değilken ince
+      // çerçeveli hap. (Avatar simgesinin rengini chip'i kuran verir.)
       chipTheme: ChipThemeData(
         shape: const StadiumBorder(),
-        side: BorderSide(color: scheme.outlineVariant),
+        side: WidgetStateBorderSide.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? BorderSide.none
+              : BorderSide(color: scheme.outlineVariant),
+        ),
         backgroundColor: scheme.surface,
-        selectedColor: scheme.primaryContainer,
-        labelStyle: text.labelLarge,
+        selectedColor: scheme.primary,
+        checkmarkColor: scheme.onPrimary,
+        labelStyle: text.labelLarge?.copyWith(
+          fontWeight: FontWeight.w600,
+          color: WidgetStateColor.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+                ? scheme.onPrimary
+                : scheme.onSurface,
+          ),
+        ),
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
       ),
       navigationBarTheme: NavigationBarThemeData(

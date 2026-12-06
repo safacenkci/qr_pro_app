@@ -192,12 +192,6 @@ class _ScanViewState extends ConsumerState<ScanView> {
                   ),
                   const Spacer(),
                   _CircleIconButton(
-                    tooltip: l10n.scanFromGallery,
-                    icon: Icons.photo_library_outlined,
-                    onPressed: _scanFromGallery,
-                  ),
-                  const SizedBox(width: 10),
-                  _CircleIconButton(
                     tooltip: _torchOn ? l10n.torchOn : l10n.torchOff,
                     icon: _torchOn ? Icons.flash_on : Icons.flash_off,
                     active: _torchOn,

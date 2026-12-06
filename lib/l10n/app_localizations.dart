@@ -231,12 +231,6 @@ abstract class AppLocalizations {
   /// **'Görsel tarama desteklenmiyor.'**
   String get scanImageUnsupported;
 
-  /// Tarama sonucu alt sayfasının başlığı.
-  ///
-  /// In tr, this message translates to:
-  /// **'Sonuç'**
-  String get scanResultTitle;
-
   /// Wi‑Fi QR kodundaki ağa bağlanma düğmesi.
   ///
   /// In tr, this message translates to:
@@ -339,12 +333,6 @@ abstract class AppLocalizations {
   /// **'Wi‑Fi'**
   String get generateTypeWifi;
 
-  /// QR önizleme kartının başlığı.
-  ///
-  /// In tr, this message translates to:
-  /// **'Önizleme'**
-  String get generatePreview;
-
   /// Renk ve logoyu kaldıran düğmenin ipucu.
   ///
   /// In tr, this message translates to:
@@ -362,12 +350,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Geçmişe eklendi'**
   String get addedToHistory;
-
-  /// QR görselini galeriye kaydetme düğmesi.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kaydet'**
-  String get save;
 
   /// Renk ve logo seçeneklerinin başlığı.
   ///
@@ -626,18 +608,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Tek seferlik ödeme, abonelik yok.'**
   String get premiumOneTimePayment;
-
-  /// Fiyat bilinmezken satın alma düğmesi.
-  ///
-  /// In tr, this message translates to:
-  /// **'Pro\'ya Geç'**
-  String get upgradeToPro;
-
-  /// Satın alma düğmesi; fiyat mağazadan biçimlenmiş gelir.
-  ///
-  /// In tr, this message translates to:
-  /// **'Pro\'ya Geç · {price}'**
-  String upgradeToProWithPrice(String price);
 
   /// Önceki satın alımı geri yükleme düğmesi.
   ///

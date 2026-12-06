@@ -84,9 +84,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanImageUnsupported => 'Scanning images isn\'t supported.';
 
   @override
-  String get scanResultTitle => 'Result';
-
-  @override
   String get wifiConnect => 'Connect to Wi‑Fi';
 
   @override
@@ -143,9 +140,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get generateTypeWifi => 'Wi‑Fi';
 
   @override
-  String get generatePreview => 'Preview';
-
-  @override
   String get generateResetCustomization => 'Reset style';
 
   @override
@@ -153,9 +147,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addedToHistory => 'Added to history';
-
-  @override
-  String get save => 'Save';
 
   @override
   String get generateCustomization => 'Customize';
@@ -298,14 +289,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get premiumOneTimePayment => 'One-time payment, no subscription.';
-
-  @override
-  String get upgradeToPro => 'Upgrade to Pro';
-
-  @override
-  String upgradeToProWithPrice(String price) {
-    return 'Upgrade to Pro · $price';
-  }
 
   @override
   String get restorePurchase => 'Restore Purchase';

@@ -98,10 +98,6 @@
   "@scanImageUnsupported": {
     "description": "Cihaz görselden tarama yapamıyorsa."
   },
-  "scanResultTitle": "Sonuç",
-  "@scanResultTitle": {
-    "description": "Tarama sonucu alt sayfasının başlığı."
-  },
   "wifiConnect": "Wi‑Fi’ye Bağlan",
   "@wifiConnect": {
     "description": "Wi‑Fi QR kodundaki ağa bağlanma düğmesi."
@@ -176,10 +172,6 @@
   "@generateTypeWifi": {
     "description": "İçerik türü: Wi‑Fi ağı."
   },
-  "generatePreview": "Önizleme",
-  "@generatePreview": {
-    "description": "QR önizleme kartının başlığı."
-  },
   "generateResetCustomization": "Sadeleştir",
   "@generateResetCustomization": {
     "description": "Renk ve logoyu kaldıran düğmenin ipucu."
@@ -191,10 +183,6 @@
   "addedToHistory": "Geçmişe eklendi",
   "@addedToHistory": {
     "description": "QR geçmişe eklendikten sonraki bildirim."
-  },
-  "save": "Kaydet",
-  "@save": {
-    "description": "QR görselini galeriye kaydetme düğmesi."
   },
   "generateCustomization": "Özelleştirme",
   "@generateCustomization": {
@@ -383,20 +371,6 @@
   "premiumOneTimePayment": "Tek seferlik ödeme, abonelik yok.",
   "@premiumOneTimePayment": {
     "description": "Premium satın alma kartının açıklaması."
-  },
-  "upgradeToPro": "Pro'ya Geç",
-  "@upgradeToPro": {
-    "description": "Fiyat bilinmezken satın alma düğmesi."
-  },
-  "upgradeToProWithPrice": "Pro'ya Geç · {price}",
-  "@upgradeToProWithPrice": {
-    "description": "Satın alma düğmesi; fiyat mağazadan biçimlenmiş gelir.",
-    "placeholders": {
-      "price": {
-        "type": "String",
-        "example": "₺49,99"
-      }
-    }
   },
   "restorePurchase": "Satın Alımı Geri Yükle",
   "@restorePurchase": {

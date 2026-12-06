@@ -84,9 +84,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get scanImageUnsupported => 'Görsel tarama desteklenmiyor.';
 
   @override
-  String get scanResultTitle => 'Sonuç';
-
-  @override
   String get wifiConnect => 'Wi‑Fi’ye Bağlan';
 
   @override
@@ -144,9 +141,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get generateTypeWifi => 'Wi‑Fi';
 
   @override
-  String get generatePreview => 'Önizleme';
-
-  @override
   String get generateResetCustomization => 'Sadeleştir';
 
   @override
@@ -154,9 +148,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get addedToHistory => 'Geçmişe eklendi';
-
-  @override
-  String get save => 'Kaydet';
 
   @override
   String get generateCustomization => 'Özelleştirme';
@@ -299,14 +290,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get premiumOneTimePayment => 'Tek seferlik ödeme, abonelik yok.';
-
-  @override
-  String get upgradeToPro => 'Pro\'ya Geç';
-
-  @override
-  String upgradeToProWithPrice(String price) {
-    return 'Pro\'ya Geç · $price';
-  }
 
   @override
   String get restorePurchase => 'Satın Alımı Geri Yükle';

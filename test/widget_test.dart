@@ -97,6 +97,9 @@ void main() {
       ),
     );
     await tester.pump();
+    // Ücretsiz planda Premium kartı uzun; Dil satırı ekranın altında kalabilir.
+    await tester.ensureVisible(find.text('Dil', skipOffstage: false));
+    await tester.pump();
     await tester.tap(find.text('Dil'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));

@@ -84,9 +84,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanImageUnsupported => 'Scanning images isn\'t supported.';
 
   @override
-  String get scanResultTitle => 'Result';
-
-  @override
   String get wifiConnect => 'Connect to Wi‑Fi';
 
   @override
@@ -143,9 +140,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get generateTypeWifi => 'Wi‑Fi';
 
   @override
-  String get generatePreview => 'Preview';
-
-  @override
   String get generateResetCustomization => 'Reset style';
 
   @override
@@ -153,9 +147,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addedToHistory => 'Added to history';
-
-  @override
-  String get save => 'Save';
 
   @override
   String get generateCustomization => 'Customize';
@@ -300,14 +291,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get premiumOneTimePayment => 'One-time payment, no subscription.';
 
   @override
-  String get upgradeToPro => 'Upgrade to Pro';
-
-  @override
-  String upgradeToProWithPrice(String price) {
-    return 'Upgrade to Pro · $price';
-  }
-
-  @override
   String get restorePurchase => 'Restore Purchase';
 
   @override
@@ -354,4 +337,114 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get premiumMsgVerificationFailed => 'Couldn\'t verify the purchase.';
+
+  @override
+  String get generateTypeEmail => 'Email';
+
+  @override
+  String get generateTypePhone => 'Phone';
+
+  @override
+  String get generateTypeSms => 'SMS';
+
+  @override
+  String get generateTypeContact => 'Contact';
+
+  @override
+  String get fieldName => 'Full name';
+
+  @override
+  String get fieldPhone => 'Phone';
+
+  @override
+  String get fieldEmail => 'Email';
+
+  @override
+  String get fieldOrganization => 'Organization';
+
+  @override
+  String get fieldSubject => 'Subject';
+
+  @override
+  String get fieldMessage => 'Message';
+
+  @override
+  String get phoneHint => '+1 555 123 4567';
+
+  @override
+  String get emailHint => 'name@example.com';
+
+  @override
+  String get invalidPhone => 'Enter a valid phone number';
+
+  @override
+  String get invalidEmail => 'Enter a valid email address';
+
+  @override
+  String get actionCall => 'Call';
+
+  @override
+  String get actionEmail => 'Write email';
+
+  @override
+  String get actionSms => 'Send SMS';
+
+  @override
+  String get actionNoApp => 'No app found to open this.';
+
+  @override
+  String get historySearchHint => 'Search history';
+
+  @override
+  String get historySearchClear => 'Clear search';
+
+  @override
+  String get historyFilterAll => 'All';
+
+  @override
+  String get historyFilterScanned => 'Scanned';
+
+  @override
+  String get historyFilterGenerated => 'Created';
+
+  @override
+  String get historyNoMatches => 'No matching items.';
+
+  @override
+  String get scanAlignHint => 'Align the QR code within the frame';
+
+  @override
+  String get contentTypeLink => 'Link';
+
+  @override
+  String get scanAgain => 'Scan again';
+
+  @override
+  String get saveToGallery => 'Save to gallery';
+
+  @override
+  String get historyToday => 'Today';
+
+  @override
+  String get historyYesterday => 'Yesterday';
+
+  @override
+  String get historyOlder => 'Older';
+
+  @override
+  String get historyEmptyHint =>
+      'QR codes you scan and create will show up here.';
+
+  @override
+  String get premiumBenefitColor => 'Color your QR codes';
+
+  @override
+  String get premiumBenefitLogo => 'Add a logo to the center of your QR code';
+
+  @override
+  String get premiumBenefitBatch =>
+      'Batch scan: read codes back to back into a list';
+
+  @override
+  String get premiumBenefitCsv => 'Export your history as CSV';
 }

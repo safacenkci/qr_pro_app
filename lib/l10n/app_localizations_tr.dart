@@ -84,9 +84,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get scanImageUnsupported => 'Görsel tarama desteklenmiyor.';
 
   @override
-  String get scanResultTitle => 'Sonuç';
-
-  @override
   String get wifiConnect => 'Wi‑Fi’ye Bağlan';
 
   @override
@@ -144,9 +141,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get generateTypeWifi => 'Wi‑Fi';
 
   @override
-  String get generatePreview => 'Önizleme';
-
-  @override
   String get generateResetCustomization => 'Sadeleştir';
 
   @override
@@ -154,9 +148,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get addedToHistory => 'Geçmişe eklendi';
-
-  @override
-  String get save => 'Kaydet';
 
   @override
   String get generateCustomization => 'Özelleştirme';
@@ -301,14 +292,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get premiumOneTimePayment => 'Tek seferlik ödeme, abonelik yok.';
 
   @override
-  String get upgradeToPro => 'Pro\'ya Geç';
-
-  @override
-  String upgradeToProWithPrice(String price) {
-    return 'Pro\'ya Geç · $price';
-  }
-
-  @override
   String get restorePurchase => 'Satın Alımı Geri Yükle';
 
   @override
@@ -354,4 +337,114 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get premiumMsgVerificationFailed => 'Satın alma doğrulanamadı.';
+
+  @override
+  String get generateTypeEmail => 'E-posta';
+
+  @override
+  String get generateTypePhone => 'Telefon';
+
+  @override
+  String get generateTypeSms => 'SMS';
+
+  @override
+  String get generateTypeContact => 'Kişi kartı';
+
+  @override
+  String get fieldName => 'Ad soyad';
+
+  @override
+  String get fieldPhone => 'Telefon';
+
+  @override
+  String get fieldEmail => 'E-posta';
+
+  @override
+  String get fieldOrganization => 'Kurum';
+
+  @override
+  String get fieldSubject => 'Konu';
+
+  @override
+  String get fieldMessage => 'Mesaj';
+
+  @override
+  String get phoneHint => '+90 555 123 45 67';
+
+  @override
+  String get emailHint => 'ornek@alanadi.com';
+
+  @override
+  String get invalidPhone => 'Geçerli bir telefon numarası girin';
+
+  @override
+  String get invalidEmail => 'Geçerli bir e-posta adresi girin';
+
+  @override
+  String get actionCall => 'Ara';
+
+  @override
+  String get actionEmail => 'E-posta yaz';
+
+  @override
+  String get actionSms => 'SMS gönder';
+
+  @override
+  String get actionNoApp => 'Bunu açabilecek bir uygulama bulunamadı.';
+
+  @override
+  String get historySearchHint => 'Geçmişte ara';
+
+  @override
+  String get historySearchClear => 'Aramayı temizle';
+
+  @override
+  String get historyFilterAll => 'Tümü';
+
+  @override
+  String get historyFilterScanned => 'Taranan';
+
+  @override
+  String get historyFilterGenerated => 'Oluşturulan';
+
+  @override
+  String get historyNoMatches => 'Eşleşen kayıt yok.';
+
+  @override
+  String get scanAlignHint => 'QR kodu çerçeveye hizala';
+
+  @override
+  String get contentTypeLink => 'Bağlantı';
+
+  @override
+  String get scanAgain => 'Yeniden tara';
+
+  @override
+  String get saveToGallery => 'Galeriye kaydet';
+
+  @override
+  String get historyToday => 'Bugün';
+
+  @override
+  String get historyYesterday => 'Dün';
+
+  @override
+  String get historyOlder => 'Daha eski';
+
+  @override
+  String get historyEmptyHint =>
+      'Taradığın ve oluşturduğun QR kodlar burada listelenir.';
+
+  @override
+  String get premiumBenefitColor => 'QR kodlarını istediğin renge boya';
+
+  @override
+  String get premiumBenefitLogo => 'QR kodun ortasına logo ekle';
+
+  @override
+  String get premiumBenefitBatch =>
+      'Toplu tarama: art arda okut, listede topla';
+
+  @override
+  String get premiumBenefitCsv => 'Geçmişi CSV olarak dışa aktar';
 }

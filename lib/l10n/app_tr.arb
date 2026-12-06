@@ -98,10 +98,6 @@
   "@scanImageUnsupported": {
     "description": "Cihaz görselden tarama yapamıyorsa."
   },
-  "scanResultTitle": "Sonuç",
-  "@scanResultTitle": {
-    "description": "Tarama sonucu alt sayfasının başlığı."
-  },
   "wifiConnect": "Wi‑Fi’ye Bağlan",
   "@wifiConnect": {
     "description": "Wi‑Fi QR kodundaki ağa bağlanma düğmesi."
@@ -176,10 +172,6 @@
   "@generateTypeWifi": {
     "description": "İçerik türü: Wi‑Fi ağı."
   },
-  "generatePreview": "Önizleme",
-  "@generatePreview": {
-    "description": "QR önizleme kartının başlığı."
-  },
   "generateResetCustomization": "Sadeleştir",
   "@generateResetCustomization": {
     "description": "Renk ve logoyu kaldıran düğmenin ipucu."
@@ -191,10 +183,6 @@
   "addedToHistory": "Geçmişe eklendi",
   "@addedToHistory": {
     "description": "QR geçmişe eklendikten sonraki bildirim."
-  },
-  "save": "Kaydet",
-  "@save": {
-    "description": "QR görselini galeriye kaydetme düğmesi."
   },
   "generateCustomization": "Özelleştirme",
   "@generateCustomization": {
@@ -384,20 +372,6 @@
   "@premiumOneTimePayment": {
     "description": "Premium satın alma kartının açıklaması."
   },
-  "upgradeToPro": "Pro'ya Geç",
-  "@upgradeToPro": {
-    "description": "Fiyat bilinmezken satın alma düğmesi."
-  },
-  "upgradeToProWithPrice": "Pro'ya Geç · {price}",
-  "@upgradeToProWithPrice": {
-    "description": "Satın alma düğmesi; fiyat mağazadan biçimlenmiş gelir.",
-    "placeholders": {
-      "price": {
-        "type": "String",
-        "example": "₺49,99"
-      }
-    }
-  },
   "restorePurchase": "Satın Alımı Geri Yükle",
   "@restorePurchase": {
     "description": "Önceki satın alımı geri yükleme düğmesi."
@@ -458,5 +432,185 @@
   "premiumMsgVerificationFailed": "Satın alma doğrulanamadı.",
   "@premiumMsgVerificationFailed": {
     "description": "Sunucu satın almayı geçersiz saydığında."
+  },
+
+  "generateTypeEmail": "E-posta",
+  "@generateTypeEmail": {
+    "description": "İçerik türü: e-posta (adres, konu, mesaj)."
+  },
+
+  "generateTypePhone": "Telefon",
+  "@generateTypePhone": {
+    "description": "İçerik türü: telefon numarası."
+  },
+
+  "generateTypeSms": "SMS",
+  "@generateTypeSms": {
+    "description": "İçerik türü: SMS (numara ve mesaj)."
+  },
+
+  "generateTypeContact": "Kişi kartı",
+  "@generateTypeContact": {
+    "description": "İçerik türü: kişi kartı (ad, telefon, e-posta, kurum)."
+  },
+
+  "fieldName": "Ad soyad",
+  "@fieldName": {
+    "description": "Kişi kartındaki ad alanı (oluşturma formu ve tarama sonucu)."
+  },
+
+  "fieldPhone": "Telefon",
+  "@fieldPhone": {
+    "description": "Telefon numarası alanı (oluşturma formu ve tarama sonucu)."
+  },
+
+  "fieldEmail": "E-posta",
+  "@fieldEmail": {
+    "description": "E-posta adresi alanı (oluşturma formu ve tarama sonucu)."
+  },
+
+  "fieldOrganization": "Kurum",
+  "@fieldOrganization": {
+    "description": "Kişi kartındaki kurum/şirket alanı."
+  },
+
+  "fieldSubject": "Konu",
+  "@fieldSubject": {
+    "description": "E-posta konusu alanı."
+  },
+
+  "fieldMessage": "Mesaj",
+  "@fieldMessage": {
+    "description": "E-posta gövdesi ya da SMS metni alanı."
+  },
+
+  "phoneHint": "+90 555 123 45 67",
+  "@phoneHint": {
+    "description": "Telefon alanındaki örnek numara (ipucu)."
+  },
+
+  "emailHint": "ornek@alanadi.com",
+  "@emailHint": {
+    "description": "E-posta alanındaki örnek adres (ipucu)."
+  },
+
+  "invalidPhone": "Geçerli bir telefon numarası girin",
+  "@invalidPhone": {
+    "description": "Telefon alanı geçersizken gösterilen hata."
+  },
+
+  "invalidEmail": "Geçerli bir e-posta adresi girin",
+  "@invalidEmail": {
+    "description": "E-posta alanı geçersizken gösterilen hata."
+  },
+
+  "actionCall": "Ara",
+  "@actionCall": {
+    "description": "Tarama sonucu: telefon numarasını çeviricide açan düğme (arama kullanıcıya kalır)."
+  },
+
+  "actionEmail": "E-posta yaz",
+  "@actionEmail": {
+    "description": "Tarama sonucu: e-posta uygulamasında yeni ileti açan düğme."
+  },
+
+  "actionSms": "SMS gönder",
+  "@actionSms": {
+    "description": "Tarama sonucu: mesajlaşma uygulamasında yeni SMS açan düğme."
+  },
+
+  "actionNoApp": "Bunu açabilecek bir uygulama bulunamadı.",
+  "@actionNoApp": {
+    "description": "Telefon, e-posta ya da SMS uygulaması açılamadığında gösterilen bildirim."
+  },
+
+  "historySearchHint": "Geçmişte ara",
+  "@historySearchHint": {
+    "description": "Geçmiş ekranındaki arama kutusunun ipucu."
+  },
+
+  "historySearchClear": "Aramayı temizle",
+  "@historySearchClear": {
+    "description": "Arama kutusunu temizleyen düğmenin ipucu."
+  },
+
+  "historyFilterAll": "Tümü",
+  "@historyFilterAll": {
+    "description": "Geçmiş süzgeci: tüm kayıtlar."
+  },
+
+  "historyFilterScanned": "Taranan",
+  "@historyFilterScanned": {
+    "description": "Geçmiş süzgeci: yalnızca taranan kayıtlar."
+  },
+
+  "historyFilterGenerated": "Oluşturulan",
+  "@historyFilterGenerated": {
+    "description": "Geçmiş süzgeci: yalnızca oluşturulan kayıtlar."
+  },
+
+  "historyNoMatches": "Eşleşen kayıt yok.",
+  "@historyNoMatches": {
+    "description": "Arama ya da süzgece uyan kayıt olmadığında gösterilir."
+  },
+
+  "scanAlignHint": "QR kodu çerçeveye hizala",
+  "@scanAlignHint": {
+    "description": "Tarama ekranında kamera çerçevesinin altındaki ipucu."
+  },
+
+  "contentTypeLink": "Bağlantı",
+  "@contentTypeLink": {
+    "description": "İçerik türü adı: web bağlantısı (tarama sonucu başlığı)."
+  },
+
+  "scanAgain": "Yeniden tara",
+  "@scanAgain": {
+    "description": "Tarama sonucu sayfasını kapatıp taramaya dönen metin düğmesi."
+  },
+
+  "saveToGallery": "Galeriye kaydet",
+  "@saveToGallery": {
+    "description": "Oluştur ekranında QR görselini galeriye kaydeden düğme."
+  },
+
+  "historyToday": "Bugün",
+  "@historyToday": {
+    "description": "Geçmiş listesinde bugünkü kayıtların grup başlığı."
+  },
+
+  "historyYesterday": "Dün",
+  "@historyYesterday": {
+    "description": "Geçmiş listesinde dünkü kayıtların grup başlığı."
+  },
+
+  "historyOlder": "Daha eski",
+  "@historyOlder": {
+    "description": "Geçmiş listesinde dünden eski kayıtların grup başlığı."
+  },
+
+  "historyEmptyHint": "Taradığın ve oluşturduğun QR kodlar burada listelenir.",
+  "@historyEmptyHint": {
+    "description": "Geçmiş boşken başlığın altındaki açıklama."
+  },
+
+  "premiumBenefitColor": "QR kodlarını istediğin renge boya",
+  "@premiumBenefitColor": {
+    "description": "Premium fayda listesi: renk."
+  },
+
+  "premiumBenefitLogo": "QR kodun ortasına logo ekle",
+  "@premiumBenefitLogo": {
+    "description": "Premium fayda listesi: logo."
+  },
+
+  "premiumBenefitBatch": "Toplu tarama: art arda okut, listede topla",
+  "@premiumBenefitBatch": {
+    "description": "Premium fayda listesi: toplu tarama."
+  },
+
+  "premiumBenefitCsv": "Geçmişi CSV olarak dışa aktar",
+  "@premiumBenefitCsv": {
+    "description": "Premium fayda listesi: CSV dışa aktarma."
   }
 }

@@ -231,12 +231,6 @@ abstract class AppLocalizations {
   /// **'Görsel tarama desteklenmiyor.'**
   String get scanImageUnsupported;
 
-  /// Tarama sonucu alt sayfasının başlığı.
-  ///
-  /// In tr, this message translates to:
-  /// **'Sonuç'**
-  String get scanResultTitle;
-
   /// Wi‑Fi QR kodundaki ağa bağlanma düğmesi.
   ///
   /// In tr, this message translates to:
@@ -339,12 +333,6 @@ abstract class AppLocalizations {
   /// **'Wi‑Fi'**
   String get generateTypeWifi;
 
-  /// QR önizleme kartının başlığı.
-  ///
-  /// In tr, this message translates to:
-  /// **'Önizleme'**
-  String get generatePreview;
-
   /// Renk ve logoyu kaldıran düğmenin ipucu.
   ///
   /// In tr, this message translates to:
@@ -362,12 +350,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Geçmişe eklendi'**
   String get addedToHistory;
-
-  /// QR görselini galeriye kaydetme düğmesi.
-  ///
-  /// In tr, this message translates to:
-  /// **'Kaydet'**
-  String get save;
 
   /// Renk ve logo seçeneklerinin başlığı.
   ///
@@ -627,18 +609,6 @@ abstract class AppLocalizations {
   /// **'Tek seferlik ödeme, abonelik yok.'**
   String get premiumOneTimePayment;
 
-  /// Fiyat bilinmezken satın alma düğmesi.
-  ///
-  /// In tr, this message translates to:
-  /// **'Pro\'ya Geç'**
-  String get upgradeToPro;
-
-  /// Satın alma düğmesi; fiyat mağazadan biçimlenmiş gelir.
-  ///
-  /// In tr, this message translates to:
-  /// **'Pro\'ya Geç · {price}'**
-  String upgradeToProWithPrice(String price);
-
   /// Önceki satın alımı geri yükleme düğmesi.
   ///
   /// In tr, this message translates to:
@@ -728,6 +698,222 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Satın alma doğrulanamadı.'**
   String get premiumMsgVerificationFailed;
+
+  /// İçerik türü: e-posta (adres, konu, mesaj).
+  ///
+  /// In tr, this message translates to:
+  /// **'E-posta'**
+  String get generateTypeEmail;
+
+  /// İçerik türü: telefon numarası.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefon'**
+  String get generateTypePhone;
+
+  /// İçerik türü: SMS (numara ve mesaj).
+  ///
+  /// In tr, this message translates to:
+  /// **'SMS'**
+  String get generateTypeSms;
+
+  /// İçerik türü: kişi kartı (ad, telefon, e-posta, kurum).
+  ///
+  /// In tr, this message translates to:
+  /// **'Kişi kartı'**
+  String get generateTypeContact;
+
+  /// Kişi kartındaki ad alanı (oluşturma formu ve tarama sonucu).
+  ///
+  /// In tr, this message translates to:
+  /// **'Ad soyad'**
+  String get fieldName;
+
+  /// Telefon numarası alanı (oluşturma formu ve tarama sonucu).
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefon'**
+  String get fieldPhone;
+
+  /// E-posta adresi alanı (oluşturma formu ve tarama sonucu).
+  ///
+  /// In tr, this message translates to:
+  /// **'E-posta'**
+  String get fieldEmail;
+
+  /// Kişi kartındaki kurum/şirket alanı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kurum'**
+  String get fieldOrganization;
+
+  /// E-posta konusu alanı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konu'**
+  String get fieldSubject;
+
+  /// E-posta gövdesi ya da SMS metni alanı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mesaj'**
+  String get fieldMessage;
+
+  /// Telefon alanındaki örnek numara (ipucu).
+  ///
+  /// In tr, this message translates to:
+  /// **'+90 555 123 45 67'**
+  String get phoneHint;
+
+  /// E-posta alanındaki örnek adres (ipucu).
+  ///
+  /// In tr, this message translates to:
+  /// **'ornek@alanadi.com'**
+  String get emailHint;
+
+  /// Telefon alanı geçersizken gösterilen hata.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçerli bir telefon numarası girin'**
+  String get invalidPhone;
+
+  /// E-posta alanı geçersizken gösterilen hata.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçerli bir e-posta adresi girin'**
+  String get invalidEmail;
+
+  /// Tarama sonucu: telefon numarasını çeviricide açan düğme (arama kullanıcıya kalır).
+  ///
+  /// In tr, this message translates to:
+  /// **'Ara'**
+  String get actionCall;
+
+  /// Tarama sonucu: e-posta uygulamasında yeni ileti açan düğme.
+  ///
+  /// In tr, this message translates to:
+  /// **'E-posta yaz'**
+  String get actionEmail;
+
+  /// Tarama sonucu: mesajlaşma uygulamasında yeni SMS açan düğme.
+  ///
+  /// In tr, this message translates to:
+  /// **'SMS gönder'**
+  String get actionSms;
+
+  /// Telefon, e-posta ya da SMS uygulaması açılamadığında gösterilen bildirim.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bunu açabilecek bir uygulama bulunamadı.'**
+  String get actionNoApp;
+
+  /// Geçmiş ekranındaki arama kutusunun ipucu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçmişte ara'**
+  String get historySearchHint;
+
+  /// Arama kutusunu temizleyen düğmenin ipucu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aramayı temizle'**
+  String get historySearchClear;
+
+  /// Geçmiş süzgeci: tüm kayıtlar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tümü'**
+  String get historyFilterAll;
+
+  /// Geçmiş süzgeci: yalnızca taranan kayıtlar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Taranan'**
+  String get historyFilterScanned;
+
+  /// Geçmiş süzgeci: yalnızca oluşturulan kayıtlar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oluşturulan'**
+  String get historyFilterGenerated;
+
+  /// Arama ya da süzgece uyan kayıt olmadığında gösterilir.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eşleşen kayıt yok.'**
+  String get historyNoMatches;
+
+  /// Tarama ekranında kamera çerçevesinin altındaki ipucu.
+  ///
+  /// In tr, this message translates to:
+  /// **'QR kodu çerçeveye hizala'**
+  String get scanAlignHint;
+
+  /// İçerik türü adı: web bağlantısı (tarama sonucu başlığı).
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantı'**
+  String get contentTypeLink;
+
+  /// Tarama sonucu sayfasını kapatıp taramaya dönen metin düğmesi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeniden tara'**
+  String get scanAgain;
+
+  /// Oluştur ekranında QR görselini galeriye kaydeden düğme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Galeriye kaydet'**
+  String get saveToGallery;
+
+  /// Geçmiş listesinde bugünkü kayıtların grup başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün'**
+  String get historyToday;
+
+  /// Geçmiş listesinde dünkü kayıtların grup başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dün'**
+  String get historyYesterday;
+
+  /// Geçmiş listesinde dünden eski kayıtların grup başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Daha eski'**
+  String get historyOlder;
+
+  /// Geçmiş boşken başlığın altındaki açıklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'Taradığın ve oluşturduğun QR kodlar burada listelenir.'**
+  String get historyEmptyHint;
+
+  /// Premium fayda listesi: renk.
+  ///
+  /// In tr, this message translates to:
+  /// **'QR kodlarını istediğin renge boya'**
+  String get premiumBenefitColor;
+
+  /// Premium fayda listesi: logo.
+  ///
+  /// In tr, this message translates to:
+  /// **'QR kodun ortasına logo ekle'**
+  String get premiumBenefitLogo;
+
+  /// Premium fayda listesi: toplu tarama.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplu tarama: art arda okut, listede topla'**
+  String get premiumBenefitBatch;
+
+  /// Premium fayda listesi: CSV dışa aktarma.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçmişi CSV olarak dışa aktar'**
+  String get premiumBenefitCsv;
 }
 
 class _AppLocalizationsDelegate

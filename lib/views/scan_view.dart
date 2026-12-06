@@ -1,7 +1,6 @@
 // material_ui'ye geçiş ayrı iş (bkz. test/widget_test.dart).
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
@@ -10,15 +9,13 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import '../l10n/app_localizations.dart';
 import '../services/premium_service.dart';
 import '../services/share_service.dart';
-import '../services/url_service.dart';
 import '../services/gallery_service.dart';
 import '../services/wifi_connect_service.dart';
 import '../services/system_settings_service.dart';
-import '../utils/safe_url.dart';
-import '../utils/validators.dart';
 import '../utils/wifi_qr.dart';
 import '../viewmodels/scan_viewmodel.dart';
-import '../widgets/premium_upsell_dialog.dart';
+import '../widgets/premium_upsell_sheet.dart';
+import '../widgets/scan_result_sheet.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 final _scannerControllerProvider =
@@ -112,6 +109,7 @@ class _ScanViewState extends ConsumerState<ScanView> {
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(
+      backgroundColor: Colors.black,
       body: Stack(
         children: [
           Positioned.fill(
@@ -136,21 +134,67 @@ class _ScanViewState extends ConsumerState<ScanView> {
               },
             ),
           ),
+          // Karartılmış katman, ortada yuvarlak köşeli kesik ve köşe
+          // parantezleri; kesiğin altında hizalama ipucu.
+          Positioned.fill(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final window = ScannerOverlayPainter.windowFor(
+                  constraints.biggest,
+                  compact: scanState.isBatchMode,
+                );
+                return Stack(
+                  children: [
+                    Positioned.fill(
+                      child: IgnorePointer(
+                        child: CustomPaint(
+                          painter: ScannerOverlayPainter(window: window),
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      left: 24,
+                      right: 24,
+                      top: window.bottom + 20,
+                      child: IgnorePointer(
+                        child: Text(
+                          l10n.scanAlignHint,
+                          key: const ValueKey('scan_align_hint'),
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context).textTheme.titleSmall
+                              ?.copyWith(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w600,
+                                shadows: const [
+                                  Shadow(blurRadius: 8, color: Colors.black54),
+                                ],
+                              ),
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   _Pill(
-                    icon: Icons.qr_code_scanner,
+                    icon: scanState.isBatchMode
+                        ? Icons.playlist_add_check
+                        : Icons.qr_code_scanner,
                     label: scanState.isBatchMode
                         ? l10n.scanModeBatch(scanState.batchResults.length)
                         : l10n.scanModeSingle,
                   ),
+                  const Spacer(),
                   _CircleIconButton(
                     tooltip: _torchOn ? l10n.torchOn : l10n.torchOff,
                     icon: _torchOn ? Icons.flash_on : Icons.flash_off,
+                    active: _torchOn,
                     onPressed: () async {
                       await controller.toggleTorch();
                       if (!mounted) return;
@@ -170,25 +214,44 @@ class _ScanViewState extends ConsumerState<ScanView> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    if (scanState.isBatchMode)
+                    if (scanState.isBatchMode) ...[
                       _BatchPanel(
                         values: scanState.batchResults,
                         onClear: () => ref
                             .read(scanViewModelProvider.notifier)
                             .clearBatch(),
                       ),
+                      const SizedBox(height: 12),
+                    ],
                     Row(
                       children: [
                         Expanded(
-                          child: FilledButton.tonalIcon(
+                          child: FilledButton.icon(
+                            key: const ValueKey('scan_gallery'),
+                            style: FilledButton.styleFrom(
+                              backgroundColor: Colors.white,
+                              foregroundColor: Colors.black87,
+                            ),
                             onPressed: _scanFromGallery,
                             icon: const Icon(Icons.photo_library_outlined),
-                            label: Text(l10n.scanFromGallery),
+                            label: Text(
+                              l10n.scanFromGallery,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
                         ),
-                        const SizedBox(width: 12),
+                        const SizedBox(width: 10),
                         Expanded(
-                          child: FilledButton.icon(
+                          child: OutlinedButton.icon(
+                            key: const ValueKey('scan_batch_toggle'),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: Colors.white,
+                              backgroundColor: scanState.isBatchMode
+                                  ? Colors.white.withValues(alpha: 0.28)
+                                  : Colors.black.withValues(alpha: 0.35),
+                              side: const BorderSide(color: Colors.white70),
+                            ),
                             onPressed: () {
                               if (!isPremium) {
                                 _showPremiumDialog(
@@ -202,14 +265,18 @@ class _ScanViewState extends ConsumerState<ScanView> {
                                   .toggleBatchMode();
                             },
                             icon: Icon(
-                              scanState.isBatchMode
-                                  ? Icons.stop_circle_outlined
-                                  : Icons.playlist_add,
+                              !isPremium
+                                  ? Icons.lock_outline
+                                  : scanState.isBatchMode
+                                      ? Icons.stop_circle_outlined
+                                      : Icons.playlist_add,
                             ),
                             label: Text(
                               scanState.isBatchMode
                                   ? l10n.batchScanStop
                                   : l10n.batchScanStart,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
                         ),
@@ -265,13 +332,10 @@ class _ScanViewState extends ConsumerState<ScanView> {
     required String title,
     required String description,
   }) {
-    showDialog<void>(
-      context: context,
-      builder: (_) => PremiumUpsellDialog(
-        title: title,
-        description: description,
-        onUpgrade: () => ref.read(premiumProvider.notifier).buy(),
-      ),
+    showPremiumUpsell(
+      context,
+      title: title,
+      description: description,
     );
   }
 
@@ -280,148 +344,28 @@ class _ScanViewState extends ConsumerState<ScanView> {
 
     await showModalBottomSheet<void>(
       context: context,
-      showDragHandle: true,
       isScrollControlled: true,
-      builder: (context) {
-        final isUrl = Validators.looksLikeUrl(value);
-        final wifi = WifiQr.parse(value);
-        final urlWarnings = isUrl ? SafeUrl.warningsFor(value) : null;
-        final l10n = AppLocalizations.of(context);
+      useSafeArea: true,
+      builder: (_) => ScanResultSheet(
+        value: value,
+        onConnectWifi: _connectWifi,
+        onShareWifi: (payload, shareText) =>
+            _shareWifiQrAsImage(payload, shareText: shareText),
+      ),
+    );
+  }
 
-        // For Wi‑Fi QR codes, we intentionally keep the UI minimal:
-        // only "Connect" and "Share" actions (no raw payload shown).
-        return Padding(
-          padding: EdgeInsets.only(
-            left: 16,
-            right: 16,
-            bottom: 16 + MediaQuery.of(context).viewInsets.bottom,
-            top: 8,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(l10n.scanResultTitle, style: Theme.of(context).textTheme.titleLarge),
-              const SizedBox(height: 8),
-              if (wifi != null) ...[
-                Text(wifi.ssid, style: Theme.of(context).textTheme.titleMedium),
-              ] else ...[
-                // Uzun içerik (QR en çok ~7 bin karakter) sayfayı taşırmasın.
-                ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxHeight: MediaQuery.of(context).size.height * 0.4,
-                  ),
-                  child: SingleChildScrollView(child: SelectableText(value)),
-                ),
-                if (urlWarnings != null && urlWarnings.hasUserInfo) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    l10n.linkRealHost(urlWarnings.host),
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                ],
-                if (urlWarnings != null && urlWarnings.insecure) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    l10n.linkInsecureWarning,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: Theme.of(context).colorScheme.error,
-                        ),
-                  ),
-                ],
-              ],
-              const SizedBox(height: 16),
-              Wrap(
-                spacing: 10,
-                runSpacing: 10,
-                children: [
-                  if (wifi != null)
-                    FilledButton.icon(
-                      onPressed: () async {
-                        // Close sheet before starting connect flow.
-                        Navigator.of(context).pop();
-                        final ok = await ref
-                            .read(wifiConnectServiceProvider)
-                            .connect(
-                              wifi,
-                              settings: ref.read(systemSettingsServiceProvider),
-                            );
-                        if (!mounted) return;
-                        ScaffoldMessenger.of(this.context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              ok
-                                  ? l10n.wifiConnectAttempted
-                                  : l10n.wifiConnectFailed,
-                            ),
-                          ),
-                        );
-                      },
-                      icon: const Icon(Icons.wifi),
-                      label: Text(l10n.wifiConnect),
-                    ),
-                  if (wifi != null)
-                    FilledButton.tonalIcon(
-                      onPressed: () async {
-                        // Share as a QR image, not as plain text.
-                        final ok = await _shareWifiQrAsImage(
-                          value,
-                          shareText: l10n.wifiQrShareText,
-                        );
-                        if (!mounted) return;
-                        if (!ok) {
-                          ScaffoldMessenger.of(this.context).showSnackBar(
-                            SnackBar(content: Text(l10n.wifiShareFailed)),
-                          );
-                        }
-                      },
-                      icon: const Icon(Icons.share_outlined),
-                      label: Text(l10n.share),
-                    ),
-                  if (wifi == null)
-                    FilledButton.icon(
-                      onPressed: () async {
-                        await Clipboard.setData(ClipboardData(text: value));
-                        if (!mounted || !context.mounted) return;
-                        Navigator.of(context).pop();
-                        ScaffoldMessenger.of(this.context).showSnackBar(
-                          SnackBar(content: Text(l10n.copied)),
-                        );
-                      },
-                      icon: const Icon(Icons.copy),
-                      label: Text(l10n.copy),
-                    ),
-                  if (wifi == null)
-                    FilledButton.tonalIcon(
-                      onPressed: () async {
-                        await ref.read(shareServiceProvider).shareText(value);
-                      },
-                      icon: const Icon(Icons.share_outlined),
-                      label: Text(l10n.share),
-                    ),
-                  if (wifi == null && isUrl)
-                    FilledButton.tonalIcon(
-                      onPressed: () async {
-                        final ok = await ref
-                            .read(urlServiceProvider)
-                            .openExternal(value);
-                        if (!mounted || !context.mounted) return;
-                        if (!ok) {
-                          ScaffoldMessenger.of(this.context).showSnackBar(
-                            SnackBar(content: Text(l10n.linkOpenFailed)),
-                          );
-                        }
-                      },
-                      icon: const Icon(Icons.open_in_new),
-                      label: Text(l10n.open),
-                    ),
-                ],
-              ),
-              const SizedBox(height: 8),
-            ],
-          ),
-        );
-      },
+  /// Sonuç sayfası kapandıktan sonra çağrılır; sonuç SnackBar'la gösterilir.
+  Future<void> _connectWifi(WifiQrData wifi) async {
+    final l10n = AppLocalizations.of(context);
+    final ok = await ref
+        .read(wifiConnectServiceProvider)
+        .connect(wifi, settings: ref.read(systemSettingsServiceProvider));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(ok ? l10n.wifiConnectAttempted : l10n.wifiConnectFailed),
+      ),
     );
   }
 
@@ -460,30 +404,152 @@ class _ScanViewState extends ConsumerState<ScanView> {
   }
 }
 
+/// Kamera üstündeki karartma: ortada yuvarlak köşeli kesik ve kesiğin
+/// köşelerinde beyaz parantezler.
+class ScannerOverlayPainter extends CustomPainter {
+  ScannerOverlayPainter({
+    required this.window,
+    this.radius = 24,
+    this.scrim = const Color(0x99000000),
+    this.bracketColor = Colors.white,
+  });
+
+  /// Kesiğin konumu ([windowFor] ile hesaplanır).
+  final Rect window;
+  final double radius;
+  final Color scrim;
+  final Color bracketColor;
+
+  /// Kesik: kare, yatayda ortada, dikeyde biraz yukarıda. Toplu taramada
+  /// alttaki liste paneline yer kalsın diye daha küçük ve daha yukarıda.
+  static Rect windowFor(Size size, {bool compact = false}) {
+    final side = [
+      size.width * 0.72,
+      size.height * (compact ? 0.34 : 0.42),
+      300.0,
+    ].reduce((a, b) => a < b ? a : b);
+    final center = Offset(
+      size.width / 2,
+      size.height * (compact ? 0.34 : 0.44),
+    );
+    return Rect.fromCenter(center: center, width: side, height: side);
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final hole = RRect.fromRectAndRadius(window, Radius.circular(radius));
+    final scrimPath = Path.combine(
+      PathOperation.difference,
+      Path()..addRect(Offset.zero & size),
+      Path()..addRRect(hole),
+    );
+    canvas.drawPath(scrimPath, Paint()..color = scrim);
+
+    // Köşe parantezleri: kesiğin köşe yayını izleyen kısa L'ler.
+    final paint = Paint()
+      ..color = bracketColor
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 5
+      ..strokeCap = StrokeCap.round;
+    final r = window.inflate(3);
+    final rr = radius + 3;
+    final len = (r.width * 0.12).clamp(16.0, 36.0);
+    final arcBox = Size(rr * 2, rr * 2);
+
+    // Sol üst
+    canvas.drawPath(
+      Path()
+        ..moveTo(r.left, r.top + rr + len)
+        ..lineTo(r.left, r.top + rr)
+        ..arcTo(r.topLeft & arcBox, 3.14159265, 1.57079633, false)
+        ..lineTo(r.left + rr + len, r.top),
+      paint,
+    );
+    // Sağ üst
+    canvas.drawPath(
+      Path()
+        ..moveTo(r.right - rr - len, r.top)
+        ..lineTo(r.right - rr, r.top)
+        ..arcTo(
+          Offset(r.right - rr * 2, r.top) & arcBox,
+          -1.57079633,
+          1.57079633,
+          false,
+        )
+        ..lineTo(r.right, r.top + rr + len),
+      paint,
+    );
+    // Sağ alt
+    canvas.drawPath(
+      Path()
+        ..moveTo(r.right, r.bottom - rr - len)
+        ..lineTo(r.right, r.bottom - rr)
+        ..arcTo(
+          Offset(r.right - rr * 2, r.bottom - rr * 2) & arcBox,
+          0,
+          1.57079633,
+          false,
+        )
+        ..lineTo(r.right - rr - len, r.bottom),
+      paint,
+    );
+    // Sol alt
+    canvas.drawPath(
+      Path()
+        ..moveTo(r.left + rr + len, r.bottom)
+        ..lineTo(r.left + rr, r.bottom)
+        ..arcTo(
+          Offset(r.left, r.bottom - rr * 2) & arcBox,
+          1.57079633,
+          1.57079633,
+          false,
+        )
+        ..lineTo(r.left, r.bottom - rr - len),
+      paint,
+    );
+  }
+
+  @override
+  bool shouldRepaint(ScannerOverlayPainter old) =>
+      old.window != window ||
+      old.radius != radius ||
+      old.scrim != scrim ||
+      old.bracketColor != bracketColor;
+}
+
+/// Kamera üstünde yarı saydam yuvarlak simge düğmesi.
 class _CircleIconButton extends StatelessWidget {
   const _CircleIconButton({
     required this.icon,
     required this.onPressed,
     this.tooltip,
+    this.active = false,
   });
 
   final IconData icon;
   final VoidCallback onPressed;
   final String? tooltip;
 
+  /// Açık durumda (ör. fener) beyaz zemin, koyu simge.
+  final bool active;
+
   @override
   Widget build(BuildContext context) {
-    return Tooltip(
-      message: tooltip ?? '',
-      child: Material(
-        color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.88),
-        shape: const CircleBorder(),
-        child: IconButton(onPressed: onPressed, icon: Icon(icon)),
+    return Material(
+      color: active ? Colors.white : Colors.black.withValues(alpha: 0.4),
+      shape: const CircleBorder(),
+      clipBehavior: Clip.antiAlias,
+      child: IconButton(
+        tooltip: tooltip,
+        onPressed: onPressed,
+        color: active ? Colors.black87 : Colors.white,
+        icon: Icon(icon),
       ),
     );
   }
 }
 
+/// Tarama kipi (tek / toplu) etiketi.
 class _Pill extends StatelessWidget {
   const _Pill({required this.icon, required this.label});
 
@@ -492,17 +558,25 @@ class _Pill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: cs.surface.withValues(alpha: 0.88),
+        color: Colors.black.withValues(alpha: 0.4),
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: cs.outlineVariant),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
-        children: [Icon(icon, size: 18), const SizedBox(width: 8), Text(label)],
+        children: [
+          Icon(icon, size: 18, color: Colors.white),
+          const SizedBox(width: 8),
+          Text(
+            label,
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                ),
+          ),
+        ],
       ),
     );
   }

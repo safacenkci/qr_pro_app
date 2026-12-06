@@ -6,9 +6,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../utils/qr_content.dart';
+import '../utils/validators.dart';
 import '../viewmodels/history_viewmodel.dart';
 
-enum GenerateType { text, url, wifi }
+enum GenerateType { text, url, wifi, email, phone, sms, contact }
 
 enum WifiAuth { wpa, wpa3, wep, nopass }
 
@@ -22,6 +24,16 @@ class GenerateState {
     required this.wifiPassword,
     required this.wifiAuth,
     this.logoPath,
+    this.emailAddress = '',
+    this.emailSubject = '',
+    this.emailBody = '',
+    this.phone = '',
+    this.smsNumber = '',
+    this.smsMessage = '',
+    this.contactName = '',
+    this.contactPhone = '',
+    this.contactEmail = '',
+    this.contactOrganization = '',
   });
 
   final GenerateType type;
@@ -32,7 +44,25 @@ class GenerateState {
   final String wifiPassword;
   final WifiAuth wifiAuth;
   final String? logoPath;
+  final String emailAddress;
+  final String emailSubject;
+  final String emailBody;
+  final String phone;
+  final String smsNumber;
+  final String smsMessage;
+  final String contactName;
+  final String contactPhone;
+  final String contactEmail;
+  final String contactOrganization;
 
+  /// Doldurulmuşsa geçerli olmalı; boş isteğe bağlı alan geçerli sayılır.
+  static bool _optionalPhoneOk(String v) =>
+      v.trim().isEmpty || Validators.isValidPhone(v);
+  static bool _optionalEmailOk(String v) =>
+      v.trim().isEmpty || Validators.isValidEmail(v);
+
+  /// QR içeriği. Form geçersizse (ör. hatalı numara) boş döner; önizleme ve
+  /// kaydet/paylaş düğmeleri buna göre kapanır.
   String get data {
     switch (type) {
       case GenerateType.text:
@@ -49,6 +79,29 @@ class GenerateState {
         final ssid = _escapeWifiField(wifiSsid);
         final pass = _escapeWifiField(wifiPassword);
         return 'WIFI:T:$auth;S:$ssid;P:$pass;H:false;;';
+      case GenerateType.email:
+        if (!Validators.isValidEmail(emailAddress)) return '';
+        return QrPayload.email(
+          address: emailAddress,
+          subject: emailSubject,
+          body: emailBody,
+        );
+      case GenerateType.phone:
+        if (!Validators.isValidPhone(phone)) return '';
+        return QrPayload.phone(phone);
+      case GenerateType.sms:
+        if (!Validators.isValidPhone(smsNumber)) return '';
+        return QrPayload.sms(smsNumber, smsMessage);
+      case GenerateType.contact:
+        if (contactName.trim().isEmpty) return '';
+        if (!_optionalPhoneOk(contactPhone)) return '';
+        if (!_optionalEmailOk(contactEmail)) return '';
+        return QrPayload.vcard(
+          name: contactName,
+          phone: contactPhone,
+          email: contactEmail,
+          organization: contactOrganization,
+        );
     }
   }
 
@@ -74,6 +127,16 @@ class GenerateState {
     String? wifiPassword,
     WifiAuth? wifiAuth,
     Object? logoPath = _unset,
+    String? emailAddress,
+    String? emailSubject,
+    String? emailBody,
+    String? phone,
+    String? smsNumber,
+    String? smsMessage,
+    String? contactName,
+    String? contactPhone,
+    String? contactEmail,
+    String? contactOrganization,
   }) {
     return GenerateState(
       type: type ?? this.type,
@@ -84,6 +147,16 @@ class GenerateState {
       wifiPassword: wifiPassword ?? this.wifiPassword,
       wifiAuth: wifiAuth ?? this.wifiAuth,
       logoPath: identical(logoPath, _unset) ? this.logoPath : logoPath as String?,
+      emailAddress: emailAddress ?? this.emailAddress,
+      emailSubject: emailSubject ?? this.emailSubject,
+      emailBody: emailBody ?? this.emailBody,
+      phone: phone ?? this.phone,
+      smsNumber: smsNumber ?? this.smsNumber,
+      smsMessage: smsMessage ?? this.smsMessage,
+      contactName: contactName ?? this.contactName,
+      contactPhone: contactPhone ?? this.contactPhone,
+      contactEmail: contactEmail ?? this.contactEmail,
+      contactOrganization: contactOrganization ?? this.contactOrganization,
     );
   }
 }
@@ -108,6 +181,17 @@ class GenerateViewModel extends Notifier<GenerateState> {
   void setUrl(String v) => state = state.copyWith(url: v);
   void setWifiSsid(String v) => state = state.copyWith(wifiSsid: v);
   void setWifiPassword(String v) => state = state.copyWith(wifiPassword: v);
+  void setEmailAddress(String v) => state = state.copyWith(emailAddress: v);
+  void setEmailSubject(String v) => state = state.copyWith(emailSubject: v);
+  void setEmailBody(String v) => state = state.copyWith(emailBody: v);
+  void setPhone(String v) => state = state.copyWith(phone: v);
+  void setSmsNumber(String v) => state = state.copyWith(smsNumber: v);
+  void setSmsMessage(String v) => state = state.copyWith(smsMessage: v);
+  void setContactName(String v) => state = state.copyWith(contactName: v);
+  void setContactPhone(String v) => state = state.copyWith(contactPhone: v);
+  void setContactEmail(String v) => state = state.copyWith(contactEmail: v);
+  void setContactOrganization(String v) =>
+      state = state.copyWith(contactOrganization: v);
   void setWifiAuth(WifiAuth v) {
     // If user selects "no password", clear any previously entered password.
     if (v == WifiAuth.nopass) {

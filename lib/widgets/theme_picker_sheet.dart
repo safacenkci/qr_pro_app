@@ -128,15 +128,15 @@ class _ThemeOption extends StatelessWidget {
       AppThemeMode.dark => PhoneMockup(scheme: dark),
       // Sistem: sol yarı açık, sağ yarı koyu.
       AppThemeMode.system => Stack(
-          fit: StackFit.expand,
-          children: [
-            PhoneMockup(scheme: light),
-            ClipRect(
-              clipper: const _EndHalfClipper(),
-              child: PhoneMockup(scheme: dark),
-            ),
-          ],
-        ),
+        fit: StackFit.expand,
+        children: [
+          PhoneMockup(scheme: light),
+          ClipRect(
+            clipper: const _EndHalfClipper(),
+            child: PhoneMockup(scheme: dark),
+          ),
+        ],
+      ),
     };
 
     return Semantics(
@@ -157,9 +157,10 @@ class _ThemeOption extends StatelessWidget {
                 padding: const EdgeInsets.all(4),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(20),
+                  // Kalınlık sabit: seçim değişince çizim ve etiket kaymasın.
                   border: Border.all(
                     color: selected ? cs.primary : cs.outlineVariant,
-                    width: selected ? 2.5 : 1,
+                    width: 2.5,
                   ),
                 ),
                 child: ClipRRect(
@@ -174,8 +175,8 @@ class _ThemeOption extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                      fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                    ),
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                ),
               ),
               Radio<AppThemeMode>(value: mode),
             ],
@@ -247,8 +248,11 @@ class PhoneMockup extends StatelessWidget {
                     children: [
                       bar(42, scheme.onSurface.withValues(alpha: 0.75)),
                       SizedBox(height: 3 * u),
-                      bar(28, scheme.onSurfaceVariant.withValues(alpha: 0.5),
-                          height: 3),
+                      bar(
+                        28,
+                        scheme.onSurfaceVariant.withValues(alpha: 0.5),
+                        height: 3,
+                      ),
                     ],
                   ),
                 ),

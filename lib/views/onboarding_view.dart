@@ -31,47 +31,47 @@ class _OnboardingViewState extends State<OnboardingView> {
   }
 
   List<_PageData> _pages(AppLocalizations l10n) => [
-        _PageData(
-          icon: Icons.qr_code_scanner,
-          satellites: const [
-            Icons.photo_camera_outlined,
-            Icons.photo_library_outlined,
-            Icons.playlist_add_check,
-          ],
-          title: l10n.onboardingScanTitle,
-          body: l10n.onboardingScanBody,
-        ),
-        _PageData(
-          icon: Icons.qr_code_2,
-          satellites: const [
-            Icons.wifi,
-            Icons.contact_page_outlined,
-            Icons.share_outlined,
-          ],
-          title: l10n.onboardingCreateTitle,
-          body: l10n.onboardingCreateBody,
-        ),
-        _PageData(
-          icon: Icons.history,
-          satellites: const [
-            Icons.search,
-            Icons.filter_list,
-            Icons.download_outlined,
-          ],
-          title: l10n.onboardingHistoryTitle,
-          body: l10n.onboardingHistoryBody,
-        ),
-        _PageData(
-          icon: Icons.verified_user_outlined,
-          satellites: const [
-            Icons.phone_android,
-            Icons.no_accounts_outlined,
-            Icons.lock_outline,
-          ],
-          title: l10n.onboardingPrivateTitle,
-          body: l10n.onboardingPrivateBody,
-        ),
-      ];
+    _PageData(
+      icon: Icons.qr_code_scanner,
+      satellites: const [
+        Icons.photo_camera_outlined,
+        Icons.photo_library_outlined,
+        Icons.playlist_add_check,
+      ],
+      title: l10n.onboardingScanTitle,
+      body: l10n.onboardingScanBody,
+    ),
+    _PageData(
+      icon: Icons.qr_code_2,
+      satellites: const [
+        Icons.wifi,
+        Icons.contact_page_outlined,
+        Icons.share_outlined,
+      ],
+      title: l10n.onboardingCreateTitle,
+      body: l10n.onboardingCreateBody,
+    ),
+    _PageData(
+      icon: Icons.history,
+      satellites: const [
+        Icons.search,
+        Icons.filter_list,
+        Icons.download_outlined,
+      ],
+      title: l10n.onboardingHistoryTitle,
+      body: l10n.onboardingHistoryBody,
+    ),
+    _PageData(
+      icon: Icons.verified_user_outlined,
+      satellites: const [
+        Icons.phone_android,
+        Icons.no_accounts_outlined,
+        Icons.lock_outline,
+      ],
+      title: l10n.onboardingPrivateTitle,
+      body: l10n.onboardingPrivateBody,
+    ),
+  ];
 
   void _next(int count) {
     if (_page >= count - 1) {
@@ -262,13 +262,21 @@ class _Illustration extends StatelessWidget {
       Alignment(0.62, 0.80),
     ];
 
-    Widget circle(double d, Color bg, IconData icon, Color fg) {
+    Widget circle(
+      double d,
+      Color bg,
+      IconData icon,
+      Color fg, {
+      bool ring = false,
+    }) {
       return Container(
         width: d,
         height: d,
         decoration: BoxDecoration(
           color: bg,
           shape: BoxShape.circle,
+          // Ana daire zeminden yüzey renginde bir halkayla ayrılır.
+          border: ring ? Border.all(color: cs.surface, width: d * 0.05) : null,
           boxShadow: [
             BoxShadow(
               color: cs.shadow.withValues(alpha: 0.08),
@@ -296,6 +304,7 @@ class _Illustration extends StatelessWidget {
               cs.primaryContainer,
               data.icon,
               cs.onPrimaryContainer,
+              ring: true,
             ),
           ),
           for (var i = 0; i < data.satellites.length && i < 3; i++)

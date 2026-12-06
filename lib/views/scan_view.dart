@@ -19,7 +19,7 @@ import '../utils/safe_url.dart';
 import '../utils/validators.dart';
 import '../utils/wifi_qr.dart';
 import '../viewmodels/scan_viewmodel.dart';
-import '../widgets/premium_upsell_dialog.dart';
+import '../widgets/premium_upsell_sheet.dart';
 import '../widgets/qr_content_details.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
@@ -267,13 +267,10 @@ class _ScanViewState extends ConsumerState<ScanView> {
     required String title,
     required String description,
   }) {
-    showDialog<void>(
-      context: context,
-      builder: (_) => PremiumUpsellDialog(
-        title: title,
-        description: description,
-        onUpgrade: () => ref.read(premiumProvider.notifier).buy(),
-      ),
+    showPremiumUpsell(
+      context,
+      title: title,
+      description: description,
     );
   }
 

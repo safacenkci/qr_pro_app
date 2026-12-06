@@ -426,4 +426,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get historyNoMatches => 'No matching items.';
+
+  @override
+  String get scanAlignHint => 'Align the QR code within the frame';
+
+  @override
+  String get contentTypeLink => 'Link';
+
+  @override
+  String get scanAgain => 'Scan again';
+
+  @override
+  String get saveToGallery => 'Save to gallery';
+
+  @override
+  String get historyToday => 'Today';
+
+  @override
+  String get historyYesterday => 'Yesterday';
+
+  @override
+  String get historyOlder => 'Older';
+
+  @override
+  String get historyEmptyHint =>
+      'QR codes you scan and create will show up here.';
+
+  @override
+  String get premiumBenefitColor => 'Color your QR codes';
+
+  @override
+  String get premiumBenefitLogo => 'Add a logo to the center of your QR code';
+
+  @override
+  String get premiumBenefitBatch =>
+      'Batch scan: read codes back to back into a list';
+
+  @override
+  String get premiumBenefitCsv => 'Export your history as CSV';
 }

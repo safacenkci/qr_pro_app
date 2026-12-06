@@ -136,5 +136,17 @@
   "historyFilterAll": "All",
   "historyFilterScanned": "Scanned",
   "historyFilterGenerated": "Created",
-  "historyNoMatches": "No matching items."
+  "historyNoMatches": "No matching items.",
+  "scanAlignHint": "Align the QR code within the frame",
+  "contentTypeLink": "Link",
+  "scanAgain": "Scan again",
+  "saveToGallery": "Save to gallery",
+  "historyToday": "Today",
+  "historyYesterday": "Yesterday",
+  "historyOlder": "Older",
+  "historyEmptyHint": "QR codes you scan and create will show up here.",
+  "premiumBenefitColor": "Color your QR codes",
+  "premiumBenefitLogo": "Add a logo to the center of your QR code",
+  "premiumBenefitBatch": "Batch scan: read codes back to back into a list",
+  "premiumBenefitCsv": "Export your history as CSV"
 }

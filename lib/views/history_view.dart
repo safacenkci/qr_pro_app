@@ -14,7 +14,7 @@ import '../utils/qr_content.dart';
 import '../utils/validators.dart';
 import '../utils/wifi_qr.dart';
 import '../viewmodels/history_viewmodel.dart';
-import '../widgets/premium_upsell_dialog.dart';
+import '../widgets/premium_upsell_sheet.dart';
 
 enum _HistoryAppAction { clearAll }
 
@@ -260,13 +260,10 @@ class _HistoryViewState extends ConsumerState<HistoryView> {
 
   void _showPremiumDialog(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    showDialog<void>(
-      context: context,
-      builder: (_) => PremiumUpsellDialog(
-        title: l10n.csvPremiumTitle,
-        description: l10n.csvPremiumDescription,
-        onUpgrade: () => ref.read(premiumProvider.notifier).buy(),
-      ),
+    showPremiumUpsell(
+      context,
+      title: l10n.csvPremiumTitle,
+      description: l10n.csvPremiumDescription,
     );
   }
 }

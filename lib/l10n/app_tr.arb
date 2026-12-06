@@ -578,5 +578,65 @@
   "historyNoMatches": "Eşleşen kayıt yok.",
   "@historyNoMatches": {
     "description": "Arama ya da süzgece uyan kayıt olmadığında gösterilir."
+  },
+
+  "scanAlignHint": "QR kodu çerçeveye hizala",
+  "@scanAlignHint": {
+    "description": "Tarama ekranında kamera çerçevesinin altındaki ipucu."
+  },
+
+  "contentTypeLink": "Bağlantı",
+  "@contentTypeLink": {
+    "description": "İçerik türü adı: web bağlantısı (tarama sonucu başlığı)."
+  },
+
+  "scanAgain": "Yeniden tara",
+  "@scanAgain": {
+    "description": "Tarama sonucu sayfasını kapatıp taramaya dönen metin düğmesi."
+  },
+
+  "saveToGallery": "Galeriye kaydet",
+  "@saveToGallery": {
+    "description": "Oluştur ekranında QR görselini galeriye kaydeden düğme."
+  },
+
+  "historyToday": "Bugün",
+  "@historyToday": {
+    "description": "Geçmiş listesinde bugünkü kayıtların grup başlığı."
+  },
+
+  "historyYesterday": "Dün",
+  "@historyYesterday": {
+    "description": "Geçmiş listesinde dünkü kayıtların grup başlığı."
+  },
+
+  "historyOlder": "Daha eski",
+  "@historyOlder": {
+    "description": "Geçmiş listesinde dünden eski kayıtların grup başlığı."
+  },
+
+  "historyEmptyHint": "Taradığın ve oluşturduğun QR kodlar burada listelenir.",
+  "@historyEmptyHint": {
+    "description": "Geçmiş boşken başlığın altındaki açıklama."
+  },
+
+  "premiumBenefitColor": "QR kodlarını istediğin renge boya",
+  "@premiumBenefitColor": {
+    "description": "Premium fayda listesi: renk."
+  },
+
+  "premiumBenefitLogo": "QR kodun ortasına logo ekle",
+  "@premiumBenefitLogo": {
+    "description": "Premium fayda listesi: logo."
+  },
+
+  "premiumBenefitBatch": "Toplu tarama: art arda okut, listede topla",
+  "@premiumBenefitBatch": {
+    "description": "Premium fayda listesi: toplu tarama."
+  },
+
+  "premiumBenefitCsv": "Geçmişi CSV olarak dışa aktar",
+  "@premiumBenefitCsv": {
+    "description": "Premium fayda listesi: CSV dışa aktarma."
   }
 }

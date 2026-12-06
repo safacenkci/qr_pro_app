@@ -872,6 +872,78 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Eşleşen kayıt yok.'**
   String get historyNoMatches;
+
+  /// Tarama ekranında kamera çerçevesinin altındaki ipucu.
+  ///
+  /// In tr, this message translates to:
+  /// **'QR kodu çerçeveye hizala'**
+  String get scanAlignHint;
+
+  /// İçerik türü adı: web bağlantısı (tarama sonucu başlığı).
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantı'**
+  String get contentTypeLink;
+
+  /// Tarama sonucu sayfasını kapatıp taramaya dönen metin düğmesi.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeniden tara'**
+  String get scanAgain;
+
+  /// Oluştur ekranında QR görselini galeriye kaydeden düğme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Galeriye kaydet'**
+  String get saveToGallery;
+
+  /// Geçmiş listesinde bugünkü kayıtların grup başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün'**
+  String get historyToday;
+
+  /// Geçmiş listesinde dünkü kayıtların grup başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dün'**
+  String get historyYesterday;
+
+  /// Geçmiş listesinde dünden eski kayıtların grup başlığı.
+  ///
+  /// In tr, this message translates to:
+  /// **'Daha eski'**
+  String get historyOlder;
+
+  /// Geçmiş boşken başlığın altındaki açıklama.
+  ///
+  /// In tr, this message translates to:
+  /// **'Taradığın ve oluşturduğun QR kodlar burada listelenir.'**
+  String get historyEmptyHint;
+
+  /// Premium fayda listesi: renk.
+  ///
+  /// In tr, this message translates to:
+  /// **'QR kodlarını istediğin renge boya'**
+  String get premiumBenefitColor;
+
+  /// Premium fayda listesi: logo.
+  ///
+  /// In tr, this message translates to:
+  /// **'QR kodun ortasına logo ekle'**
+  String get premiumBenefitLogo;
+
+  /// Premium fayda listesi: toplu tarama.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplu tarama: art arda okut, listede topla'**
+  String get premiumBenefitBatch;
+
+  /// Premium fayda listesi: CSV dışa aktarma.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçmişi CSV olarak dışa aktar'**
+  String get premiumBenefitCsv;
 }
 
 class _AppLocalizationsDelegate

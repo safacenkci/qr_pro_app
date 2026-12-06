@@ -9,6 +9,7 @@ import '../l10n/app_localizations.dart';
 import '../services/premium_service.dart';
 import '../services/url_service.dart';
 import '../viewmodels/locale_viewmodel.dart';
+import '../widgets/premium_upsell_sheet.dart';
 
 final _packageInfoProvider = FutureProvider<PackageInfo>((ref) {
   return PackageInfo.fromPlatform();
@@ -34,79 +35,35 @@ class SettingsView extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Card(
-            child: ListTile(
-              leading: Icon(isPremium ? Icons.workspace_premium : Icons.lock),
-              title: Text(isPremium ? l10n.premiumActive : l10n.freePlan),
-              subtitle: Text(
-                isPremium
-                    ? l10n.premiumActiveDescription
-                    : l10n.freePlanDescription,
-              ),
-            ),
+          _PlanCard(
+            isPremium: isPremium,
+            busy: premium.busy,
+            price: price,
+            onBuy: notifier.buy,
+            onRestore: notifier.restore,
           ),
-          if (!isPremium) ...[
-            const SizedBox(height: 12),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      l10n.premiumTitle,
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: 4),
-                    Text(l10n.premiumOneTimePayment),
-                    const SizedBox(height: 12),
-                    FilledButton.icon(
-                      onPressed: premium.busy ? null : notifier.buy,
-                      icon: premium.busy
-                          ? const SizedBox(
-                              width: 18,
-                              height: 18,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : const Icon(Icons.workspace_premium),
-                      label: Text(
-                        price == null
-                            ? l10n.upgradeToPro
-                            : l10n.upgradeToProWithPrice(price),
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    TextButton(
-                      onPressed: premium.busy ? null : notifier.restore,
-                      child: Text(l10n.restorePurchase),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-          const SizedBox(height: 12),
+          const SizedBox(height: 16),
           Card(
             child: Column(
               children: [
                 ListTile(
-                  leading: const Icon(Icons.language),
+                  leading: const _TileIcon(Icons.language),
                   title: Text(l10n.language),
                   subtitle: Text(_languageLabel(l10n, language)),
                   onTap: () => _pickLanguage(context, ref, language),
                 ),
-                const Divider(height: 1),
+                const Divider(height: 1, indent: 72),
                 ListTile(
-                  leading: const Icon(Icons.privacy_tip_outlined),
+                  leading: const _TileIcon(Icons.privacy_tip_outlined),
                   title: Text(l10n.privacyPolicy),
                   trailing: const Icon(Icons.open_in_new, size: 18),
                   onTap: () => ref
                       .read(urlServiceProvider)
                       .openExternal(AppConfig.privacyPolicyUrl),
                 ),
-                const Divider(height: 1),
+                const Divider(height: 1, indent: 72),
                 ListTile(
-                  leading: const Icon(Icons.info_outline),
+                  leading: const _TileIcon(Icons.info_outline),
                   title: Text(l10n.version),
                   subtitle: Text(version ?? '…'),
                 ),
@@ -158,5 +115,137 @@ class SettingsView extends ConsumerWidget {
     );
     if (selected == null || selected == current) return;
     await ref.read(localeViewModelProvider.notifier).setLanguage(selected);
+  }
+}
+
+/// Ayarlar satırlarının başındaki yuvarlak simge.
+class _TileIcon extends StatelessWidget {
+  const _TileIcon(this.icon);
+
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return Container(
+      width: 40,
+      height: 40,
+      decoration: BoxDecoration(
+        color: cs.secondaryContainer,
+        shape: BoxShape.circle,
+      ),
+      child: Icon(icon, size: 20, color: cs.onSecondaryContainer),
+    );
+  }
+}
+
+/// Plan kartı. Premium'da kısa bir teşekkür; ücretsiz planda Premium alt
+/// sayfasıyla aynı dil: tikli fayda listesi, fiyat (mağazadan geldiyse),
+/// "tek seferlik" notu, tam genişlik satın al ve altında geri yükle.
+class _PlanCard extends StatelessWidget {
+  const _PlanCard({
+    required this.isPremium,
+    required this.busy,
+    required this.price,
+    required this.onBuy,
+    required this.onRestore,
+  });
+
+  final bool isPremium;
+  final bool busy;
+  final String? price;
+  final VoidCallback onBuy;
+  final VoidCallback onRestore;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+
+    final header = Row(
+      children: [
+        Container(
+          width: 48,
+          height: 48,
+          decoration: BoxDecoration(
+            color: isPremium ? cs.primary : cs.primaryContainer,
+            shape: BoxShape.circle,
+          ),
+          child: Icon(
+            isPremium ? Icons.workspace_premium : Icons.lock_outline,
+            color: isPremium ? cs.onPrimary : cs.onPrimaryContainer,
+          ),
+        ),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                isPremium ? l10n.premiumActive : l10n.freePlan,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                isPremium
+                    ? l10n.premiumActiveDescription
+                    : l10n.freePlanDescription,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: cs.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+
+    return Card(
+      color: isPremium ? cs.primaryContainer.withValues(alpha: 0.5) : null,
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            header,
+            if (!isPremium) ...[
+              const SizedBox(height: 18),
+              const Divider(height: 1),
+              const SizedBox(height: 14),
+              Text(
+                l10n.premiumTitle,
+                style: theme.textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 8),
+              const PremiumBenefitList(),
+              const SizedBox(height: 16),
+              PremiumPriceLine(price: price),
+              const SizedBox(height: 14),
+              FilledButton.icon(
+                onPressed: busy ? null : onBuy,
+                icon: busy
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.workspace_premium),
+                label: Text(l10n.getPremium),
+              ),
+              const SizedBox(height: 4),
+              TextButton(
+                onPressed: busy ? null : onRestore,
+                child: Text(l10n.restorePurchase),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
   }
 }

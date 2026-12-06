@@ -426,4 +426,42 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get historyNoMatches => 'Eşleşen kayıt yok.';
+
+  @override
+  String get scanAlignHint => 'QR kodu çerçeveye hizala';
+
+  @override
+  String get contentTypeLink => 'Bağlantı';
+
+  @override
+  String get scanAgain => 'Yeniden tara';
+
+  @override
+  String get saveToGallery => 'Galeriye kaydet';
+
+  @override
+  String get historyToday => 'Bugün';
+
+  @override
+  String get historyYesterday => 'Dün';
+
+  @override
+  String get historyOlder => 'Daha eski';
+
+  @override
+  String get historyEmptyHint =>
+      'Taradığın ve oluşturduğun QR kodlar burada listelenir.';
+
+  @override
+  String get premiumBenefitColor => 'QR kodlarını istediğin renge boya';
+
+  @override
+  String get premiumBenefitLogo => 'QR kodun ortasına logo ekle';
+
+  @override
+  String get premiumBenefitBatch =>
+      'Toplu tarama: art arda okut, listede topla';
+
+  @override
+  String get premiumBenefitCsv => 'Geçmişi CSV olarak dışa aktar';
 }

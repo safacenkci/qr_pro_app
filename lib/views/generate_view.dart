@@ -14,7 +14,7 @@ import '../services/premium_service.dart';
 import '../services/share_service.dart';
 import '../utils/validators.dart';
 import '../viewmodels/generate_viewmodel.dart';
-import '../widgets/premium_upsell_dialog.dart';
+import '../widgets/premium_upsell_sheet.dart';
 
 class GenerateView extends ConsumerStatefulWidget {
   const GenerateView({super.key});
@@ -183,13 +183,10 @@ class _GenerateViewState extends ConsumerState<GenerateView> {
   }
 
   void _showPremiumDialog({required String title, required String description}) {
-    showDialog<void>(
-      context: context,
-      builder: (_) => PremiumUpsellDialog(
-        title: title,
-        description: description,
-        onUpgrade: () => ref.read(premiumProvider.notifier).buy(),
-      ),
+    showPremiumUpsell(
+      context,
+      title: title,
+      description: description,
     );
   }
 

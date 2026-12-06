@@ -18,10 +18,9 @@ import 'package:qr_pro_app/views/settings_view.dart';
 
 /// Dış uygulama açmayan sahte adres servisi: istenen adresleri kaydeder.
 class _FakeUrlService extends UrlService {
-  _FakeUrlService({this.mailOk = true, this.externalOk = true});
+  _FakeUrlService({this.mailOk = true});
 
   final bool mailOk;
-  final bool externalOk;
   final mailtos = <Uri>[];
   final externals = <String>[];
 
@@ -34,7 +33,7 @@ class _FakeUrlService extends UrlService {
   @override
   Future<bool> openExternal(String url) async {
     externals.add(url);
-    return externalOk;
+    return true;
   }
 }
 

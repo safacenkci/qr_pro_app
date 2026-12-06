@@ -548,5 +548,35 @@
   "actionNoApp": "Bunu açabilecek bir uygulama bulunamadı.",
   "@actionNoApp": {
     "description": "Telefon, e-posta ya da SMS uygulaması açılamadığında gösterilen bildirim."
+  },
+
+  "historySearchHint": "Geçmişte ara",
+  "@historySearchHint": {
+    "description": "Geçmiş ekranındaki arama kutusunun ipucu."
+  },
+
+  "historySearchClear": "Aramayı temizle",
+  "@historySearchClear": {
+    "description": "Arama kutusunu temizleyen düğmenin ipucu."
+  },
+
+  "historyFilterAll": "Tümü",
+  "@historyFilterAll": {
+    "description": "Geçmiş süzgeci: tüm kayıtlar."
+  },
+
+  "historyFilterScanned": "Taranan",
+  "@historyFilterScanned": {
+    "description": "Geçmiş süzgeci: yalnızca taranan kayıtlar."
+  },
+
+  "historyFilterGenerated": "Oluşturulan",
+  "@historyFilterGenerated": {
+    "description": "Geçmiş süzgeci: yalnızca oluşturulan kayıtlar."
+  },
+
+  "historyNoMatches": "Eşleşen kayıt yok.",
+  "@historyNoMatches": {
+    "description": "Arama ya da süzgece uyan kayıt olmadığında gösterilir."
   }
 }

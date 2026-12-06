@@ -130,5 +130,11 @@
   "actionCall": "Call",
   "actionEmail": "Write email",
   "actionSms": "Send SMS",
-  "actionNoApp": "No app found to open this."
+  "actionNoApp": "No app found to open this.",
+  "historySearchHint": "Search history",
+  "historySearchClear": "Clear search",
+  "historyFilterAll": "All",
+  "historyFilterScanned": "Scanned",
+  "historyFilterGenerated": "Created",
+  "historyNoMatches": "No matching items."
 }

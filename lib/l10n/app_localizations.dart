@@ -836,6 +836,42 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bunu açabilecek bir uygulama bulunamadı.'**
   String get actionNoApp;
+
+  /// Geçmiş ekranındaki arama kutusunun ipucu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçmişte ara'**
+  String get historySearchHint;
+
+  /// Arama kutusunu temizleyen düğmenin ipucu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aramayı temizle'**
+  String get historySearchClear;
+
+  /// Geçmiş süzgeci: tüm kayıtlar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tümü'**
+  String get historyFilterAll;
+
+  /// Geçmiş süzgeci: yalnızca taranan kayıtlar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Taranan'**
+  String get historyFilterScanned;
+
+  /// Geçmiş süzgeci: yalnızca oluşturulan kayıtlar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oluşturulan'**
+  String get historyFilterGenerated;
+
+  /// Arama ya da süzgece uyan kayıt olmadığında gösterilir.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eşleşen kayıt yok.'**
+  String get historyNoMatches;
 }
 
 class _AppLocalizationsDelegate

@@ -408,4 +408,22 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get actionNoApp => 'Bunu açabilecek bir uygulama bulunamadı.';
+
+  @override
+  String get historySearchHint => 'Geçmişte ara';
+
+  @override
+  String get historySearchClear => 'Aramayı temizle';
+
+  @override
+  String get historyFilterAll => 'Tümü';
+
+  @override
+  String get historyFilterScanned => 'Taranan';
+
+  @override
+  String get historyFilterGenerated => 'Oluşturulan';
+
+  @override
+  String get historyNoMatches => 'Eşleşen kayıt yok.';
 }

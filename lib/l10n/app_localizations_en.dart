@@ -408,4 +408,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionNoApp => 'No app found to open this.';
+
+  @override
+  String get historySearchHint => 'Search history';
+
+  @override
+  String get historySearchClear => 'Clear search';
+
+  @override
+  String get historyFilterAll => 'All';
+
+  @override
+  String get historyFilterScanned => 'Scanned';
+
+  @override
+  String get historyFilterGenerated => 'Created';
+
+  @override
+  String get historyNoMatches => 'No matching items.';
 }

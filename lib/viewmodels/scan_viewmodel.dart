@@ -39,8 +39,17 @@ class ScanViewModel extends Notifier<ScanState> {
   @override
   ScanState build() => const ScanState(isBatchMode: false, batchResults: []);
 
-  void toggleBatchMode() {
+  /// Bu toplu tarama oturumunda listeye yeni bir kod eklendi mi?
+  bool _batchSessionHadScan = false;
+
+  /// Toplu taramayı açar / kapatır. Kapanan oturumda yeni bir kod okunduysa
+  /// true döner (değerlendirme sayacı oturumu bir kez sayar).
+  bool toggleBatchMode() {
+    final endingSession = state.isBatchMode;
+    final hadScan = endingSession && _batchSessionHadScan;
+    _batchSessionHadScan = false;
     state = state.copyWith(isBatchMode: !state.isBatchMode, pendingResult: null);
+    return hadScan;
   }
 
   void clearBatch() {
@@ -68,6 +77,7 @@ class ScanViewModel extends Notifier<ScanState> {
 
     if (state.isBatchMode) {
       if (!state.batchResults.contains(trimmed)) {
+        _batchSessionHadScan = true;
         state = state.copyWith(batchResults: [trimmed, ...state.batchResults]);
       }
       return;

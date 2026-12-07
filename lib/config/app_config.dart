@@ -14,4 +14,11 @@ class AppConfig {
   /// Play Console → Ürünler → Uygulama içi ürünler'de tanımlanan
   /// tek seferlik (yönetilen) ürünün kimliği.
   static const String premiumProductId = 'qr_pro_lifetime';
+
+  /// Geri bildirim adresi (gizlilik politikası sayfasında da yazılı).
+  static const String supportEmail = 'safacenkci@gmail.com';
+
+  /// Play Store uygulaması açılamazsa değerlendirme için web sayfası.
+  static const String playStoreUrl =
+      'https://play.google.com/store/apps/details?id=$packageName';
 }

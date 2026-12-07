@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -14,6 +15,7 @@ import '../services/premium_service.dart';
 import '../services/share_service.dart';
 import '../utils/validators.dart';
 import '../viewmodels/generate_viewmodel.dart';
+import '../viewmodels/review_prompt_viewmodel.dart';
 import '../widgets/premium_upsell_sheet.dart';
 
 class GenerateView extends ConsumerStatefulWidget {
@@ -57,6 +59,8 @@ class _GenerateViewState extends ConsumerState<GenerateView> {
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
         children: [
           // Önizleme en üstte: beyaz, yuvarlak köşeli, hafif gölgeli kart.
+          // Koyu temada da beyaz kalır: QR her zaman beyaz üstüne koyu
+          // çizilir (okutulabilirlik; kaydedilen görsel de böyle).
           Container(
             key: const ValueKey('generate_preview_card'),
             padding: const EdgeInsets.all(16),
@@ -270,7 +274,12 @@ class _GenerateViewState extends ConsumerState<GenerateView> {
                     decoration: BoxDecoration(
                       color: c,
                       shape: BoxShape.circle,
-                      border: Border.all(color: Colors.white, width: 2),
+                      // Açık ve koyu iletişim kutusunda da seçilebilir
+                      // renklerin kenarı görünsün.
+                      border: Border.all(
+                        color: Theme.of(context).colorScheme.outlineVariant,
+                        width: 2,
+                      ),
                     ),
                   ),
                 ),
@@ -295,6 +304,7 @@ class _GenerateViewState extends ConsumerState<GenerateView> {
       if (bytes == null) return;
 
       final ok = await ref.read(galleryServiceProvider).savePngToGallery(bytes);
+      if (ok) unawaited(ref.read(reviewPromptProvider).recordSuccess());
       if (!mounted) return;
       final l10n = AppLocalizations.of(context);
       ScaffoldMessenger.of(context).showSnackBar(
@@ -321,6 +331,7 @@ class _GenerateViewState extends ConsumerState<GenerateView> {
             file,
             text: shareText,
           );
+      unawaited(ref.read(reviewPromptProvider).recordSuccess());
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(

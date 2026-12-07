@@ -447,4 +447,175 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get premiumBenefitCsv => 'Export your history as CSV';
+
+  @override
+  String get themeTitle => 'Theme';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get themeSheetHint =>
+      'Your choice applies right away. System follows your device’s light/dark setting.';
+
+  @override
+  String get settingsSectionAppearance => 'Appearance';
+
+  @override
+  String get settingsSectionSupport => 'Support';
+
+  @override
+  String get settingsSectionAbout => 'About';
+
+  @override
+  String get helpTitle => 'Help';
+
+  @override
+  String get helpSubtitle => 'FAQ and walkthrough';
+
+  @override
+  String get rateApp => 'Rate the app';
+
+  @override
+  String get rateAppSubtitle => 'Rate us on Google Play';
+
+  @override
+  String get sendFeedback => 'Send feedback';
+
+  @override
+  String get sendFeedbackSubtitle => 'Email us an idea or a problem';
+
+  @override
+  String feedbackSubject(String version) {
+    return 'QR Code Reader – feedback (v$version)';
+  }
+
+  @override
+  String feedbackBodyAppVersion(String version) {
+    return 'App version: $version';
+  }
+
+  @override
+  String feedbackBodyAndroidVersion(String version) {
+    return 'Android version: $version';
+  }
+
+  @override
+  String feedbackNoMailApp(String email) {
+    return 'No email app found. You can write to us at $email';
+  }
+
+  @override
+  String get storeOpenFailed => 'Couldn’t open Google Play.';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingStart => 'Get started';
+
+  @override
+  String onboardingPageIndicator(int current, int total) {
+    return 'Page $current of $total';
+  }
+
+  @override
+  String get onboardingScanTitle => 'Scan in seconds';
+
+  @override
+  String get onboardingScanBody =>
+      'Point your camera at a QR code and you’re done. Scan codes in screenshots from your gallery, or read many in a row with batch scan (Premium).';
+
+  @override
+  String get onboardingCreateTitle => 'Create your own QR codes';
+
+  @override
+  String get onboardingCreateBody =>
+      'Make QR codes for links, text, Wi‑Fi, email, phone, SMS or contact cards. Save them to your gallery or share them with one tap.';
+
+  @override
+  String get onboardingHistoryTitle => 'Your history at hand';
+
+  @override
+  String get onboardingHistoryBody =>
+      'Codes you scan are saved to your history automatically, and you can add the ones you create. Search, filter, and export to CSV with Premium.';
+
+  @override
+  String get onboardingPrivateTitle => 'Private and simple';
+
+  @override
+  String get onboardingPrivateBody =>
+      'No account, no sign-in. Your history is stored on your device, and the app never sends the codes you scan or create to a server.';
+
+  @override
+  String get helpFaqTitle => 'Frequently asked questions';
+
+  @override
+  String get helpShowWalkthrough => 'Show walkthrough again';
+
+  @override
+  String get helpScanQuestion => 'How do I scan a QR code?';
+
+  @override
+  String get helpScanAnswer =>
+      'Open the Scan tab and point the camera at the code, lining it up with the frame. The first time, the app asks for camera permission. Once read, the content opens in a sheet and is saved to your history. In the dark, use the flashlight button at the top right.';
+
+  @override
+  String get helpGalleryQuestion => 'How do I scan a picture from my gallery?';
+
+  @override
+  String get helpGalleryAnswer =>
+      'On the Scan tab, tap “Scan from Gallery” and pick an image that contains a QR code, such as a screenshot. If no code is found, you’ll see a message.';
+
+  @override
+  String get helpBatchQuestion => 'What is batch scan?';
+
+  @override
+  String get helpBatchAnswer =>
+      'A Premium feature. On the Scan tab, tap “Batch Scan”: codes you read are added to the list at the bottom without opening a result sheet, and saved to your history. When you’re done, tap “Stop Batch”.';
+
+  @override
+  String get helpWifiQuestion => 'How do I join Wi‑Fi from a QR code?';
+
+  @override
+  String get helpWifiAnswer =>
+      'Scan the Wi‑Fi QR code; the result sheet shows the network name and security type (the password is not shown). Tap “Connect to Wi‑Fi” and approve the connection request Android shows. If Wi‑Fi is off, the system panel opens: turn Wi‑Fi on and come back to the app. Some devices don’t support connecting this way; then join the network from your Wi‑Fi settings.';
+
+  @override
+  String get helpCreateQuestion => 'How do I create a QR code?';
+
+  @override
+  String get helpCreateAnswer =>
+      'On the Create tab, pick a type (URL, text, Wi‑Fi, email, phone, SMS, contact card) and fill in the fields; the preview updates as you type. With Premium you can change the QR color and add a logo in the middle.';
+
+  @override
+  String get helpSaveShareQuestion =>
+      'How do I save or share a QR code I created?';
+
+  @override
+  String get helpSaveShareAnswer =>
+      'Below the preview, “Save to gallery” saves the image to your photos and “Share” sends it to another app. Use “Add to History” to keep the code in your history too.';
+
+  @override
+  String get helpHistoryQuestion => 'How do I search or export my history?';
+
+  @override
+  String get helpHistoryAnswer =>
+      'On the History tab, type in the box at the top to search, and use All, Scanned and Created to filter. Use an entry’s menu to copy, share or delete it, or swipe it left to delete. With Premium, the download button at the top right shares your history as a CSV file.';
+
+  @override
+  String get helpRestoreQuestion => 'How do I restore my Premium purchase?';
+
+  @override
+  String get helpRestoreAnswer =>
+      'In Settings, tap “Restore Purchase” on the plan card. Play Store on your phone must be signed in with the Google account you bought Premium with. It’s a one-time purchase, so you won’t pay again.';
 }

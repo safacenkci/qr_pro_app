@@ -1,15 +1,22 @@
 // material_ui'ye geçiş ayrı iş (bkz. test/widget_test.dart).
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../config/app_config.dart';
 import '../l10n/app_localizations.dart';
+import '../services/feedback_service.dart';
 import '../services/premium_service.dart';
+import '../services/review_service.dart';
 import '../services/url_service.dart';
 import '../viewmodels/locale_viewmodel.dart';
+import '../viewmodels/theme_viewmodel.dart';
 import '../widgets/premium_upsell_sheet.dart';
+import '../widgets/section_header.dart';
+import '../widgets/theme_picker_sheet.dart';
+import 'help_view.dart';
 
 final _packageInfoProvider = FutureProvider<PackageInfo>((ref) {
   return PackageInfo.fromPlatform();
@@ -22,6 +29,7 @@ class SettingsView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final language = ref.watch(localeViewModelProvider);
+    final themeMode = ref.watch(themeViewModelProvider);
     final premium = ref.watch(premiumProvider);
     final notifier = ref.read(premiumProvider.notifier);
     final isPremium = premium.isPremium;
@@ -42,18 +50,71 @@ class SettingsView extends ConsumerWidget {
             onBuy: notifier.buy,
             onRestore: notifier.restore,
           ),
-          const SizedBox(height: 16),
+          SectionHeader(l10n.settingsSectionAppearance),
           Card(
             child: Column(
               children: [
                 ListTile(
-                  leading: const _TileIcon(Icons.language),
-                  title: Text(l10n.language),
-                  subtitle: Text(_languageLabel(l10n, language)),
-                  onTap: () => _pickLanguage(context, ref, language),
+                  key: const ValueKey('settings_theme'),
+                  leading: const _TileIcon(Icons.dark_mode_outlined),
+                  title: Text(l10n.themeTitle),
+                  subtitle: Text(themeModeLabel(l10n, themeMode)),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => showThemePickerSheet(context),
                 ),
                 const Divider(height: 1, indent: 72),
                 ListTile(
+                  key: const ValueKey('settings_language'),
+                  leading: const _TileIcon(Icons.language),
+                  title: Text(l10n.language),
+                  subtitle: Text(_languageLabel(l10n, language)),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => _pickLanguage(context, ref, language),
+                ),
+              ],
+            ),
+          ),
+          SectionHeader(l10n.settingsSectionSupport),
+          Card(
+            child: Column(
+              children: [
+                ListTile(
+                  key: const ValueKey('settings_help'),
+                  leading: const _TileIcon(Icons.help_outline),
+                  title: Text(l10n.helpTitle),
+                  subtitle: Text(l10n.helpSubtitle),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(builder: (_) => const HelpView()),
+                  ),
+                ),
+                const Divider(height: 1, indent: 72),
+                ListTile(
+                  key: const ValueKey('settings_rate'),
+                  leading: const _TileIcon(Icons.star_outline),
+                  title: Text(l10n.rateApp),
+                  subtitle: Text(l10n.rateAppSubtitle),
+                  trailing: const Icon(Icons.open_in_new, size: 18),
+                  onTap: () => _rateApp(context, ref),
+                ),
+                const Divider(height: 1, indent: 72),
+                ListTile(
+                  key: const ValueKey('settings_feedback'),
+                  leading: const _TileIcon(Icons.mail_outline),
+                  title: Text(l10n.sendFeedback),
+                  subtitle: Text(l10n.sendFeedbackSubtitle),
+                  trailing: const Icon(Icons.open_in_new, size: 18),
+                  onTap: () => _sendFeedback(context, ref),
+                ),
+              ],
+            ),
+          ),
+          SectionHeader(l10n.settingsSectionAbout),
+          Card(
+            child: Column(
+              children: [
+                ListTile(
+                  key: const ValueKey('settings_privacy'),
                   leading: const _TileIcon(Icons.privacy_tip_outlined),
                   title: Text(l10n.privacyPolicy),
                   trailing: const Icon(Icons.open_in_new, size: 18),
@@ -63,6 +124,7 @@ class SettingsView extends ConsumerWidget {
                 ),
                 const Divider(height: 1, indent: 72),
                 ListTile(
+                  key: const ValueKey('settings_version'),
                   leading: const _TileIcon(Icons.info_outline),
                   title: Text(l10n.version),
                   subtitle: Text(version ?? '…'),
@@ -71,6 +133,52 @@ class SettingsView extends ConsumerWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  /// Play Store'daki uygulama sayfasını açar; Play Store yoksa web sayfası.
+  Future<void> _rateApp(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    if (await ref.read(reviewServiceProvider).openStoreListing()) return;
+    final opened = await ref
+        .read(urlServiceProvider)
+        .openExternal(AppConfig.playStoreUrl);
+    if (!opened) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.storeOpenFailed)));
+    }
+  }
+
+  /// Sürüm bilgisiyle doldurulmuş geri bildirim e-postası açar. E-posta
+  /// uygulaması yoksa adres, kopyalama düğmesiyle birlikte gösterilir.
+  Future<void> _sendFeedback(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final feedback = ref.read(feedbackServiceProvider);
+    PackageInfo? info;
+    try {
+      info = await ref.read(_packageInfoProvider.future);
+    } catch (_) {
+      info = null;
+    }
+    final uri = FeedbackService.mailUri(
+      l10n: l10n,
+      version: info?.version ?? '?',
+      buildNumber: info?.buildNumber,
+      androidVersion: await feedback.androidVersion(),
+    );
+    if (await ref.read(urlServiceProvider).openMailto(uri)) return;
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(l10n.feedbackNoMailApp(AppConfig.supportEmail)),
+        duration: const Duration(seconds: 8),
+        action: SnackBarAction(
+          label: l10n.copy,
+          onPressed: () => Clipboard.setData(
+            const ClipboardData(text: AppConfig.supportEmail),
+          ),
+        ),
       ),
     );
   }
@@ -118,7 +226,8 @@ class SettingsView extends ConsumerWidget {
   }
 }
 
-/// Ayarlar satırlarının başındaki yuvarlak simge.
+/// Ayarlar satırlarının başındaki yuvarlak simge. Bölümler (Görünüm, Destek,
+/// Hakkında) [SectionHeader] başlıklı kartlardır.
 class _TileIcon extends StatelessWidget {
   const _TileIcon(this.icon);
 

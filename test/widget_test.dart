@@ -7,12 +7,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:qr_pro_app/main.dart';
 import 'package:qr_pro_app/viewmodels/locale_viewmodel.dart';
+import 'package:qr_pro_app/viewmodels/onboarding_viewmodel.dart';
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  /// Uygulamayı verilen cihaz diliyle başlatır. Kamera önizlemesi takılabildiği
-  /// için pumpAndSettle yerine tek pump.
+  /// Uygulamayı verilen cihaz diliyle başlatır. Tanıtım daha önce bitirilmiş
+  /// sayılır (bkz. test/onboarding_test.dart). Kamera önizlemesi
+  /// takılabildiği için pumpAndSettle yerine tek pump.
   Future<void> pumpApp(
     WidgetTester tester, {
     required Locale deviceLocale,
@@ -22,14 +24,14 @@ void main() {
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
 
     await tester.pumpWidget(
-      savedLanguage == null
-          ? const ProviderScope(child: QrProApp())
-          : ProviderScope(
-              overrides: [
-                initialAppLanguageProvider.overrideWithValue(savedLanguage),
-              ],
-              child: const QrProApp(),
-            ),
+      ProviderScope(
+        overrides: [
+          initialOnboardingDoneProvider.overrideWithValue(true),
+          if (savedLanguage != null)
+            initialAppLanguageProvider.overrideWithValue(savedLanguage),
+        ],
+        child: const QrProApp(),
+      ),
     );
     await tester.pump();
   }

@@ -204,7 +204,14 @@ class GenerateViewModel extends Notifier<GenerateState> {
   void setQrColor(Color c) => state = state.copyWith(qrColor: c);
 
   Future<File?> pickLogoFromGallery() async {
-    final file = await _picker.pickImage(source: ImageSource.gallery);
+    // Logo QR üzerinde küçük gösterilir: tam çözünürlüklü kamera fotoğrafını
+    // (12-50 MP, onlarca MB bitmap) belleğe açmamak için seçimde küçültülür.
+    final file = await _picker.pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 512,
+      maxHeight: 512,
+      imageQuality: 90,
+    );
     if (file == null) return null;
     state = state.copyWith(logoPath: file.path);
     return File(file.path);

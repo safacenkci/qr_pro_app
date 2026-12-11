@@ -12,6 +12,8 @@ Sabit bilgiler:
 | Uygulama içi ürün kimliği | `qr_pro_lifetime` (Android ile aynı) |
 | Gizlilik politikası | `https://qrpro.safarahmancenkci.com/privacy` |
 | Codemagic entegrasyon adı | `QR Pro ASC` (birebir böyle yazılmalı) |
+| App Store adı | `QR Pro: QR Kod Okuyucu` ("QR Kod Okuyucu" başkasında) |
+| App Store Apple ID | `6845983081` (koda eklendi) |
 
 ---
 
@@ -58,10 +60,16 @@ appstoreconnect.apple.com → **Business** (veya "Agreements, Tax, and Banking")
 - SKU: `qrpro-ios`
 - User Access: Full Access
 
-Oluşturduktan sonra **App Information** sayfasındaki **Apple ID**'yi
-(yalnızca rakamlar) not edin ve Claude'a verin: Ayarlar'daki
-"Uygulamayı değerlendir" satırı bu numarayla iOS'ta da açılacak
-(`lib/config/app_config.dart` → `appStoreId`).
+Oluşturulduktan sonra:
+
+- **Sürüm numarası:** iOS App → *1.0 Prepare for Submission* → **Version**
+  alanını `1.2.1` yapın (pubspec.yaml'daki sürümle aynı olmalı; yoksa
+  derleme bu sürüme seçilemez) → Save.
+- **Pricing and Availability:** **China mainland** işaretini kaldırın (Çin
+  için ayrı AIGC beyanı ve güvenlik değerlendirmesi gerekiyor).
+- **AB:** Business bölümünde "trader status" beyanı gerekir. Trader
+  seçilirse adres, telefon ve e-posta AB App Store'unda herkese açık
+  görünür; istenmiyorsa AB ülkeleri listeden çıkarılır.
 
 ## 4. App Store Connect: Premium ürününü tanımlayın
 

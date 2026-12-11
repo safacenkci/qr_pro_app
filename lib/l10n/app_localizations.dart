@@ -1208,6 +1208,42 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Ayarlar’daki plan kartında “Satın Alımı Geri Yükle”ye dokun. Telefonda, Premium’u aldığın Google hesabıyla Play Store’a giriş yapmış olman gerekir. Satın alım tek seferliktir; yeniden ödeme yapmazsın.'**
   String get helpRestoreAnswer;
+
+  /// iOS: mağaza ya da ürün bilgisi kullanılamadığında.
+  ///
+  /// In tr, this message translates to:
+  /// **'App Store’a şu anda ulaşılamıyor. Lütfen daha sonra tekrar deneyin.'**
+  String get premiumMsgStoreUnavailableIos;
+
+  /// iOS: geri yüklenecek satın alım bulunamadığında.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu Apple hesabında Premium satın alımı bulunamadı.'**
+  String get premiumMsgNothingToRestoreIos;
+
+  /// iOS: değerlendir satırının alt yazısı.
+  ///
+  /// In tr, this message translates to:
+  /// **'App Store’da puan ver'**
+  String get rateAppSubtitleIos;
+
+  /// iOS: mağaza sayfası açılamadı.
+  ///
+  /// In tr, this message translates to:
+  /// **'App Store açılamadı.'**
+  String get storeOpenFailedIos;
+
+  /// iOS SSS cevabı: satın alımı geri yükleme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarlar’daki plan kartında “Satın Alımı Geri Yükle”ye dokun. Premium’u aldığın Apple hesabıyla App Store’a giriş yapmış olman gerekir. Satın alım tek seferliktir; yeniden ödeme yapmazsın.'**
+  String get helpRestoreAnswerIos;
+
+  /// iOS SSS cevabı: Wi‑Fi'ye bağlanma.
+  ///
+  /// In tr, this message translates to:
+  /// **'Wi‑Fi QR kodunu tara; sonuç sayfasında ağ adı ve güvenlik türü görünür (parola gösterilmez). “Wi‑Fi’ye Bağlan”a dokun ve iPhone’un gösterdiği “Katıl” isteğini onayla. Bağlanılamazsa ağa Ayarlar › Wi‑Fi’den bağlan.'**
+  String get helpWifiAnswerIos;
 }
 
 class _AppLocalizationsDelegate

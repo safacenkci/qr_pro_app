@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 // Uygulama da material.dart kullanıyor; material_ui'ye geçiş ayrı iş.
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
@@ -12,6 +13,7 @@ import 'package:qr_pro_app/services/feedback_service.dart';
 import 'package:qr_pro_app/services/review_service.dart';
 import 'package:qr_pro_app/services/url_service.dart';
 import 'package:qr_pro_app/utils/app_theme.dart';
+import 'package:qr_pro_app/utils/store_platform.dart';
 import 'package:qr_pro_app/views/help_view.dart';
 import 'package:qr_pro_app/views/onboarding_view.dart';
 import 'package:qr_pro_app/views/settings_view.dart';
@@ -265,5 +267,51 @@ void main() {
       uri.queryParameters['body'],
       contains('Android version: 15 (API 35)'),
     );
+  });
+
+  testWidgets('iOS: rate row hidden until the App Store ID is set', (
+    tester,
+  ) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    try {
+      useTallScreen(tester);
+      await pumpSettings(tester);
+      expect(AppConfig.appStoreId, isEmpty);
+      expect(
+        find.byKey(const ValueKey('settings_rate'), skipOffstage: false),
+        findsNothing,
+      );
+      expect(
+        find.text('Geri bildirim gönder', skipOffstage: false),
+        findsOneWidget,
+      );
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+    }
+  });
+
+  test('Store texts name the right store per platform', () {
+    for (final code in ['tr', 'en']) {
+      final l10n = lookupAppLocalizations(Locale(code));
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      try {
+        for (final t in [
+          l10n.storeUnavailableText,
+          l10n.nothingToRestoreText,
+          l10n.rateAppSubtitleText,
+          l10n.storeOpenFailedText,
+          l10n.helpRestoreAnswerText,
+          l10n.helpWifiAnswerText,
+        ]) {
+          expect(t, isNot(contains('Google')), reason: t);
+          expect(t, isNot(contains('Play')), reason: t);
+          expect(t, isNot(contains('Android')), reason: t);
+        }
+        expect(l10n.rateAppSubtitleText, contains('App Store'));
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
+      expect(l10n.rateAppSubtitleText, contains('Google Play'));
+    }
   });
 }

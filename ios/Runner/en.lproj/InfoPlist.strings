@@ -1,0 +1,4 @@
+CFBundleDisplayName = "QR Code Reader";
+NSCameraUsageDescription = "Camera access is needed to scan QR codes.";
+NSPhotoLibraryUsageDescription = "Photo access is needed to pick a QR code image from your gallery and to add a logo.";
+NSPhotoLibraryAddUsageDescription = "Permission to add photos is needed to save the QR code image you create.";

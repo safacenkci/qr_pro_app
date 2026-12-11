@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:in_app_review/in_app_review.dart';
 
+import '../config/app_config.dart';
+
 /// Google Play değerlendirme akışı (in_app_review). Testlerde sahtesiyle
 /// değiştirilir (bkz. [reviewServiceProvider]).
 class ReviewService {
@@ -18,11 +20,14 @@ class ReviewService {
   /// gösterilip gösterilmeyeceğine Google Play karar verir (kota).
   Future<void> requestReview() => InAppReview.instance.requestReview();
 
-  /// Play Store'da uygulamanın sayfasını açar. Açılamazsa false; çağıran
-  /// web adresine düşer.
+  /// Mağazada uygulamanın sayfasını açar. Açılamazsa false; çağıran
+  /// web adresine düşer. iOS'ta App Store kimliği gerekir.
   Future<bool> openStoreListing() async {
     try {
-      await InAppReview.instance.openStoreListing();
+      final appStoreId = AppConfig.appStoreId;
+      await InAppReview.instance.openStoreListing(
+        appStoreId: appStoreId.isEmpty ? null : appStoreId,
+      );
       return true;
     } catch (_) {
       return false;

@@ -50,6 +50,9 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<!-- Yalnızca HTTPS (standart şifreleme): App Store Connect ihracat sorusu sorulmaz. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>NSCameraUsageDescription</key>
 	<string>QR kod taramak için kameraya erişim gerekiyor.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

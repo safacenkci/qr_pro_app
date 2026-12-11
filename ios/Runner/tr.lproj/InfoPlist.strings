@@ -1,0 +1,4 @@
+CFBundleDisplayName = "QR Kod Okuyucu";
+NSCameraUsageDescription = "QR kod taramak için kameraya erişim gerekiyor.";
+NSPhotoLibraryUsageDescription = "Galeriden QR kod görseli seçmek ve logo eklemek için fotoğraflara erişim gerekiyor.";
+NSPhotoLibraryAddUsageDescription = "Oluşturulan QR kod görselini kaydetmek için fotoğraflara ekleme izni gerekiyor.";

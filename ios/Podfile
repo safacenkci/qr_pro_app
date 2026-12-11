@@ -1,5 +1,5 @@
-# Eklentilerin en yükseği iOS 13 istiyor (in_app_purchase_storekit, wifi_iot).
-platform :ios, '13.0'
+# Flutter 3.50+ en az iOS 15.0 istiyor.
+platform :ios, '15.0'
 
 # CocoaPods analytics sends network stats synchronously affecting flutter build latency.
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'

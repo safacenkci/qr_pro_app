@@ -618,4 +618,26 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get helpRestoreAnswer =>
       'In Settings, tap “Restore Purchase” on the plan card. Play Store on your phone must be signed in with the Google account you bought Premium with. It’s a one-time purchase, so you won’t pay again.';
+
+  @override
+  String get premiumMsgStoreUnavailableIos =>
+      'The App Store is unavailable right now. Please try again later.';
+
+  @override
+  String get premiumMsgNothingToRestoreIos =>
+      'No Premium purchase found on this Apple Account.';
+
+  @override
+  String get rateAppSubtitleIos => 'Rate us on the App Store';
+
+  @override
+  String get storeOpenFailedIos => 'Couldn’t open the App Store.';
+
+  @override
+  String get helpRestoreAnswerIos =>
+      'In Settings, tap “Restore Purchase” on the plan card. You must be signed in to the App Store with the Apple Account you bought Premium with. It’s a one-time purchase, so you won’t pay again.';
+
+  @override
+  String get helpWifiAnswerIos =>
+      'Scan the Wi‑Fi QR code; the result sheet shows the network name and security type (the password is not shown). Tap “Connect to Wi‑Fi” and tap “Join” on the request your iPhone shows. If that doesn’t work, join the network from Settings › Wi‑Fi.';
 }

@@ -11,6 +11,7 @@ import '../services/feedback_service.dart';
 import '../services/premium_service.dart';
 import '../services/review_service.dart';
 import '../services/url_service.dart';
+import '../utils/store_platform.dart';
 import '../viewmodels/locale_viewmodel.dart';
 import '../viewmodels/theme_viewmodel.dart';
 import '../widgets/premium_upsell_sheet.dart';
@@ -88,15 +89,18 @@ class SettingsView extends ConsumerWidget {
                     MaterialPageRoute<void>(builder: (_) => const HelpView()),
                   ),
                 ),
-                const Divider(height: 1, indent: 72),
-                ListTile(
-                  key: const ValueKey('settings_rate'),
-                  leading: const _TileIcon(Icons.star_outline),
-                  title: Text(l10n.rateApp),
-                  subtitle: Text(l10n.rateAppSubtitle),
-                  trailing: const Icon(Icons.open_in_new, size: 18),
-                  onTap: () => _rateApp(context, ref),
-                ),
+                // iOS'ta App Store kimliği girilene kadar satır gizlenir.
+                if (AppConfig.storeUrl != null) ...[
+                  const Divider(height: 1, indent: 72),
+                  ListTile(
+                    key: const ValueKey('settings_rate'),
+                    leading: const _TileIcon(Icons.star_outline),
+                    title: Text(l10n.rateApp),
+                    subtitle: Text(l10n.rateAppSubtitleText),
+                    trailing: const Icon(Icons.open_in_new, size: 18),
+                    onTap: () => _rateApp(context, ref),
+                  ),
+                ],
                 const Divider(height: 1, indent: 72),
                 ListTile(
                   key: const ValueKey('settings_feedback'),
@@ -137,16 +141,17 @@ class SettingsView extends ConsumerWidget {
     );
   }
 
-  /// Play Store'daki uygulama sayfasını açar; Play Store yoksa web sayfası.
+  /// Mağazadaki uygulama sayfasını açar; mağaza uygulaması açılamazsa web
+  /// sayfası.
   Future<void> _rateApp(BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     if (await ref.read(reviewServiceProvider).openStoreListing()) return;
-    final opened = await ref
-        .read(urlServiceProvider)
-        .openExternal(AppConfig.playStoreUrl);
+    final url = AppConfig.storeUrl;
+    final opened =
+        url != null && await ref.read(urlServiceProvider).openExternal(url);
     if (!opened) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.storeOpenFailed)));
+      messenger.showSnackBar(SnackBar(content: Text(l10n.storeOpenFailedText)));
     }
   }
 

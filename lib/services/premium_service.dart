@@ -62,9 +62,10 @@ class PremiumState {
   }
 }
 
-/// Google Play Billing üzerinden tek seferlik "Pro" satın alımı.
+/// Google Play Billing / App Store üzerinden tek seferlik "Pro" satın alımı.
 ///
-/// Satın alma sunucuda doğrulanır (bkz. `server/`). Sunucu satın almayı açıkça
+/// Android'de satın alma sunucuda doğrulanır (bkz. `server/`); iOS'ta App
+/// Store'un sonucu kullanılır. Sunucu satın almayı açıkça
 /// geçersiz sayarsa premium verilmez. Sunucuya ulaşılamazsa ya da sunucu
 /// doğrulama yapamıyorsa Google Play'in bildirdiği sonuca güvenilir; böylece
 /// ödeme yapan kullanıcı sunucu kesintisinde kilitli kalmaz.
@@ -73,6 +74,9 @@ class PremiumService extends Notifier<PremiumState> {
 
   StreamSubscription<List<PurchaseDetails>>? _sub;
   bool _initialized = false;
+
+  /// iOS'ta kullanıcı "Geri yükle"ye bastığında sonucu bekleyen tamamlayıcı.
+  Completer<bool>? _iosRestore;
 
   InAppPurchase get _iap => InAppPurchase.instance;
 
@@ -124,7 +128,10 @@ class PremiumService extends Notifier<PremiumState> {
         state = state.copyWith(product: resp.productDetails.first);
       }
 
-      await _syncOwnedPurchases();
+      // iOS'ta açılışta geri yükleme yapılmaz: App Store Apple hesabı
+      // parolasını sorabilir. Premium bilgisi yerelde saklanır; tamamlanmamış
+      // işlemler satın alma akışından zaten gelir.
+      if (Platform.isAndroid) await _syncOwnedPurchases();
     } catch (e) {
       if (kDebugMode) debugPrint('PremiumService init failed: $e');
     }
@@ -159,7 +166,9 @@ class PremiumService extends Notifier<PremiumState> {
     }
     state = state.copyWith(busy: true, clearMessage: true);
     try {
-      final found = await _syncOwnedPurchases();
+      final found = Platform.isIOS
+          ? await _restoreIos()
+          : await _syncOwnedPurchases();
       state = state.copyWith(
         busy: false,
         message: found
@@ -176,13 +185,27 @@ class PremiumService extends Notifier<PremiumState> {
 
   void clearMessage() => state = state.copyWith(clearMessage: true);
 
+  /// iOS: App Store'dan geri yükler. Sonuç satın alma akışından gelir
+  /// ([_onPurchases]); ürün gelmezse kısa bir beklemeden sonra mevcut durum
+  /// döner.
+  Future<bool> _restoreIos() async {
+    final completer = Completer<bool>();
+    _iosRestore = completer;
+    try {
+      await _iap.restorePurchases();
+      return await completer.future.timeout(
+        const Duration(seconds: 8),
+        onTimeout: () => state.isPremium,
+      );
+    } finally {
+      _iosRestore = null;
+    }
+  }
+
   /// Android'de sahip olunan satın alımları Play'den sorgular. Satın alma
   /// iade edildiyse yerel premium kaydı kaldırılır. Premium bulunduysa true.
   Future<bool> _syncOwnedPurchases() async {
-    if (!Platform.isAndroid) {
-      await _iap.restorePurchases();
-      return state.isPremium;
-    }
+    if (!Platform.isAndroid) return state.isPremium;
 
     final addition =
         _iap.getPlatformAddition<InAppPurchaseAndroidPlatformAddition>();
@@ -232,12 +255,18 @@ class PremiumService extends Notifier<PremiumState> {
           case PurchaseStatus.restored:
             final valid = await _verify(p);
             await _setPremium(valid);
-            state = state.copyWith(
-              busy: false,
-              message: valid
-                  ? PremiumMessage.purchaseSuccess
-                  : PremiumMessage.verificationFailed,
-            );
+            final restoring = _iosRestore;
+            if (restoring != null && p.status == PurchaseStatus.restored) {
+              // Kullanıcı geri yükleme başlattı: mesajı restore() gösterir.
+              if (!restoring.isCompleted) restoring.complete(valid);
+            } else {
+              state = state.copyWith(
+                busy: false,
+                message: valid
+                    ? PremiumMessage.purchaseSuccess
+                    : PremiumMessage.verificationFailed,
+              );
+            }
             break;
         }
       }
@@ -249,6 +278,10 @@ class PremiumService extends Notifier<PremiumState> {
 
   /// Sunucu `valid:false` derse false; diğer her durumda true.
   Future<bool> _verify(PurchaseDetails p) async {
+    // Sunucu yalnızca Google Play satın alımlarını doğrulayabilir. iOS'ta
+    // App Store'un sonucuna güvenilir: Google'a sorulsa "bulunamadı" der ve
+    // ödeme yapan kullanıcı premium'suz kalırdı.
+    if (Platform.isIOS) return true;
     final uri = Uri.parse('${AppConfig.apiBaseUrl}/v1/purchases/verify');
     // Satın alma jetonu yalnızca şifreli bağlantıyla gönderilir.
     if (uri.scheme != 'https') return true;

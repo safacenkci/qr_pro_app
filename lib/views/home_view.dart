@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../l10n/app_localizations.dart';
 import '../services/premium_service.dart';
+import '../utils/store_platform.dart';
 import '../viewmodels/navigation_viewmodel.dart';
 import 'generate_view.dart';
 import 'history_view.dart';
@@ -74,10 +75,10 @@ class HomeView extends ConsumerWidget {
   static String _premiumMessageText(AppLocalizations l10n, PremiumMessage msg) {
     return switch (msg) {
       PremiumMessage.purchaseError => l10n.premiumMsgPurchaseError,
-      PremiumMessage.storeUnavailable => l10n.premiumMsgStoreUnavailable,
+      PremiumMessage.storeUnavailable => l10n.storeUnavailableText,
       PremiumMessage.purchaseStartFailed => l10n.premiumMsgPurchaseStartFailed,
       PremiumMessage.restored => l10n.premiumMsgRestored,
-      PremiumMessage.nothingToRestore => l10n.premiumMsgNothingToRestore,
+      PremiumMessage.nothingToRestore => l10n.nothingToRestoreText,
       PremiumMessage.restoreFailed => l10n.premiumMsgRestoreFailed,
       PremiumMessage.paymentPending => l10n.premiumMsgPaymentPending,
       PremiumMessage.purchaseFailed => l10n.premiumMsgPurchaseFailed,

@@ -1,0 +1,41 @@
+# Codemagic: iOS sürümünü bulutta (Mac) derler, imzalar ve TestFlight'a yükler.
+# Kurulum adımları: store/ios_yayin_rehberi.md
+workflows:
+  ios-release:
+    name: iOS → TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    # Codemagic → Team settings → Integrations → App Store Connect'te bu adla
+    # kaydedilen API anahtarı.
+    integrations:
+      app_store_connect: QR Pro ASC
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.safarahmancenkci.qrpro
+    triggering:
+      events: []   # Yalnızca elle başlatılır ("Start new build").
+    scripts:
+      - name: Paketler
+        script: flutter pub get
+      - name: CocoaPods
+        script: cd ios && pod install --repo-update
+      - name: İmzalama profillerini Xcode projesine uygula
+        script: xcode-project use-profiles
+      - name: IPA derle
+        # Sürüm adı pubspec.yaml'dan gelir; derleme numarası her Codemagic
+        # derlemesinde artar (App Store aynı numarayı ikinci kez kabul etmez).
+        script: |
+          flutter build ipa --release \
+            --build-number=$BUILD_NUMBER \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

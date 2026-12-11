@@ -619,4 +619,26 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get helpRestoreAnswer =>
       'Ayarlar’daki plan kartında “Satın Alımı Geri Yükle”ye dokun. Telefonda, Premium’u aldığın Google hesabıyla Play Store’a giriş yapmış olman gerekir. Satın alım tek seferliktir; yeniden ödeme yapmazsın.';
+
+  @override
+  String get premiumMsgStoreUnavailableIos =>
+      'App Store’a şu anda ulaşılamıyor. Lütfen daha sonra tekrar deneyin.';
+
+  @override
+  String get premiumMsgNothingToRestoreIos =>
+      'Bu Apple hesabında Premium satın alımı bulunamadı.';
+
+  @override
+  String get rateAppSubtitleIos => 'App Store’da puan ver';
+
+  @override
+  String get storeOpenFailedIos => 'App Store açılamadı.';
+
+  @override
+  String get helpRestoreAnswerIos =>
+      'Ayarlar’daki plan kartında “Satın Alımı Geri Yükle”ye dokun. Premium’u aldığın Apple hesabıyla App Store’a giriş yapmış olman gerekir. Satın alım tek seferliktir; yeniden ödeme yapmazsın.';
+
+  @override
+  String get helpWifiAnswerIos =>
+      'Wi‑Fi QR kodunu tara; sonuç sayfasında ağ adı ve güvenlik türü görünür (parola gösterilmez). “Wi‑Fi’ye Bağlan”a dokun ve iPhone’un gösterdiği “Katıl” isteğini onayla. Bağlanılamazsa ağa Ayarlar › Wi‑Fi’den bağlan.';
 }

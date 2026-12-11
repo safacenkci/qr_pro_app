@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 /// Uygulama genelindeki sabit yapılandırma.
 class AppConfig {
   AppConfig._();
@@ -21,4 +23,15 @@ class AppConfig {
   /// Play Store uygulaması açılamazsa değerlendirme için web sayfası.
   static const String playStoreUrl =
       'https://play.google.com/store/apps/details?id=$packageName';
+
+  /// App Store Connect → Uygulama Bilgileri → "Apple Kimliği" (yalnızca
+  /// rakamlar). Boşken iOS'ta "Uygulamayı değerlendir" satırı gizlenir.
+  static const String appStoreId = '';
+
+  /// Bu platformun mağaza sayfası; iOS'ta [appStoreId] boşsa null.
+  static String? get storeUrl {
+    if (defaultTargetPlatform != TargetPlatform.iOS) return playStoreUrl;
+    if (appStoreId.isEmpty) return null;
+    return 'https://apps.apple.com/app/id$appStoreId';
+  }
 }

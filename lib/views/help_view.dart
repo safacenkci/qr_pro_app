@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 
 import '../l10n/app_localizations.dart';
+import '../utils/store_platform.dart';
 import '../widgets/section_header.dart';
 import 'onboarding_view.dart';
 
@@ -23,7 +24,7 @@ class HelpView extends StatelessWidget {
         l10n.helpGalleryAnswer,
       ),
       (Icons.playlist_add_check, l10n.helpBatchQuestion, l10n.helpBatchAnswer),
-      (Icons.wifi, l10n.helpWifiQuestion, l10n.helpWifiAnswer),
+      (Icons.wifi, l10n.helpWifiQuestion, l10n.helpWifiAnswerText),
       (Icons.qr_code_2, l10n.helpCreateQuestion, l10n.helpCreateAnswer),
       (
         Icons.share_outlined,
@@ -34,7 +35,7 @@ class HelpView extends StatelessWidget {
       (
         Icons.workspace_premium_outlined,
         l10n.helpRestoreQuestion,
-        l10n.helpRestoreAnswer,
+        l10n.helpRestoreAnswerText,
       ),
     ];
 

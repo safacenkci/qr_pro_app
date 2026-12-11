@@ -192,5 +192,11 @@
   "helpHistoryQuestion": "How do I search or export my history?",
   "helpHistoryAnswer": "On the History tab, type in the box at the top to search, and use All, Scanned and Created to filter. Use an entry’s menu to copy, share or delete it, or swipe it left to delete. With Premium, the download button at the top right shares your history as a CSV file.",
   "helpRestoreQuestion": "How do I restore my Premium purchase?",
-  "helpRestoreAnswer": "In Settings, tap “Restore Purchase” on the plan card. Play Store on your phone must be signed in with the Google account you bought Premium with. It’s a one-time purchase, so you won’t pay again."
+  "helpRestoreAnswer": "In Settings, tap “Restore Purchase” on the plan card. Play Store on your phone must be signed in with the Google account you bought Premium with. It’s a one-time purchase, so you won’t pay again.",
+  "premiumMsgStoreUnavailableIos": "The App Store is unavailable right now. Please try again later.",
+  "premiumMsgNothingToRestoreIos": "No Premium purchase found on this Apple Account.",
+  "rateAppSubtitleIos": "Rate us on the App Store",
+  "storeOpenFailedIos": "Couldn’t open the App Store.",
+  "helpRestoreAnswerIos": "In Settings, tap “Restore Purchase” on the plan card. You must be signed in to the App Store with the Apple Account you bought Premium with. It’s a one-time purchase, so you won’t pay again.",
+  "helpWifiAnswerIos": "Scan the Wi‑Fi QR code; the result sheet shows the network name and security type (the password is not shown). Tap “Connect to Wi‑Fi” and tap “Join” on the request your iPhone shows. If that doesn’t work, join the network from Settings › Wi‑Fi."
 }

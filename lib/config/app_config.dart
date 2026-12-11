@@ -25,8 +25,9 @@ class AppConfig {
       'https://play.google.com/store/apps/details?id=$packageName';
 
   /// App Store Connect → Uygulama Bilgileri → "Apple Kimliği" (yalnızca
-  /// rakamlar). Boşken iOS'ta "Uygulamayı değerlendir" satırı gizlenir.
-  static const String appStoreId = '';
+  /// rakamlar; "QR Pro: QR Kod Okuyucu"). Boşken iOS'ta "Uygulamayı
+  /// değerlendir" satırı gizlenir.
+  static const String appStoreId = '6845983081';
 
   /// Bu platformun mağaza sayfası; iOS'ta [appStoreId] boşsa null.
   static String? get storeUrl {

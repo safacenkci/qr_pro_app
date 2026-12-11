@@ -269,22 +269,25 @@ void main() {
     );
   });
 
-  testWidgets('iOS: rate row hidden until the App Store ID is set', (
-    tester,
-  ) async {
+  testWidgets('iOS: rate row opens the App Store page', (tester) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
     try {
       useTallScreen(tester);
-      await pumpSettings(tester);
-      expect(AppConfig.appStoreId, isEmpty);
-      expect(
-        find.byKey(const ValueKey('settings_rate'), skipOffstage: false),
-        findsNothing,
+      final url = _FakeUrlService();
+      // Mağaza uygulaması açılamazsa web sayfasına düşülür.
+      await pumpSettings(
+        tester,
+        url: url,
+        review: _FakeReviewService(storeOk: false),
       );
       expect(
-        find.text('Geri bildirim gönder', skipOffstage: false),
+        find.text('App Store’da puan ver', skipOffstage: false),
         findsOneWidget,
       );
+      await tapRow(tester, 'settings_rate');
+      expect(url.externals, [
+        'https://apps.apple.com/app/id${AppConfig.appStoreId}',
+      ]);
     } finally {
       debugDefaultTargetPlatformOverride = null;
     }
